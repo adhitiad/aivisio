@@ -12,6 +12,7 @@ Gunakan skill ini untuk task di domain YouTube publishing, termasuk upload worke
 ## Mandatory context
 
 Baca sebelum coding:
+
 - `docs/RULES.md`
 - `.agents/rules/20-youtube-publishing.md`
 - `dit/context/PROJECT-STATE.md`
@@ -44,5 +45,5 @@ Baca sebelum coding:
 ## P3 roadmap boundary
 
 - P3.1–P3.8: sudah tercatat selesai pada branch pengembangan, dengan batasan verifikasi yang dijelaskan di project state.
-- P3.9: hanya proposal task berikutnya. Jangan mulai otomatis.
+- P3.9: implemented secara lokal (schema dev ter-apply, gate hijau, `DEC-01`/`DEC-02` terkunci). Staging/produksi belum diverifikasi. Jangan mulai ulang tanpa defek konkret.
 - Jika P3.9 scope berubah, update task dan roadmap terlebih dahulu setelah persetujuan pemilik.

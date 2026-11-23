@@ -10,7 +10,7 @@ Folder `dit/` adalah pusat roadmap, workflow engineering, task, dan handoff agen
 
 ## Dokumen utama
 
-1. [AIVISO Master Product & Engineering Roadmap](./workflows/AIVISO-MASTER-ROADMAP.md) — sumber utama fase produk PHASE 0–PHASE 8.
+1. [AIVISO Master Product & Engineering Roadmap](./workflows/AIVISO-MASTER-ROADMAP.md) — sumber utama fase produk PHASE 0–PHASE 8. Aturan status/bukti juga tercantum di `docs/RULES.md`.
 2. [Roadmap Numbering & Naming](./context/ROADMAP-NUMBERING.md) — aturan membedakan master phase, feature priority, dan workstream milestone.
 3. [YouTube Publishing Workstream](./workflows/YOUTUBE-PUBLISHING-ROADMAP.md) — roadmap teknis publishing dengan label historis P3.1–P3.9.
 4. [Project State](./context/PROJECT-STATE.md) dan [Agent Handoff](./context/AGENT-HANDOFF.md) — snapshot kondisi terakhir dan instruksi agent.

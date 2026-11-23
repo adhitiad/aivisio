@@ -1,7 +1,7 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { YoutubeRevenueDashboard } from '@/components/dashboard/youtube-revenue'
+import { createFileRoute } from "@tanstack/react-router";
+import { YoutubeRevenueDashboard } from "@/component/dashboard/youtube-revenue";
 
-export const Route = createFileRoute('/_protected/dashboard/revenue')({
-  head: () => ({ meta: [{ title: 'Revenue Optimization · AIVISO' }] }),
+export const Route = createFileRoute("/_protected/dashboard/revenue")({
+  head: () => ({ meta: [{ title: "Revenue Optimization · AIVISO" }] }),
   component: YoutubeRevenueDashboard,
-})
+});

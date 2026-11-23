@@ -21,11 +21,11 @@ Example request:
 
 \`\`\`json
 {
-  "query": "budget smartphone review",
-  "market": "ID",
-  "order": "relevance",
-  "periodDays": 90,
-  "maxResults": 50
+"query": "budget smartphone review",
+"market": "ID",
+"order": "relevance",
+"periodDays": 90,
+"maxResults": 50
 }
 \`\`\`
 
@@ -45,6 +45,7 @@ Supported observation windows: 7, 30, 90, 365 days.
 - The service caches query results for six hours. The cache is shared because the underlying market data is public.
 - Search queries and general Data API units have separate conservative internal guards. The daily date follows America/Los_Angeles (Pacific Time), consistent with YouTube API quota reset conventions.
 - Internal guards are safety buffers, not a replacement for monitoring the actual Google Cloud quota dashboard.
+- Read-only Data API calls use bounded retry (3 attempts, 250→500 ms, max 2 s) for network errors, HTTP 429, and 5xx only. Quota/permission 403 and other 4xx are not retried. Expired cache entries are never served as fresh data.
 
 ## Production security
 
@@ -58,7 +59,6 @@ Supported observation windows: 7, 30, 90, 365 days.
 
 This public market endpoint does not connect a creator's private channel analytics or revenue. Those require a separate, user-consented OAuth integration with the appropriate YouTube Analytics scopes and token lifecycle management.
 
-
 ## Historical momentum and tracked topics
 
 Creators can save up to five market topics at `POST /api/youtube/market/topics`. Each saved topic is refreshed by the scheduled worker every six hours. Public video/channel counts are appended to immutable observation records; earlier observations are not overwritten when the six-hour result cache refreshes.
@@ -68,6 +68,7 @@ Observed momentum is computed from the difference between two public view-count 
 ## Opportunity score v1
 
 The deterministic v1 score is a 0–100 research-priority index using available public signals:
+
 - Momentum from observed snapshots (35%).
 - Lifetime views/day as a demand proxy (25%).
 - Public engagement rate (15%).

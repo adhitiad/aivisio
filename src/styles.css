@@ -45,104 +45,105 @@
 
 /*
   Tema AIVISO — dua mode: light (default :root) dan dark (.dark).
-  Brand: neon cyan -> indigo -> fuchsia.
+  Arah DESIGN.md: kertas hangat, tinta, abu, satu aksen amber. Tidak ada
+  gradien pelangi; aksen hanya untuk sinyal status, bukan semua tombol.
 */
 :root {
   --radius: 0.625rem;
-  --background: oklch(0.985 0.004 260);
-  --foreground: oklch(0.23 0.025 275);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.23 0.025 275);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.23 0.025 275);
-  --primary: oklch(0.5 0.17 268);
-  --primary-foreground: oklch(0.985 0.004 260);
-  --secondary: oklch(0.95 0.012 268);
-  --secondary-foreground: oklch(0.33 0.04 268);
-  --muted: oklch(0.955 0.01 265);
-  --muted-foreground: oklch(0.46 0.025 272);
-  --accent: oklch(0.93 0.03 285);
-  --accent-foreground: oklch(0.32 0.06 285);
-  --destructive: oklch(0.55 0.22 25);
-  --border: oklch(0.23 0.025 275 / 14%);
-  --input: oklch(0.23 0.025 275 / 16%);
-  --ring: oklch(0.55 0.16 268);
-  --chart-1: oklch(0.62 0.15 210);
-  --chart-2: oklch(0.55 0.17 275);
-  --chart-3: oklch(0.6 0.2 330);
-  --chart-4: oklch(0.78 0.15 85);
-  --chart-5: oklch(0.6 0.21 25);
-  --sidebar: oklch(0.97 0.006 265);
-  --sidebar-foreground: oklch(0.23 0.025 275);
-  --sidebar-primary: oklch(0.5 0.17 268);
-  --sidebar-primary-foreground: oklch(0.985 0.004 260);
-  --sidebar-accent: oklch(0.93 0.025 275);
-  --sidebar-accent-foreground: oklch(0.32 0.05 275);
-  --sidebar-border: oklch(0.23 0.025 275 / 12%);
-  --sidebar-ring: oklch(0.55 0.16 268);
-  --grid-line: oklch(0.23 0.025 275 / 7%);
-  --brand-cyan-strong: oklch(0.52 0.11 215);
-  --md-strong: oklch(0.45 0.12 215);
-  --md-code-bg: oklch(0.23 0.025 275 / 7%);
-  --md-code-border: oklch(0.23 0.025 275 / 10%);
-  --md-pre-bg: oklch(0.23 0.025 275 / 6%);
-  --md-pre-border: oklch(0.23 0.025 275 / 12%);
-  --md-zebra: oklch(0.23 0.025 275 / 4%);
-  --md-table-head: oklch(0.23 0.025 275 / 6%);
-  --md-border: oklch(0.23 0.025 275 / 12%);
-  --md-heading: oklch(0.2 0.03 275);
-  --md-text: oklch(0.3 0.02 275);
-  --md-em: oklch(0.4 0.02 275);
-  --md-blockquote-bg: oklch(0.55 0.16 268 / 8%);
+  --background: oklch(0.972 0.003 80);
+  --foreground: oklch(0.199 0.01 264.1);
+  --card: oklch(0.992 0.005 90);
+  --card-foreground: oklch(0.199 0.01 264.1);
+  --popover: oklch(0.992 0.005 90);
+  --popover-foreground: oklch(0.199 0.01 264.1);
+  --primary: oklch(0.666 0.157 58);
+  --primary-foreground: oklch(0.199 0.01 264.1);
+  --secondary: oklch(0.935 0.008 80);
+  --secondary-foreground: oklch(0.28 0.014 70);
+  --muted: oklch(0.935 0.008 80);
+  --muted-foreground: oklch(0.469 0.023 249.6);
+  --accent: oklch(0.94 0.035 80);
+  --accent-foreground: oklch(0.34 0.06 62);
+  --destructive: oklch(0.505 0.19 27);
+  --border: oklch(0.199 0.01 264.1 / 13%);
+  --input: oklch(0.199 0.01 264.1 / 16%);
+  --ring: oklch(0.545 0.142 55);
+  --chart-1: oklch(0.199 0.01 264.1);
+  --chart-2: oklch(0.469 0.023 249.6);
+  --chart-3: oklch(0.666 0.157 58);
+  --chart-4: oklch(0.78 0.06 75);
+  --chart-5: oklch(0.52 0.09 55);
+  --sidebar: oklch(0.955 0.008 84);
+  --sidebar-foreground: oklch(0.199 0.01 264.1);
+  --sidebar-primary: oklch(0.666 0.157 58);
+  --sidebar-primary-foreground: oklch(0.199 0.01 264.1);
+  --sidebar-accent: oklch(0.925 0.022 80);
+  --sidebar-accent-foreground: oklch(0.28 0.03 70);
+  --sidebar-border: oklch(0.199 0.01 264.1 / 12%);
+  --sidebar-ring: oklch(0.545 0.142 55);
+  --grid-line: oklch(0.199 0.01 264.1 / 6%);
+  --brand-accent: oklch(0.666 0.157 58);
+  --md-strong: oklch(0.35 0.08 55);
+  --md-code-bg: oklch(0.199 0.01 264.1 / 7%);
+  --md-code-border: oklch(0.199 0.01 264.1 / 11%);
+  --md-pre-bg: oklch(0.199 0.01 264.1 / 5%);
+  --md-pre-border: oklch(0.199 0.01 264.1 / 12%);
+  --md-zebra: oklch(0.199 0.01 264.1 / 4%);
+  --md-table-head: oklch(0.199 0.01 264.1 / 6%);
+  --md-border: oklch(0.199 0.01 264.1 / 12%);
+  --md-heading: oklch(0.199 0.01 264.1);
+  --md-text: oklch(0.32 0.016 260);
+  --md-em: oklch(0.42 0.02 255);
+  --md-blockquote-bg: oklch(0.666 0.157 58 / 8%);
   color-scheme: light;
 }
 
 .dark {
-  --background: oklch(0.135 0.025 285);
-  --foreground: oklch(0.96 0.005 250);
-  --card: oklch(0.17 0.03 286);
-  --card-foreground: oklch(0.96 0.005 250);
-  --popover: oklch(0.16 0.03 286);
-  --popover-foreground: oklch(0.96 0.005 250);
-  --primary: oklch(0.8 0.13 205);
-  --primary-foreground: oklch(0.15 0.03 260);
-  --secondary: oklch(0.23 0.035 288);
-  --secondary-foreground: oklch(0.96 0.005 250);
-  --muted: oklch(0.21 0.03 288);
-  --muted-foreground: oklch(0.68 0.02 280);
-  --accent: oklch(0.25 0.045 290);
-  --accent-foreground: oklch(0.96 0.005 250);
-  --destructive: oklch(0.65 0.2 25);
-  --border: oklch(1 0 0 / 9%);
-  --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.75 0.12 205);
-  --chart-1: oklch(0.75 0.14 205);
-  --chart-2: oklch(0.7 0.12 285);
-  --chart-3: oklch(0.7 0.18 330);
-  --chart-4: oklch(0.85 0.15 95);
-  --chart-5: oklch(0.65 0.2 25);
-  --sidebar: oklch(0.16 0.03 286);
-  --sidebar-foreground: oklch(0.96 0.005 250);
-  --sidebar-primary: oklch(0.8 0.13 205);
-  --sidebar-primary-foreground: oklch(0.15 0.03 260);
-  --sidebar-accent: oklch(0.25 0.045 290);
-  --sidebar-accent-foreground: oklch(0.96 0.005 250);
-  --sidebar-border: oklch(1 0 0 / 9%);
-  --sidebar-ring: oklch(0.75 0.12 205);
-  --grid-line: oklch(1 0 0 / 3.5%);
-  --brand-cyan-strong: #22d3ee;
-  --md-strong: #a5f3fc;
-  --md-code-bg: oklch(1 0 0 / 8%);
-  --md-code-border: oklch(1 0 0 / 8%);
+  --background: oklch(0.176 0.005 75);
+  --foreground: oklch(0.947 0.012 83);
+  --card: oklch(0.238 0.008 75);
+  --card-foreground: oklch(0.947 0.012 83);
+  --popover: oklch(0.238 0.008 75);
+  --popover-foreground: oklch(0.947 0.012 83);
+  --primary: oklch(0.762 0.135 65);
+  --primary-foreground: oklch(0.2 0.04 65);
+  --secondary: oklch(0.285 0.01 70);
+  --secondary-foreground: oklch(0.947 0.012 83);
+  --muted: oklch(0.265 0.01 70);
+  --muted-foreground: oklch(0.735 0.018 75);
+  --accent: oklch(0.305 0.035 70);
+  --accent-foreground: oklch(0.888 0.075 80);
+  --destructive: oklch(0.65 0.19 27);
+  --border: oklch(0.947 0.012 83 / 11%);
+  --input: oklch(0.947 0.012 83 / 14%);
+  --ring: oklch(0.762 0.135 65);
+  --chart-1: oklch(0.947 0.012 83);
+  --chart-2: oklch(0.735 0.018 75);
+  --chart-3: oklch(0.762 0.135 65);
+  --chart-4: oklch(0.68 0.07 75);
+  --chart-5: oklch(0.58 0.08 55);
+  --sidebar: oklch(0.21 0.008 75);
+  --sidebar-foreground: oklch(0.947 0.012 83);
+  --sidebar-primary: oklch(0.762 0.135 65);
+  --sidebar-primary-foreground: oklch(0.2 0.04 65);
+  --sidebar-accent: oklch(0.285 0.018 70);
+  --sidebar-accent-foreground: oklch(0.947 0.012 83);
+  --sidebar-border: oklch(0.947 0.012 83 / 10%);
+  --sidebar-ring: oklch(0.762 0.135 65);
+  --grid-line: oklch(0.947 0.012 83 / 4%);
+  --brand-accent: oklch(0.762 0.135 65);
+  --md-strong: oklch(0.85 0.07 75);
+  --md-code-bg: oklch(0.947 0.012 83 / 8%);
+  --md-code-border: oklch(0.947 0.012 83 / 9%);
   --md-pre-bg: oklch(0 0 0 / 45%);
-  --md-pre-border: oklch(1 0 0 / 10%);
-  --md-zebra: oklch(1 0 0 / 2.5%);
-  --md-table-head: oklch(1 0 0 / 6%);
-  --md-border: oklch(1 0 0 / 10%);
-  --md-heading: oklch(0.97 0.005 250);
-  --md-text: oklch(0.9 0.01 280);
-  --md-em: oklch(0.85 0.02 280);
-  --md-blockquote-bg: oklch(1 0 0 / 4%);
+  --md-pre-border: oklch(0.947 0.012 83 / 10%);
+  --md-zebra: oklch(0.947 0.012 83 / 2.5%);
+  --md-table-head: oklch(0.947 0.012 83 / 6%);
+  --md-border: oklch(0.947 0.012 83 / 10%);
+  --md-heading: oklch(0.947 0.012 83);
+  --md-text: oklch(0.9 0.015 80);
+  --md-em: oklch(0.85 0.02 78);
+  --md-blockquote-bg: oklch(0.947 0.012 83 / 4%);
   color-scheme: dark;
 }
 
@@ -160,19 +161,19 @@
 
 /* ===== Utilitas brand AIVISO ===== */
 
+/* Teks aksen memakai warna solid agar kontrasnya terukur di kedua mode. */
 .text-brand-gradient {
-  background: linear-gradient(90deg, #22d3ee 0%, #818cf8 45%, #e879f9 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--primary);
 }
 
+/* Permukaan aksen memakai warna yang sama dengan pasangan foreground-nya. */
 .bg-brand-gradient {
-  background: linear-gradient(90deg, #06b6d4 0%, #6366f1 50%, #d946ef 100%);
+  background: var(--primary);
 }
 
 .bg-grid {
-  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 44px 44px;
   mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 75%);
@@ -188,21 +189,13 @@
   background: transparent;
 }
 .aiviso-scroll::-webkit-scrollbar-thumb {
-  background: oklch(0.5 0.02 280 / 30%);
+  background: var(--muted-foreground);
   border-radius: 8px;
+  opacity: 0.4;
 }
 .aiviso-scroll::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.5 0.02 280 / 45%);
-}
-
-/* Animasi comet pada logo infinity */
-@keyframes aiviso-comet {
-  from {
-    stroke-dashoffset: 0;
-  }
-  to {
-    stroke-dashoffset: -100;
-  }
+  background: var(--foreground);
+  opacity: 0.6;
 }
 
 /* ===== Loading: dinosaurus jalan ===== */
@@ -336,10 +329,7 @@
   margin: 1.8rem 0 0.8rem;
   padding-bottom: 0.4rem;
   border-bottom: 1px solid var(--md-border);
-  background: linear-gradient(90deg, #22d3ee, #e879f9);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--primary);
 }
 .aiviso-md h3 {
   font-size: 1.02rem;
@@ -372,11 +362,11 @@
   margin: 0.35rem 0;
 }
 .aiviso-md li::marker {
-  color: var(--brand-cyan-strong);
+  color: var(--brand-accent);
 }
 .aiviso-md input[type="checkbox"] {
   margin-right: 0.45rem;
-  accent-color: var(--brand-cyan-strong);
+  accent-color: var(--brand-accent);
 }
 .aiviso-md table {
   display: block;
@@ -424,7 +414,7 @@
   padding: 0;
 }
 .aiviso-md blockquote {
-  border-left: 3px solid var(--brand-cyan-strong);
+  border-left: 3px solid var(--brand-accent);
   background: var(--md-blockquote-bg);
   padding: 0.6rem 1rem;
   margin: 1rem 0;
@@ -436,7 +426,7 @@
   margin: 1.6rem 0;
 }
 .aiviso-md a {
-  color: var(--brand-cyan-strong);
+  color: var(--md-strong);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

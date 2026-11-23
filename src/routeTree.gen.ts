@@ -12,7 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProtectedRouteImport } from './routes/_protected'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as ApiRouteImport } from './routes/api'
+import { Route as ApiRouteRouteImport } from './routes/api/route'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PolicyRouteImport } from './routes/policy'
@@ -21,46 +21,63 @@ import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TosRouteImport } from './routes/tos'
 import { Route as ProtectedDashboardRouteImport } from './routes/_protected.dashboard'
-import { Route as ProtectedDashboardPublishingRouteImport } from './routes/_protected.dashboard.publishing'
-import { Route as ApiAiProvidersRouteImport } from './routes/api.ai-providers'
-import { Route as ApiContactRouteImport } from './routes/api.contact'
-import { Route as ApiGenerateRouteImport } from './routes/api.generate'
-import { Route as ApiHealthRouteImport } from './routes/api.health'
-import { Route as ApiHistoryRouteImport } from './routes/api.history'
-import { Route as ApiLocaleRouteImport } from './routes/api.locale'
-import { Route as ApiMessagesRouteImport } from './routes/api.messages'
-import { Route as ApiNotificationsRouteImport } from './routes/api.notifications'
-import { Route as ApiSettingsRouteImport } from './routes/api.settings'
-import { Route as ApiVideoRouteImport } from './routes/api.video'
+import { Route as ApiAiCapabilitiesRouteImport } from './routes/api/ai-capabilities'
+import { Route as ApiAiProvidersRouteImport } from './routes/api/ai-providers'
+import { Route as ApiContactRouteImport } from './routes/api/contact'
+import { Route as ApiGenerateRouteImport } from './routes/api/generate'
+import { Route as ApiHealthRouteImport } from './routes/api/health'
+import { Route as ApiHistoryRouteImport } from './routes/api/history'
+import { Route as ApiLocaleRouteImport } from './routes/api/locale'
+import { Route as ApiMessagesRouteImport } from './routes/api/messages'
+import { Route as ApiRightsEvidenceRouteImport } from './routes/api/rights-evidence'
+import { Route as ApiSettingsRouteImport } from './routes/api/settings'
+import { Route as ApiStudioRouteImport } from './routes/api/studio'
+import { Route as ProtectedDashboardIndexRouteImport } from './routes/_protected.dashboard.index'
+import { Route as ProtectedDashboardAnalyticsRouteImport } from './routes/_protected.dashboard.analytics'
 import { Route as ProtectedDashboardHistoryRouteImport } from './routes/_protected.dashboard.history'
 import { Route as ProtectedDashboardMessagesRouteImport } from './routes/_protected.dashboard.messages'
 import { Route as ProtectedDashboardProvidersRouteImport } from './routes/_protected.dashboard.providers'
-import { Route as ProtectedDashboardSettingsRouteImport } from './routes/_protected.dashboard.settings'
-import { Route as ProtectedDashboardVideosRouteImport } from './routes/_protected.dashboard.videos'
+import { Route as ProtectedDashboardPublishingRouteImport } from './routes/_protected.dashboard.publishing'
 import { Route as ProtectedDashboardResearchRouteImport } from './routes/_protected.dashboard.research'
-import { Route as ProtectedDashboardAnalyticsRouteImport } from './routes/_protected.dashboard.analytics'
-import { Route as ApiAiProvidersTestRouteImport } from './routes/api.ai-providers.test'
-import { Route as ApiAuthSplatRouteImport } from './routes/api.auth.$'
-import { Route as ApiNotificationsIdRouteImport } from './routes/api.notifications.$id'
-import { Route as ApiVideoFileRouteImport } from './routes/api.video.file'
-import { Route as ApiYoutubeMarketSearchRouteImport } from './routes/api.youtube.market.search'
-import { Route as ApiYoutubeOauthConnectRouteImport } from './routes/api.youtube.oauth.connect'
-import { Route as ApiYoutubeOauthCallbackRouteImport } from './routes/api.youtube.oauth.callback'
-import { Route as ApiYoutubeChannelsRouteImport } from './routes/api.youtube.channels'
-import { Route as ApiYoutubeAnalyticsRouteImport } from './routes/api.youtube.analytics'
-import { Route as ApiYoutubeDisconnectRouteImport } from './routes/api.youtube.disconnect'
-import { Route as ApiYoutubeMarketTopicsRouteImport } from './routes/api.youtube.market.topics'
-import { Route as ApiYoutubeSchedulerRouteImport } from './routes/api.youtube.scheduler'
-import { Route as ApiStudioRouteImport } from './routes/api.studio'
-import { Route as ProtectedDashboardStudioRouteImport } from './routes/_protected.dashboard.studio'
-import { Route as ProtectedDashboardStrategyRouteImport } from './routes/_protected.dashboard.strategy'
 import { Route as ProtectedDashboardRevenueRouteImport } from './routes/_protected.dashboard.revenue'
-import { Route as ApiYoutubeStrategyRouteImport } from './routes/api.youtube.strategy'
-import { Route as ApiYoutubeStrategySnapshotRouteImport } from './routes/api.youtube.strategy.snapshot'
-import { Route as ApiYoutubeRevenueRouteImport } from './routes/api.youtube.revenue'
-import { Route as ApiYoutubePublishRouteImport } from './routes/api.youtube.publish'
-import { Route as ApiYoutubePublishSchedulerRouteImport } from './routes/api.youtube.publish.scheduler'
-import { Route as ApiYoutubePublishOperationsRouteImport } from './routes/api.youtube.publish.operations'
+import { Route as ProtectedDashboardSettingsRouteImport } from './routes/_protected.dashboard.settings'
+import { Route as ProtectedDashboardStrategyRouteImport } from './routes/_protected.dashboard.strategy'
+import { Route as ProtectedDashboardStudioRouteImport } from './routes/_protected.dashboard.studio'
+import { Route as ProtectedDashboardVideoStudioRouteImport } from './routes/_protected.dashboard.video-studio'
+import { Route as ProtectedDashboardVideosRouteImport } from './routes/_protected.dashboard.videos'
+import { Route as ApiAiProvidersModelsRouteImport } from './routes/api/ai-providers/models'
+import { Route as ApiAiProvidersTestRouteImport } from './routes/api/ai-providers/test'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as ApiNotificationsIndexRouteImport } from './routes/api/notifications/index'
+import { Route as ApiNotificationsIdRouteImport } from './routes/api/notifications/$id'
+import { Route as ApiVideoIndexRouteImport } from './routes/api/video/index'
+import { Route as ApiVideoFileRouteImport } from './routes/api/video/file'
+import { Route as ApiYoutubeAnalyticsRouteImport } from './routes/api/youtube/analytics'
+import { Route as ApiYoutubeChannelsRouteImport } from './routes/api/youtube/channels'
+import { Route as ApiYoutubeDisconnectRouteImport } from './routes/api/youtube/disconnect'
+import { Route as ApiYoutubeRevenueRouteImport } from './routes/api/youtube/revenue'
+import { Route as ApiYoutubeSchedulerRouteImport } from './routes/api/youtube/scheduler'
+import { Route as ApiYoutubeFeedbackIndexRouteImport } from './routes/api/youtube/feedback/index'
+import { Route as ApiYoutubeMarketSearchRouteImport } from './routes/api/youtube/market/search'
+import { Route as ApiYoutubeMarketTopicsRouteImport } from './routes/api/youtube/market/topics'
+import { Route as ApiYoutubeOauthCallbackRouteImport } from './routes/api/youtube/oauth/callback'
+import { Route as ApiYoutubeOauthConnectRouteImport } from './routes/api/youtube/oauth/connect'
+import { Route as ApiYoutubePublishIndexRouteImport } from './routes/api/youtube/publish/index'
+import { Route as ApiYoutubePublishOperationsRouteImport } from './routes/api/youtube/publish/operations'
+import { Route as ApiYoutubePublishSchedulerRouteImport } from './routes/api/youtube/publish/scheduler'
+import { Route as ApiYoutubePublishingAlertsIndexRouteImport } from './routes/api/youtube/publishing-alerts/index'
+import { Route as ApiYoutubePublishingAlertsAlertIdRouteImport } from './routes/api/youtube/publishing-alerts/$alertId'
+import { Route as ApiYoutubeRecoveryIndexRouteImport } from './routes/api/youtube/recovery/index'
+import { Route as ApiYoutubeRecoveryActionIdRouteImport } from './routes/api/youtube/recovery/$actionId'
+import { Route as ApiYoutubeRecoveryKillSwitchRouteImport } from './routes/api/youtube/recovery/kill-switch'
+import { Route as ApiYoutubeRevenueStreamsIndexRouteImport } from './routes/api/youtube/revenue-streams/index'
+import { Route as ApiYoutubeStrategyIndexRouteImport } from './routes/api/youtube/strategy/index'
+import { Route as ApiYoutubeStrategySnapshotRouteImport } from './routes/api/youtube/strategy/snapshot'
+import { Route as ApiYoutubeVideosIndexRouteImport } from './routes/api/youtube/videos/index'
+import { Route as ApiYoutubeWebhookDeliveryIndexRouteImport } from './routes/api/youtube/webhook-delivery/index'
+import { Route as ApiYoutubeWebhookDeliveryDeliveryIdRouteImport } from './routes/api/youtube/webhook-delivery/$deliveryId'
+import { Route as ApiYoutubeWebhooksIndexRouteImport } from './routes/api/youtube/webhooks/index'
+import { Route as ApiYoutubeWebhooksEndpointIdRouteImport } from './routes/api/youtube/webhooks/$endpointId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -76,7 +93,7 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiRoute = ApiRouteImport.update({
+const ApiRouteRoute = ApiRouteRouteImport.update({
   id: '/api',
   path: '/api',
   getParentRoute: () => rootRouteImport,
@@ -121,101 +138,72 @@ const ProtectedDashboardRoute = ProtectedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => ProtectedRoute,
 } as any)
+const ApiAiCapabilitiesRoute = ApiAiCapabilitiesRouteImport.update({
+  id: '/ai-capabilities',
+  path: '/ai-capabilities',
+  getParentRoute: () => ApiRouteRoute,
+} as any)
 const ApiAiProvidersRoute = ApiAiProvidersRouteImport.update({
   id: '/ai-providers',
   path: '/ai-providers',
-  getParentRoute: () => ApiRoute,
+  getParentRoute: () => ApiRouteRoute,
 } as any)
 const ApiContactRoute = ApiContactRouteImport.update({
   id: '/contact',
   path: '/contact',
-  getParentRoute: () => ApiRoute,
+  getParentRoute: () => ApiRouteRoute,
 } as any)
 const ApiGenerateRoute = ApiGenerateRouteImport.update({
   id: '/generate',
   path: '/generate',
-  getParentRoute: () => ApiRoute,
+  getParentRoute: () => ApiRouteRoute,
 } as any)
 const ApiHealthRoute = ApiHealthRouteImport.update({
   id: '/health',
   path: '/health',
-  getParentRoute: () => ApiRoute,
+  getParentRoute: () => ApiRouteRoute,
 } as any)
 const ApiHistoryRoute = ApiHistoryRouteImport.update({
   id: '/history',
   path: '/history',
-  getParentRoute: () => ApiRoute,
+  getParentRoute: () => ApiRouteRoute,
 } as any)
 const ApiLocaleRoute = ApiLocaleRouteImport.update({
   id: '/locale',
   path: '/locale',
-  getParentRoute: () => ApiRoute,
+  getParentRoute: () => ApiRouteRoute,
 } as any)
 const ApiMessagesRoute = ApiMessagesRouteImport.update({
   id: '/messages',
   path: '/messages',
-  getParentRoute: () => ApiRoute,
+  getParentRoute: () => ApiRouteRoute,
 } as any)
-const ApiNotificationsRoute = ApiNotificationsRouteImport.update({
-  id: '/notifications',
-  path: '/notifications',
-  getParentRoute: () => ApiRoute,
+const ApiRightsEvidenceRoute = ApiRightsEvidenceRouteImport.update({
+  id: '/rights-evidence',
+  path: '/rights-evidence',
+  getParentRoute: () => ApiRouteRoute,
 } as any)
 const ApiSettingsRoute = ApiSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
-  getParentRoute: () => ApiRoute,
-} as any)
-const ApiVideoRoute = ApiVideoRouteImport.update({
-  id: '/video',
-  path: '/video',
-  getParentRoute: () => ApiRoute,
-} as any)
-const ApiYoutubeMarketSearchRoute = ApiYoutubeMarketSearchRouteImport.update({
-  id: '/youtube/market/search',
-  path: '/youtube/market/search',
-  getParentRoute: () => ApiRoute,
-} as any)
-const ApiYoutubeOauthConnectRoute = ApiYoutubeOauthConnectRouteImport.update({
-  id: '/youtube/oauth/connect',
-  path: '/youtube/oauth/connect',
-  getParentRoute: () => ApiRoute,
-} as any)
-const ApiYoutubeOauthCallbackRoute = ApiYoutubeOauthCallbackRouteImport.update({
-  id: '/youtube/oauth/callback',
-  path: '/youtube/oauth/callback',
-  getParentRoute: () => ApiRoute,
-} as any)
-const ApiYoutubeChannelsRoute = ApiYoutubeChannelsRouteImport.update({
-  id: '/youtube/channels',
-  path: '/youtube/channels',
-  getParentRoute: () => ApiRoute,
-} as any)
-const ApiYoutubeAnalyticsRoute = ApiYoutubeAnalyticsRouteImport.update({
-  id: '/youtube/analytics',
-  path: '/youtube/analytics',
-  getParentRoute: () => ApiRoute,
-} as any)
-const ApiYoutubeDisconnectRoute = ApiYoutubeDisconnectRouteImport.update({
-  id: '/youtube/disconnect',
-  path: '/youtube/disconnect',
-  getParentRoute: () => ApiRoute,
-} as any)
-const ApiYoutubeMarketTopicsRoute = ApiYoutubeMarketTopicsRouteImport.update({
-  id: '/youtube/market/topics',
-  path: '/youtube/market/topics',
-  getParentRoute: () => ApiRoute,
-} as any)
-const ApiYoutubeSchedulerRoute = ApiYoutubeSchedulerRouteImport.update({
-  id: '/youtube/scheduler',
-  path: '/youtube/scheduler',
-  getParentRoute: () => ApiRoute,
+  getParentRoute: () => ApiRouteRoute,
 } as any)
 const ApiStudioRoute = ApiStudioRouteImport.update({
   id: '/studio',
   path: '/studio',
-  getParentRoute: () => ApiRoute,
+  getParentRoute: () => ApiRouteRoute,
 } as any)
+const ProtectedDashboardIndexRoute = ProtectedDashboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProtectedDashboardRoute,
+} as any)
+const ProtectedDashboardAnalyticsRoute =
+  ProtectedDashboardAnalyticsRouteImport.update({
+    id: '/analytics',
+    path: '/analytics',
+    getParentRoute: () => ProtectedDashboardRoute,
+  } as any)
 const ProtectedDashboardHistoryRoute =
   ProtectedDashboardHistoryRouteImport.update({
     id: '/history',
@@ -234,10 +222,46 @@ const ProtectedDashboardProvidersRoute =
     path: '/providers',
     getParentRoute: () => ProtectedDashboardRoute,
   } as any)
+const ProtectedDashboardPublishingRoute =
+  ProtectedDashboardPublishingRouteImport.update({
+    id: '/publishing',
+    path: '/publishing',
+    getParentRoute: () => ProtectedDashboardRoute,
+  } as any)
+const ProtectedDashboardResearchRoute =
+  ProtectedDashboardResearchRouteImport.update({
+    id: '/research',
+    path: '/research',
+    getParentRoute: () => ProtectedDashboardRoute,
+  } as any)
+const ProtectedDashboardRevenueRoute =
+  ProtectedDashboardRevenueRouteImport.update({
+    id: '/revenue',
+    path: '/revenue',
+    getParentRoute: () => ProtectedDashboardRoute,
+  } as any)
 const ProtectedDashboardSettingsRoute =
   ProtectedDashboardSettingsRouteImport.update({
     id: '/settings',
     path: '/settings',
+    getParentRoute: () => ProtectedDashboardRoute,
+  } as any)
+const ProtectedDashboardStrategyRoute =
+  ProtectedDashboardStrategyRouteImport.update({
+    id: '/strategy',
+    path: '/strategy',
+    getParentRoute: () => ProtectedDashboardRoute,
+  } as any)
+const ProtectedDashboardStudioRoute =
+  ProtectedDashboardStudioRouteImport.update({
+    id: '/studio',
+    path: '/studio',
+    getParentRoute: () => ProtectedDashboardRoute,
+  } as any)
+const ProtectedDashboardVideoStudioRoute =
+  ProtectedDashboardVideoStudioRouteImport.update({
+    id: '/video-studio',
+    path: '/video-studio',
     getParentRoute: () => ProtectedDashboardRoute,
   } as any)
 const ProtectedDashboardVideosRoute =
@@ -246,34 +270,11 @@ const ProtectedDashboardVideosRoute =
     path: '/videos',
     getParentRoute: () => ProtectedDashboardRoute,
   } as any)
-const ProtectedDashboardPublishingRoute = ProtectedDashboardPublishingRouteImport.update({
-  id: '/publishing',
-  path: '/publishing',
-  getParentRoute: () => ProtectedDashboardRoute,
+const ApiAiProvidersModelsRoute = ApiAiProvidersModelsRouteImport.update({
+  id: '/models',
+  path: '/models',
+  getParentRoute: () => ApiAiProvidersRoute,
 } as any)
-const ProtectedDashboardResearchRoute = ProtectedDashboardResearchRouteImport.update({
-  id: '/research',
-  path: '/research',
-  getParentRoute: () => ProtectedDashboardRoute,
-} as any)
-const ProtectedDashboardAnalyticsRoute = ProtectedDashboardAnalyticsRouteImport.update({
-  id: '/analytics',
-  path: '/analytics',
-  getParentRoute: () => ProtectedDashboardRoute,
-} as any)
-const ProtectedDashboardStudioRoute = ProtectedDashboardStudioRouteImport.update({
-  id: '/studio',
-  path: '/studio',
-  getParentRoute: () => ProtectedDashboardRoute,
-} as any)
-const ProtectedDashboardStrategyRoute = ProtectedDashboardStrategyRouteImport.update({ id: '/strategy', path: '/strategy', getParentRoute: () => ProtectedDashboardRoute } as any)
-const ProtectedDashboardRevenueRoute = ProtectedDashboardRevenueRouteImport.update({ id: '/revenue', path: '/revenue', getParentRoute: () => ProtectedDashboardRoute } as any)
-const ApiYoutubeStrategyRoute = ApiYoutubeStrategyRouteImport.update({ id: '/youtube/strategy', path: '/youtube/strategy', getParentRoute: () => ApiRoute } as any)
-const ApiYoutubeStrategySnapshotRoute = ApiYoutubeStrategySnapshotRouteImport.update({ id: '/youtube/strategy/snapshot', path: '/youtube/strategy/snapshot', getParentRoute: () => ApiRoute } as any)
-const ApiYoutubeRevenueRoute = ApiYoutubeRevenueRouteImport.update({ id: '/youtube/revenue', path: '/youtube/revenue', getParentRoute: () => ApiRoute } as any)
-const ApiYoutubePublishRoute = ApiYoutubePublishRouteImport.update({ id: '/youtube/publish', path: '/youtube/publish', getParentRoute: () => ApiRoute } as any)
-const ApiYoutubePublishSchedulerRoute = ApiYoutubePublishSchedulerRouteImport.update({ id: '/youtube/publish/scheduler', path: '/youtube/publish/scheduler', getParentRoute: () => ApiRoute } as any)
-const ApiYoutubePublishOperationsRoute = ApiYoutubePublishOperationsRouteImport.update({ id: '/youtube/publish/operations', path: '/youtube/publish/operations', getParentRoute: () => ApiRoute } as any)
 const ApiAiProvidersTestRoute = ApiAiProvidersTestRouteImport.update({
   id: '/test',
   path: '/test',
@@ -282,23 +283,174 @@ const ApiAiProvidersTestRoute = ApiAiProvidersTestRouteImport.update({
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/auth/$',
   path: '/auth/$',
-  getParentRoute: () => ApiRoute,
+  getParentRoute: () => ApiRouteRoute,
+} as any)
+const ApiNotificationsIndexRoute = ApiNotificationsIndexRouteImport.update({
+  id: '/notifications/',
+  path: '/notifications/',
+  getParentRoute: () => ApiRouteRoute,
 } as any)
 const ApiNotificationsIdRoute = ApiNotificationsIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => ApiNotificationsRoute,
+  id: '/notifications/$id',
+  path: '/notifications/$id',
+  getParentRoute: () => ApiRouteRoute,
+} as any)
+const ApiVideoIndexRoute = ApiVideoIndexRouteImport.update({
+  id: '/video/',
+  path: '/video/',
+  getParentRoute: () => ApiRouteRoute,
 } as any)
 const ApiVideoFileRoute = ApiVideoFileRouteImport.update({
-  id: '/file',
-  path: '/file',
-  getParentRoute: () => ApiVideoRoute,
+  id: '/video/file',
+  path: '/video/file',
+  getParentRoute: () => ApiRouteRoute,
 } as any)
+const ApiYoutubeAnalyticsRoute = ApiYoutubeAnalyticsRouteImport.update({
+  id: '/youtube/analytics',
+  path: '/youtube/analytics',
+  getParentRoute: () => ApiRouteRoute,
+} as any)
+const ApiYoutubeChannelsRoute = ApiYoutubeChannelsRouteImport.update({
+  id: '/youtube/channels',
+  path: '/youtube/channels',
+  getParentRoute: () => ApiRouteRoute,
+} as any)
+const ApiYoutubeDisconnectRoute = ApiYoutubeDisconnectRouteImport.update({
+  id: '/youtube/disconnect',
+  path: '/youtube/disconnect',
+  getParentRoute: () => ApiRouteRoute,
+} as any)
+const ApiYoutubeRevenueRoute = ApiYoutubeRevenueRouteImport.update({
+  id: '/youtube/revenue',
+  path: '/youtube/revenue',
+  getParentRoute: () => ApiRouteRoute,
+} as any)
+const ApiYoutubeSchedulerRoute = ApiYoutubeSchedulerRouteImport.update({
+  id: '/youtube/scheduler',
+  path: '/youtube/scheduler',
+  getParentRoute: () => ApiRouteRoute,
+} as any)
+const ApiYoutubeFeedbackIndexRoute = ApiYoutubeFeedbackIndexRouteImport.update({
+  id: '/youtube/feedback/',
+  path: '/youtube/feedback/',
+  getParentRoute: () => ApiRouteRoute,
+} as any)
+const ApiYoutubeMarketSearchRoute = ApiYoutubeMarketSearchRouteImport.update({
+  id: '/youtube/market/search',
+  path: '/youtube/market/search',
+  getParentRoute: () => ApiRouteRoute,
+} as any)
+const ApiYoutubeMarketTopicsRoute = ApiYoutubeMarketTopicsRouteImport.update({
+  id: '/youtube/market/topics',
+  path: '/youtube/market/topics',
+  getParentRoute: () => ApiRouteRoute,
+} as any)
+const ApiYoutubeOauthCallbackRoute = ApiYoutubeOauthCallbackRouteImport.update({
+  id: '/youtube/oauth/callback',
+  path: '/youtube/oauth/callback',
+  getParentRoute: () => ApiRouteRoute,
+} as any)
+const ApiYoutubeOauthConnectRoute = ApiYoutubeOauthConnectRouteImport.update({
+  id: '/youtube/oauth/connect',
+  path: '/youtube/oauth/connect',
+  getParentRoute: () => ApiRouteRoute,
+} as any)
+const ApiYoutubePublishIndexRoute = ApiYoutubePublishIndexRouteImport.update({
+  id: '/youtube/publish/',
+  path: '/youtube/publish/',
+  getParentRoute: () => ApiRouteRoute,
+} as any)
+const ApiYoutubePublishOperationsRoute =
+  ApiYoutubePublishOperationsRouteImport.update({
+    id: '/youtube/publish/operations',
+    path: '/youtube/publish/operations',
+    getParentRoute: () => ApiRouteRoute,
+  } as any)
+const ApiYoutubePublishSchedulerRoute =
+  ApiYoutubePublishSchedulerRouteImport.update({
+    id: '/youtube/publish/scheduler',
+    path: '/youtube/publish/scheduler',
+    getParentRoute: () => ApiRouteRoute,
+  } as any)
+const ApiYoutubePublishingAlertsIndexRoute =
+  ApiYoutubePublishingAlertsIndexRouteImport.update({
+    id: '/youtube/publishing-alerts/',
+    path: '/youtube/publishing-alerts/',
+    getParentRoute: () => ApiRouteRoute,
+  } as any)
+const ApiYoutubePublishingAlertsAlertIdRoute =
+  ApiYoutubePublishingAlertsAlertIdRouteImport.update({
+    id: '/youtube/publishing-alerts/$alertId',
+    path: '/youtube/publishing-alerts/$alertId',
+    getParentRoute: () => ApiRouteRoute,
+  } as any)
+const ApiYoutubeRecoveryIndexRoute = ApiYoutubeRecoveryIndexRouteImport.update({
+  id: '/youtube/recovery/',
+  path: '/youtube/recovery/',
+  getParentRoute: () => ApiRouteRoute,
+} as any)
+const ApiYoutubeRecoveryActionIdRoute =
+  ApiYoutubeRecoveryActionIdRouteImport.update({
+    id: '/youtube/recovery/$actionId',
+    path: '/youtube/recovery/$actionId',
+    getParentRoute: () => ApiRouteRoute,
+  } as any)
+const ApiYoutubeRecoveryKillSwitchRoute =
+  ApiYoutubeRecoveryKillSwitchRouteImport.update({
+    id: '/youtube/recovery/kill-switch',
+    path: '/youtube/recovery/kill-switch',
+    getParentRoute: () => ApiRouteRoute,
+  } as any)
+const ApiYoutubeRevenueStreamsIndexRoute =
+  ApiYoutubeRevenueStreamsIndexRouteImport.update({
+    id: '/youtube/revenue-streams/',
+    path: '/youtube/revenue-streams/',
+    getParentRoute: () => ApiRouteRoute,
+  } as any)
+const ApiYoutubeStrategyIndexRoute = ApiYoutubeStrategyIndexRouteImport.update({
+  id: '/youtube/strategy/',
+  path: '/youtube/strategy/',
+  getParentRoute: () => ApiRouteRoute,
+} as any)
+const ApiYoutubeStrategySnapshotRoute =
+  ApiYoutubeStrategySnapshotRouteImport.update({
+    id: '/youtube/strategy/snapshot',
+    path: '/youtube/strategy/snapshot',
+    getParentRoute: () => ApiRouteRoute,
+  } as any)
+const ApiYoutubeVideosIndexRoute = ApiYoutubeVideosIndexRouteImport.update({
+  id: '/youtube/videos/',
+  path: '/youtube/videos/',
+  getParentRoute: () => ApiRouteRoute,
+} as any)
+const ApiYoutubeWebhookDeliveryIndexRoute =
+  ApiYoutubeWebhookDeliveryIndexRouteImport.update({
+    id: '/youtube/webhook-delivery/',
+    path: '/youtube/webhook-delivery/',
+    getParentRoute: () => ApiRouteRoute,
+  } as any)
+const ApiYoutubeWebhookDeliveryDeliveryIdRoute =
+  ApiYoutubeWebhookDeliveryDeliveryIdRouteImport.update({
+    id: '/youtube/webhook-delivery/$deliveryId',
+    path: '/youtube/webhook-delivery/$deliveryId',
+    getParentRoute: () => ApiRouteRoute,
+  } as any)
+const ApiYoutubeWebhooksIndexRoute = ApiYoutubeWebhooksIndexRouteImport.update({
+  id: '/youtube/webhooks/',
+  path: '/youtube/webhooks/',
+  getParentRoute: () => ApiRouteRoute,
+} as any)
+const ApiYoutubeWebhooksEndpointIdRoute =
+  ApiYoutubeWebhooksEndpointIdRouteImport.update({
+    id: '/youtube/webhooks/$endpointId',
+    path: '/youtube/webhooks/$endpointId',
+    getParentRoute: () => ApiRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api': typeof ApiRouteRouteWithChildren
   '/about': typeof AboutRoute
-  '/api': typeof ApiRouteWithChildren
   '/contact': typeof ContactRoute
   '/login': typeof LoginRoute
   '/policy': typeof PolicyRoute
@@ -307,6 +459,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tos': typeof TosRoute
   '/dashboard': typeof ProtectedDashboardRouteWithChildren
+  '/api/ai-capabilities': typeof ApiAiCapabilitiesRoute
   '/api/ai-providers': typeof ApiAiProvidersRouteWithChildren
   '/api/contact': typeof ApiContactRoute
   '/api/generate': typeof ApiGenerateRoute
@@ -314,44 +467,60 @@ export interface FileRoutesByFullPath {
   '/api/history': typeof ApiHistoryRoute
   '/api/locale': typeof ApiLocaleRoute
   '/api/messages': typeof ApiMessagesRoute
-  '/api/notifications': typeof ApiNotificationsRouteWithChildren
+  '/api/rights-evidence': typeof ApiRightsEvidenceRoute
   '/api/settings': typeof ApiSettingsRoute
-  '/api/video': typeof ApiVideoRouteWithChildren
+  '/api/studio': typeof ApiStudioRoute
+  '/dashboard/analytics': typeof ProtectedDashboardAnalyticsRoute
   '/dashboard/history': typeof ProtectedDashboardHistoryRoute
   '/dashboard/messages': typeof ProtectedDashboardMessagesRoute
   '/dashboard/providers': typeof ProtectedDashboardProvidersRoute
-  '/dashboard/settings': typeof ProtectedDashboardSettingsRoute
-  '/dashboard/videos': typeof ProtectedDashboardVideosRoute
-  '/dashboard/research': typeof ProtectedDashboardResearchRoute
-  '/dashboard/analytics': typeof ProtectedDashboardAnalyticsRoute
-  '/dashboard/studio': typeof ProtectedDashboardStudioRoute
-  '/dashboard/strategy': typeof ProtectedDashboardStrategyRoute
-  '/dashboard/revenue': typeof ProtectedDashboardRevenueRoute
   '/dashboard/publishing': typeof ProtectedDashboardPublishingRoute
+  '/dashboard/research': typeof ProtectedDashboardResearchRoute
+  '/dashboard/revenue': typeof ProtectedDashboardRevenueRoute
+  '/dashboard/settings': typeof ProtectedDashboardSettingsRoute
+  '/dashboard/strategy': typeof ProtectedDashboardStrategyRoute
+  '/dashboard/studio': typeof ProtectedDashboardStudioRoute
+  '/dashboard/video-studio': typeof ProtectedDashboardVideoStudioRoute
+  '/dashboard/videos': typeof ProtectedDashboardVideosRoute
+  '/api/ai-providers/models': typeof ApiAiProvidersModelsRoute
   '/api/ai-providers/test': typeof ApiAiProvidersTestRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/notifications/$id': typeof ApiNotificationsIdRoute
   '/api/video/file': typeof ApiVideoFileRoute
-  '/api/youtube/market/search': typeof ApiYoutubeMarketSearchRoute
-  '/api/youtube/oauth/connect': typeof ApiYoutubeOauthConnectRoute
-  '/api/youtube/oauth/callback': typeof ApiYoutubeOauthCallbackRoute
-  '/api/youtube/channels': typeof ApiYoutubeChannelsRoute
   '/api/youtube/analytics': typeof ApiYoutubeAnalyticsRoute
+  '/api/youtube/channels': typeof ApiYoutubeChannelsRoute
   '/api/youtube/disconnect': typeof ApiYoutubeDisconnectRoute
-  '/api/youtube/scheduler': typeof ApiYoutubeSchedulerRoute
-  '/api/youtube/market/topics': typeof ApiYoutubeMarketTopicsRoute
-  '/api/youtube/strategy': typeof ApiYoutubeStrategyRoute
-  '/api/youtube/strategy/snapshot': typeof ApiYoutubeStrategySnapshotRoute
   '/api/youtube/revenue': typeof ApiYoutubeRevenueRoute
-  '/api/youtube/publish': typeof ApiYoutubePublishRoute
-  '/api/youtube/publish/scheduler': typeof ApiYoutubePublishSchedulerRoute
+  '/api/youtube/scheduler': typeof ApiYoutubeSchedulerRoute
+  '/dashboard/': typeof ProtectedDashboardIndexRoute
+  '/api/notifications/': typeof ApiNotificationsIndexRoute
+  '/api/video/': typeof ApiVideoIndexRoute
+  '/api/youtube/market/search': typeof ApiYoutubeMarketSearchRoute
+  '/api/youtube/market/topics': typeof ApiYoutubeMarketTopicsRoute
+  '/api/youtube/oauth/callback': typeof ApiYoutubeOauthCallbackRoute
+  '/api/youtube/oauth/connect': typeof ApiYoutubeOauthConnectRoute
   '/api/youtube/publish/operations': typeof ApiYoutubePublishOperationsRoute
-  '/api/studio': typeof ApiStudioRoute
+  '/api/youtube/publish/scheduler': typeof ApiYoutubePublishSchedulerRoute
+  '/api/youtube/publishing-alerts/$alertId': typeof ApiYoutubePublishingAlertsAlertIdRoute
+  '/api/youtube/recovery/$actionId': typeof ApiYoutubeRecoveryActionIdRoute
+  '/api/youtube/recovery/kill-switch': typeof ApiYoutubeRecoveryKillSwitchRoute
+  '/api/youtube/strategy/snapshot': typeof ApiYoutubeStrategySnapshotRoute
+  '/api/youtube/webhook-delivery/$deliveryId': typeof ApiYoutubeWebhookDeliveryDeliveryIdRoute
+  '/api/youtube/webhooks/$endpointId': typeof ApiYoutubeWebhooksEndpointIdRoute
+  '/api/youtube/feedback/': typeof ApiYoutubeFeedbackIndexRoute
+  '/api/youtube/publish/': typeof ApiYoutubePublishIndexRoute
+  '/api/youtube/publishing-alerts/': typeof ApiYoutubePublishingAlertsIndexRoute
+  '/api/youtube/recovery/': typeof ApiYoutubeRecoveryIndexRoute
+  '/api/youtube/revenue-streams/': typeof ApiYoutubeRevenueStreamsIndexRoute
+  '/api/youtube/strategy/': typeof ApiYoutubeStrategyIndexRoute
+  '/api/youtube/videos/': typeof ApiYoutubeVideosIndexRoute
+  '/api/youtube/webhook-delivery/': typeof ApiYoutubeWebhookDeliveryIndexRoute
+  '/api/youtube/webhooks/': typeof ApiYoutubeWebhooksIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api': typeof ApiRouteRouteWithChildren
   '/about': typeof AboutRoute
-  '/api': typeof ApiRouteWithChildren
   '/contact': typeof ContactRoute
   '/login': typeof LoginRoute
   '/policy': typeof PolicyRoute
@@ -359,7 +528,7 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tos': typeof TosRoute
-  '/dashboard': typeof ProtectedDashboardRouteWithChildren
+  '/api/ai-capabilities': typeof ApiAiCapabilitiesRoute
   '/api/ai-providers': typeof ApiAiProvidersRouteWithChildren
   '/api/contact': typeof ApiContactRoute
   '/api/generate': typeof ApiGenerateRoute
@@ -367,42 +536,62 @@ export interface FileRoutesByTo {
   '/api/history': typeof ApiHistoryRoute
   '/api/locale': typeof ApiLocaleRoute
   '/api/messages': typeof ApiMessagesRoute
-  '/api/notifications': typeof ApiNotificationsRouteWithChildren
+  '/api/rights-evidence': typeof ApiRightsEvidenceRoute
   '/api/settings': typeof ApiSettingsRoute
-  '/api/video': typeof ApiVideoRouteWithChildren
+  '/api/studio': typeof ApiStudioRoute
+  '/dashboard/analytics': typeof ProtectedDashboardAnalyticsRoute
   '/dashboard/history': typeof ProtectedDashboardHistoryRoute
   '/dashboard/messages': typeof ProtectedDashboardMessagesRoute
   '/dashboard/providers': typeof ProtectedDashboardProvidersRoute
-  '/dashboard/settings': typeof ProtectedDashboardSettingsRoute
-  '/dashboard/videos': typeof ProtectedDashboardVideosRoute
+  '/dashboard/publishing': typeof ProtectedDashboardPublishingRoute
   '/dashboard/research': typeof ProtectedDashboardResearchRoute
-  '/dashboard/analytics': typeof ProtectedDashboardAnalyticsRoute
-  '/dashboard/studio': typeof ProtectedDashboardStudioRoute
-  '/dashboard/strategy': typeof ProtectedDashboardStrategyRoute
   '/dashboard/revenue': typeof ProtectedDashboardRevenueRoute
+  '/dashboard/settings': typeof ProtectedDashboardSettingsRoute
+  '/dashboard/strategy': typeof ProtectedDashboardStrategyRoute
+  '/dashboard/studio': typeof ProtectedDashboardStudioRoute
+  '/dashboard/video-studio': typeof ProtectedDashboardVideoStudioRoute
+  '/dashboard/videos': typeof ProtectedDashboardVideosRoute
+  '/api/ai-providers/models': typeof ApiAiProvidersModelsRoute
   '/api/ai-providers/test': typeof ApiAiProvidersTestRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/notifications/$id': typeof ApiNotificationsIdRoute
   '/api/video/file': typeof ApiVideoFileRoute
-  '/api/youtube/market/search': typeof ApiYoutubeMarketSearchRoute
-  '/api/youtube/oauth/connect': typeof ApiYoutubeOauthConnectRoute
-  '/api/youtube/oauth/callback': typeof ApiYoutubeOauthCallbackRoute
-  '/api/youtube/channels': typeof ApiYoutubeChannelsRoute
   '/api/youtube/analytics': typeof ApiYoutubeAnalyticsRoute
+  '/api/youtube/channels': typeof ApiYoutubeChannelsRoute
   '/api/youtube/disconnect': typeof ApiYoutubeDisconnectRoute
-  '/api/youtube/scheduler': typeof ApiYoutubeSchedulerRoute
-  '/api/youtube/market/topics': typeof ApiYoutubeMarketTopicsRoute
-  '/api/youtube/strategy': typeof ApiYoutubeStrategyRoute
-  '/api/youtube/strategy/snapshot': typeof ApiYoutubeStrategySnapshotRoute
   '/api/youtube/revenue': typeof ApiYoutubeRevenueRoute
-  '/api/studio': typeof ApiStudioRoute
+  '/api/youtube/scheduler': typeof ApiYoutubeSchedulerRoute
+  '/dashboard': typeof ProtectedDashboardIndexRoute
+  '/api/notifications': typeof ApiNotificationsIndexRoute
+  '/api/video': typeof ApiVideoIndexRoute
+  '/api/youtube/market/search': typeof ApiYoutubeMarketSearchRoute
+  '/api/youtube/market/topics': typeof ApiYoutubeMarketTopicsRoute
+  '/api/youtube/oauth/callback': typeof ApiYoutubeOauthCallbackRoute
+  '/api/youtube/oauth/connect': typeof ApiYoutubeOauthConnectRoute
+  '/api/youtube/publish/operations': typeof ApiYoutubePublishOperationsRoute
+  '/api/youtube/publish/scheduler': typeof ApiYoutubePublishSchedulerRoute
+  '/api/youtube/publishing-alerts/$alertId': typeof ApiYoutubePublishingAlertsAlertIdRoute
+  '/api/youtube/recovery/$actionId': typeof ApiYoutubeRecoveryActionIdRoute
+  '/api/youtube/recovery/kill-switch': typeof ApiYoutubeRecoveryKillSwitchRoute
+  '/api/youtube/strategy/snapshot': typeof ApiYoutubeStrategySnapshotRoute
+  '/api/youtube/webhook-delivery/$deliveryId': typeof ApiYoutubeWebhookDeliveryDeliveryIdRoute
+  '/api/youtube/webhooks/$endpointId': typeof ApiYoutubeWebhooksEndpointIdRoute
+  '/api/youtube/feedback': typeof ApiYoutubeFeedbackIndexRoute
+  '/api/youtube/publish': typeof ApiYoutubePublishIndexRoute
+  '/api/youtube/publishing-alerts': typeof ApiYoutubePublishingAlertsIndexRoute
+  '/api/youtube/recovery': typeof ApiYoutubeRecoveryIndexRoute
+  '/api/youtube/revenue-streams': typeof ApiYoutubeRevenueStreamsIndexRoute
+  '/api/youtube/strategy': typeof ApiYoutubeStrategyIndexRoute
+  '/api/youtube/videos': typeof ApiYoutubeVideosIndexRoute
+  '/api/youtube/webhook-delivery': typeof ApiYoutubeWebhookDeliveryIndexRoute
+  '/api/youtube/webhooks': typeof ApiYoutubeWebhooksIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api': typeof ApiRouteRouteWithChildren
   '/_protected': typeof ProtectedRouteWithChildren
   '/about': typeof AboutRoute
-  '/api': typeof ApiRouteWithChildren
   '/contact': typeof ContactRoute
   '/login': typeof LoginRoute
   '/policy': typeof PolicyRoute
@@ -411,6 +600,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tos': typeof TosRoute
   '/_protected/dashboard': typeof ProtectedDashboardRouteWithChildren
+  '/api/ai-capabilities': typeof ApiAiCapabilitiesRoute
   '/api/ai-providers': typeof ApiAiProvidersRouteWithChildren
   '/api/contact': typeof ApiContactRoute
   '/api/generate': typeof ApiGenerateRoute
@@ -418,43 +608,62 @@ export interface FileRoutesById {
   '/api/history': typeof ApiHistoryRoute
   '/api/locale': typeof ApiLocaleRoute
   '/api/messages': typeof ApiMessagesRoute
-  '/api/notifications': typeof ApiNotificationsRouteWithChildren
+  '/api/rights-evidence': typeof ApiRightsEvidenceRoute
   '/api/settings': typeof ApiSettingsRoute
-  '/api/video': typeof ApiVideoRouteWithChildren
+  '/api/studio': typeof ApiStudioRoute
+  '/_protected/dashboard/analytics': typeof ProtectedDashboardAnalyticsRoute
   '/_protected/dashboard/history': typeof ProtectedDashboardHistoryRoute
   '/_protected/dashboard/messages': typeof ProtectedDashboardMessagesRoute
   '/_protected/dashboard/providers': typeof ProtectedDashboardProvidersRoute
-  '/_protected/dashboard/settings': typeof ProtectedDashboardSettingsRoute
-  '/_protected/dashboard/videos': typeof ProtectedDashboardVideosRoute
-  '/_protected/dashboard/research': typeof ProtectedDashboardResearchRoute
-  '/_protected/dashboard/analytics': typeof ProtectedDashboardAnalyticsRoute
-  '/_protected/dashboard/studio': typeof ProtectedDashboardStudioRoute
-  '/_protected/dashboard/strategy': typeof ProtectedDashboardStrategyRoute
-  '/_protected/dashboard/revenue': typeof ProtectedDashboardRevenueRoute
   '/_protected/dashboard/publishing': typeof ProtectedDashboardPublishingRoute
+  '/_protected/dashboard/research': typeof ProtectedDashboardResearchRoute
+  '/_protected/dashboard/revenue': typeof ProtectedDashboardRevenueRoute
+  '/_protected/dashboard/settings': typeof ProtectedDashboardSettingsRoute
+  '/_protected/dashboard/strategy': typeof ProtectedDashboardStrategyRoute
+  '/_protected/dashboard/studio': typeof ProtectedDashboardStudioRoute
+  '/_protected/dashboard/video-studio': typeof ProtectedDashboardVideoStudioRoute
+  '/_protected/dashboard/videos': typeof ProtectedDashboardVideosRoute
+  '/api/ai-providers/models': typeof ApiAiProvidersModelsRoute
   '/api/ai-providers/test': typeof ApiAiProvidersTestRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/notifications/$id': typeof ApiNotificationsIdRoute
   '/api/video/file': typeof ApiVideoFileRoute
-  '/api/youtube/market/search': typeof ApiYoutubeMarketSearchRoute
-  '/api/youtube/oauth/connect': typeof ApiYoutubeOauthConnectRoute
-  '/api/youtube/oauth/callback': typeof ApiYoutubeOauthCallbackRoute
-  '/api/youtube/channels': typeof ApiYoutubeChannelsRoute
   '/api/youtube/analytics': typeof ApiYoutubeAnalyticsRoute
+  '/api/youtube/channels': typeof ApiYoutubeChannelsRoute
   '/api/youtube/disconnect': typeof ApiYoutubeDisconnectRoute
-  '/api/youtube/scheduler': typeof ApiYoutubeSchedulerRoute
-  '/api/youtube/market/topics': typeof ApiYoutubeMarketTopicsRoute
-  '/api/youtube/strategy': typeof ApiYoutubeStrategyRoute
-  '/api/youtube/strategy/snapshot': typeof ApiYoutubeStrategySnapshotRoute
   '/api/youtube/revenue': typeof ApiYoutubeRevenueRoute
-  '/api/studio': typeof ApiStudioRoute
+  '/api/youtube/scheduler': typeof ApiYoutubeSchedulerRoute
+  '/_protected/dashboard/': typeof ProtectedDashboardIndexRoute
+  '/api/notifications/': typeof ApiNotificationsIndexRoute
+  '/api/video/': typeof ApiVideoIndexRoute
+  '/api/youtube/market/search': typeof ApiYoutubeMarketSearchRoute
+  '/api/youtube/market/topics': typeof ApiYoutubeMarketTopicsRoute
+  '/api/youtube/oauth/callback': typeof ApiYoutubeOauthCallbackRoute
+  '/api/youtube/oauth/connect': typeof ApiYoutubeOauthConnectRoute
+  '/api/youtube/publish/operations': typeof ApiYoutubePublishOperationsRoute
+  '/api/youtube/publish/scheduler': typeof ApiYoutubePublishSchedulerRoute
+  '/api/youtube/publishing-alerts/$alertId': typeof ApiYoutubePublishingAlertsAlertIdRoute
+  '/api/youtube/recovery/$actionId': typeof ApiYoutubeRecoveryActionIdRoute
+  '/api/youtube/recovery/kill-switch': typeof ApiYoutubeRecoveryKillSwitchRoute
+  '/api/youtube/strategy/snapshot': typeof ApiYoutubeStrategySnapshotRoute
+  '/api/youtube/webhook-delivery/$deliveryId': typeof ApiYoutubeWebhookDeliveryDeliveryIdRoute
+  '/api/youtube/webhooks/$endpointId': typeof ApiYoutubeWebhooksEndpointIdRoute
+  '/api/youtube/feedback/': typeof ApiYoutubeFeedbackIndexRoute
+  '/api/youtube/publish/': typeof ApiYoutubePublishIndexRoute
+  '/api/youtube/publishing-alerts/': typeof ApiYoutubePublishingAlertsIndexRoute
+  '/api/youtube/recovery/': typeof ApiYoutubeRecoveryIndexRoute
+  '/api/youtube/revenue-streams/': typeof ApiYoutubeRevenueStreamsIndexRoute
+  '/api/youtube/strategy/': typeof ApiYoutubeStrategyIndexRoute
+  '/api/youtube/videos/': typeof ApiYoutubeVideosIndexRoute
+  '/api/youtube/webhook-delivery/': typeof ApiYoutubeWebhookDeliveryIndexRoute
+  '/api/youtube/webhooks/': typeof ApiYoutubeWebhooksIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/about'
     | '/api'
+    | '/about'
     | '/contact'
     | '/login'
     | '/policy'
@@ -463,6 +672,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/tos'
     | '/dashboard'
+    | '/api/ai-capabilities'
     | '/api/ai-providers'
     | '/api/contact'
     | '/api/generate'
@@ -470,43 +680,60 @@ export interface FileRouteTypes {
     | '/api/history'
     | '/api/locale'
     | '/api/messages'
-    | '/api/notifications'
+    | '/api/rights-evidence'
     | '/api/settings'
-    | '/api/video'
+    | '/api/studio'
+    | '/dashboard/analytics'
     | '/dashboard/history'
     | '/dashboard/messages'
     | '/dashboard/providers'
-    | '/dashboard/settings'
-    | '/dashboard/videos'
-    | '/dashboard/research'
-    | '/dashboard/analytics'
-    | '/dashboard/studio'
-    | '/dashboard/strategy'
-    | '/dashboard/revenue'
     | '/dashboard/publishing'
+    | '/dashboard/research'
+    | '/dashboard/revenue'
+    | '/dashboard/settings'
+    | '/dashboard/strategy'
+    | '/dashboard/studio'
+    | '/dashboard/video-studio'
+    | '/dashboard/videos'
+    | '/api/ai-providers/models'
     | '/api/ai-providers/test'
     | '/api/auth/$'
     | '/api/notifications/$id'
     | '/api/video/file'
-    | '/api/youtube/market/search'
-    | '/api/youtube/oauth/connect'
-    | '/api/youtube/oauth/callback'
-    | '/api/youtube/channels'
     | '/api/youtube/analytics'
+    | '/api/youtube/channels'
     | '/api/youtube/disconnect'
-    | '/api/youtube/market/topics'
-    | '/api/youtube/strategy'
-    | '/api/youtube/strategy/snapshot'
     | '/api/youtube/revenue'
-    | '/api/youtube/publish'
-    | '/api/youtube/publish/scheduler'
     | '/api/youtube/scheduler'
-    | '/api/studio'
+    | '/dashboard/'
+    | '/api/notifications/'
+    | '/api/video/'
+    | '/api/youtube/market/search'
+    | '/api/youtube/market/topics'
+    | '/api/youtube/oauth/callback'
+    | '/api/youtube/oauth/connect'
+    | '/api/youtube/publish/operations'
+    | '/api/youtube/publish/scheduler'
+    | '/api/youtube/publishing-alerts/$alertId'
+    | '/api/youtube/recovery/$actionId'
+    | '/api/youtube/recovery/kill-switch'
+    | '/api/youtube/strategy/snapshot'
+    | '/api/youtube/webhook-delivery/$deliveryId'
+    | '/api/youtube/webhooks/$endpointId'
+    | '/api/youtube/feedback/'
+    | '/api/youtube/publish/'
+    | '/api/youtube/publishing-alerts/'
+    | '/api/youtube/recovery/'
+    | '/api/youtube/revenue-streams/'
+    | '/api/youtube/strategy/'
+    | '/api/youtube/videos/'
+    | '/api/youtube/webhook-delivery/'
+    | '/api/youtube/webhooks/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/about'
     | '/api'
+    | '/about'
     | '/contact'
     | '/login'
     | '/policy'
@@ -514,7 +741,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/tos'
-    | '/dashboard'
+    | '/api/ai-capabilities'
     | '/api/ai-providers'
     | '/api/contact'
     | '/api/generate'
@@ -522,42 +749,61 @@ export interface FileRouteTypes {
     | '/api/history'
     | '/api/locale'
     | '/api/messages'
-    | '/api/notifications'
+    | '/api/rights-evidence'
     | '/api/settings'
-    | '/api/video'
+    | '/api/studio'
+    | '/dashboard/analytics'
     | '/dashboard/history'
     | '/dashboard/messages'
     | '/dashboard/providers'
-    | '/dashboard/settings'
-    | '/dashboard/videos'
-    | '/dashboard/research'
-    | '/dashboard/analytics'
-    | '/dashboard/studio'
-    | '/dashboard/strategy'
-    | '/dashboard/revenue'
     | '/dashboard/publishing'
+    | '/dashboard/research'
+    | '/dashboard/revenue'
+    | '/dashboard/settings'
+    | '/dashboard/strategy'
+    | '/dashboard/studio'
+    | '/dashboard/video-studio'
+    | '/dashboard/videos'
+    | '/api/ai-providers/models'
     | '/api/ai-providers/test'
     | '/api/auth/$'
     | '/api/notifications/$id'
     | '/api/video/file'
-    | '/api/youtube/market/search'
-    | '/api/youtube/oauth/connect'
-    | '/api/youtube/oauth/callback'
-    | '/api/youtube/channels'
     | '/api/youtube/analytics'
+    | '/api/youtube/channels'
     | '/api/youtube/disconnect'
-    | '/api/youtube/market/topics'
-    | '/api/youtube/strategy'
-    | '/api/youtube/strategy/snapshot'
     | '/api/youtube/revenue'
     | '/api/youtube/scheduler'
-    | '/api/studio'
+    | '/dashboard'
+    | '/api/notifications'
+    | '/api/video'
+    | '/api/youtube/market/search'
+    | '/api/youtube/market/topics'
+    | '/api/youtube/oauth/callback'
+    | '/api/youtube/oauth/connect'
+    | '/api/youtube/publish/operations'
+    | '/api/youtube/publish/scheduler'
+    | '/api/youtube/publishing-alerts/$alertId'
+    | '/api/youtube/recovery/$actionId'
+    | '/api/youtube/recovery/kill-switch'
+    | '/api/youtube/strategy/snapshot'
+    | '/api/youtube/webhook-delivery/$deliveryId'
+    | '/api/youtube/webhooks/$endpointId'
+    | '/api/youtube/feedback'
+    | '/api/youtube/publish'
+    | '/api/youtube/publishing-alerts'
+    | '/api/youtube/recovery'
+    | '/api/youtube/revenue-streams'
+    | '/api/youtube/strategy'
+    | '/api/youtube/videos'
+    | '/api/youtube/webhook-delivery'
+    | '/api/youtube/webhooks'
   id:
     | '__root__'
     | '/'
+    | '/api'
     | '/_protected'
     | '/about'
-    | '/api'
     | '/contact'
     | '/login'
     | '/policy'
@@ -566,6 +812,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/tos'
     | '/_protected/dashboard'
+    | '/api/ai-capabilities'
     | '/api/ai-providers'
     | '/api/contact'
     | '/api/generate'
@@ -573,43 +820,62 @@ export interface FileRouteTypes {
     | '/api/history'
     | '/api/locale'
     | '/api/messages'
-    | '/api/notifications'
+    | '/api/rights-evidence'
     | '/api/settings'
-    | '/api/video'
+    | '/api/studio'
+    | '/_protected/dashboard/analytics'
     | '/_protected/dashboard/history'
     | '/_protected/dashboard/messages'
     | '/_protected/dashboard/providers'
-    | '/_protected/dashboard/settings'
-    | '/_protected/dashboard/videos'
-    | '/_protected/dashboard/research'
-    | '/_protected/dashboard/analytics'
-    | '/_protected/dashboard/studio'
-    | '/_protected/dashboard/strategy'
-    | '/_protected/dashboard/revenue'
     | '/_protected/dashboard/publishing'
+    | '/_protected/dashboard/research'
+    | '/_protected/dashboard/revenue'
+    | '/_protected/dashboard/settings'
+    | '/_protected/dashboard/strategy'
+    | '/_protected/dashboard/studio'
+    | '/_protected/dashboard/video-studio'
+    | '/_protected/dashboard/videos'
+    | '/api/ai-providers/models'
     | '/api/ai-providers/test'
     | '/api/auth/$'
     | '/api/notifications/$id'
     | '/api/video/file'
-    | '/api/youtube/market/search'
-    | '/api/youtube/oauth/connect'
-    | '/api/youtube/oauth/callback'
-    | '/api/youtube/channels'
     | '/api/youtube/analytics'
+    | '/api/youtube/channels'
     | '/api/youtube/disconnect'
-    | '/api/youtube/market/topics'
-    | '/api/youtube/strategy'
-    | '/api/youtube/strategy/snapshot'
     | '/api/youtube/revenue'
     | '/api/youtube/scheduler'
-    | '/api/studio'
+    | '/_protected/dashboard/'
+    | '/api/notifications/'
+    | '/api/video/'
+    | '/api/youtube/market/search'
+    | '/api/youtube/market/topics'
+    | '/api/youtube/oauth/callback'
+    | '/api/youtube/oauth/connect'
+    | '/api/youtube/publish/operations'
+    | '/api/youtube/publish/scheduler'
+    | '/api/youtube/publishing-alerts/$alertId'
+    | '/api/youtube/recovery/$actionId'
+    | '/api/youtube/recovery/kill-switch'
+    | '/api/youtube/strategy/snapshot'
+    | '/api/youtube/webhook-delivery/$deliveryId'
+    | '/api/youtube/webhooks/$endpointId'
+    | '/api/youtube/feedback/'
+    | '/api/youtube/publish/'
+    | '/api/youtube/publishing-alerts/'
+    | '/api/youtube/recovery/'
+    | '/api/youtube/revenue-streams/'
+    | '/api/youtube/strategy/'
+    | '/api/youtube/videos/'
+    | '/api/youtube/webhook-delivery/'
+    | '/api/youtube/webhooks/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiRouteRoute: typeof ApiRouteRouteWithChildren
   ProtectedRoute: typeof ProtectedRouteWithChildren
   AboutRoute: typeof AboutRoute
-  ApiRoute: typeof ApiRouteWithChildren
   ContactRoute: typeof ContactRoute
   LoginRoute: typeof LoginRoute
   PolicyRoute: typeof PolicyRoute
@@ -646,7 +912,7 @@ declare module '@tanstack/react-router' {
       id: '/api'
       path: '/api'
       fullPath: '/api'
-      preLoaderRoute: typeof ApiRouteImport
+      preLoaderRoute: typeof ApiRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -705,75 +971,96 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedDashboardRouteImport
       parentRoute: typeof ProtectedRoute
     }
+    '/api/ai-capabilities': {
+      id: '/api/ai-capabilities'
+      path: '/ai-capabilities'
+      fullPath: '/api/ai-capabilities'
+      preLoaderRoute: typeof ApiAiCapabilitiesRouteImport
+      parentRoute: typeof ApiRouteRoute
+    }
     '/api/ai-providers': {
       id: '/api/ai-providers'
       path: '/ai-providers'
       fullPath: '/api/ai-providers'
       preLoaderRoute: typeof ApiAiProvidersRouteImport
-      parentRoute: typeof ApiRoute
+      parentRoute: typeof ApiRouteRoute
     }
     '/api/contact': {
       id: '/api/contact'
       path: '/contact'
       fullPath: '/api/contact'
       preLoaderRoute: typeof ApiContactRouteImport
-      parentRoute: typeof ApiRoute
+      parentRoute: typeof ApiRouteRoute
     }
     '/api/generate': {
       id: '/api/generate'
       path: '/generate'
       fullPath: '/api/generate'
       preLoaderRoute: typeof ApiGenerateRouteImport
-      parentRoute: typeof ApiRoute
+      parentRoute: typeof ApiRouteRoute
     }
     '/api/health': {
       id: '/api/health'
       path: '/health'
       fullPath: '/api/health'
       preLoaderRoute: typeof ApiHealthRouteImport
-      parentRoute: typeof ApiRoute
+      parentRoute: typeof ApiRouteRoute
     }
     '/api/history': {
       id: '/api/history'
       path: '/history'
       fullPath: '/api/history'
       preLoaderRoute: typeof ApiHistoryRouteImport
-      parentRoute: typeof ApiRoute
+      parentRoute: typeof ApiRouteRoute
     }
     '/api/locale': {
       id: '/api/locale'
       path: '/locale'
       fullPath: '/api/locale'
       preLoaderRoute: typeof ApiLocaleRouteImport
-      parentRoute: typeof ApiRoute
+      parentRoute: typeof ApiRouteRoute
     }
     '/api/messages': {
       id: '/api/messages'
       path: '/messages'
       fullPath: '/api/messages'
       preLoaderRoute: typeof ApiMessagesRouteImport
-      parentRoute: typeof ApiRoute
+      parentRoute: typeof ApiRouteRoute
     }
-    '/api/notifications': {
-      id: '/api/notifications'
-      path: '/notifications'
-      fullPath: '/api/notifications'
-      preLoaderRoute: typeof ApiNotificationsRouteImport
-      parentRoute: typeof ApiRoute
+    '/api/rights-evidence': {
+      id: '/api/rights-evidence'
+      path: '/rights-evidence'
+      fullPath: '/api/rights-evidence'
+      preLoaderRoute: typeof ApiRightsEvidenceRouteImport
+      parentRoute: typeof ApiRouteRoute
     }
     '/api/settings': {
       id: '/api/settings'
       path: '/settings'
       fullPath: '/api/settings'
       preLoaderRoute: typeof ApiSettingsRouteImport
-      parentRoute: typeof ApiRoute
+      parentRoute: typeof ApiRouteRoute
     }
-    '/api/video': {
-      id: '/api/video'
-      path: '/video'
-      fullPath: '/api/video'
-      preLoaderRoute: typeof ApiVideoRouteImport
-      parentRoute: typeof ApiRoute
+    '/api/studio': {
+      id: '/api/studio'
+      path: '/studio'
+      fullPath: '/api/studio'
+      preLoaderRoute: typeof ApiStudioRouteImport
+      parentRoute: typeof ApiRouteRoute
+    }
+    '/_protected/dashboard/': {
+      id: '/_protected/dashboard/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof ProtectedDashboardIndexRouteImport
+      parentRoute: typeof ProtectedDashboardRoute
+    }
+    '/_protected/dashboard/analytics': {
+      id: '/_protected/dashboard/analytics'
+      path: '/analytics'
+      fullPath: '/dashboard/analytics'
+      preLoaderRoute: typeof ProtectedDashboardAnalyticsRouteImport
+      parentRoute: typeof ProtectedDashboardRoute
     }
     '/_protected/dashboard/history': {
       id: '/_protected/dashboard/history'
@@ -796,18 +1083,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedDashboardProvidersRouteImport
       parentRoute: typeof ProtectedDashboardRoute
     }
-    '/_protected/dashboard/settings': {
-      id: '/_protected/dashboard/settings'
-      path: '/settings'
-      fullPath: '/dashboard/settings'
-      preLoaderRoute: typeof ProtectedDashboardSettingsRouteImport
-      parentRoute: typeof ProtectedDashboardRoute
-    }
-    '/_protected/dashboard/videos': {
-      id: '/_protected/dashboard/videos'
-      path: '/videos'
-      fullPath: '/dashboard/videos'
-      preLoaderRoute: typeof ProtectedDashboardVideosRouteImport
+    '/_protected/dashboard/publishing': {
+      id: '/_protected/dashboard/publishing'
+      path: '/publishing'
+      fullPath: '/dashboard/publishing'
+      preLoaderRoute: typeof ProtectedDashboardPublishingRouteImport
       parentRoute: typeof ProtectedDashboardRoute
     }
     '/_protected/dashboard/research': {
@@ -817,18 +1097,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedDashboardResearchRouteImport
       parentRoute: typeof ProtectedDashboardRoute
     }
-    '/_protected/dashboard/analytics': {
-      id: '/_protected/dashboard/analytics'
-      path: '/analytics'
-      fullPath: '/dashboard/analytics'
-      preLoaderRoute: typeof ProtectedDashboardAnalyticsRouteImport
+    '/_protected/dashboard/revenue': {
+      id: '/_protected/dashboard/revenue'
+      path: '/revenue'
+      fullPath: '/dashboard/revenue'
+      preLoaderRoute: typeof ProtectedDashboardRevenueRouteImport
       parentRoute: typeof ProtectedDashboardRoute
     }
-    '/_protected/dashboard/studio': {
-      id: '/_protected/dashboard/studio'
-      path: '/studio'
-      fullPath: '/dashboard/studio'
-      preLoaderRoute: typeof ProtectedDashboardStudioRouteImport
+    '/_protected/dashboard/settings': {
+      id: '/_protected/dashboard/settings'
+      path: '/settings'
+      fullPath: '/dashboard/settings'
+      preLoaderRoute: typeof ProtectedDashboardSettingsRouteImport
       parentRoute: typeof ProtectedDashboardRoute
     }
     '/_protected/dashboard/strategy': {
@@ -838,19 +1118,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedDashboardStrategyRouteImport
       parentRoute: typeof ProtectedDashboardRoute
     }
-    '/_protected/dashboard/publishing': {
-      id: '/_protected/dashboard/publishing'
-      path: '/publishing'
-      fullPath: '/dashboard/publishing'
-      preLoaderRoute: typeof ProtectedDashboardPublishingRouteImport
+    '/_protected/dashboard/studio': {
+      id: '/_protected/dashboard/studio'
+      path: '/studio'
+      fullPath: '/dashboard/studio'
+      preLoaderRoute: typeof ProtectedDashboardStudioRouteImport
       parentRoute: typeof ProtectedDashboardRoute
     }
-    '/_protected/dashboard/revenue': {
-      id: '/_protected/dashboard/revenue'
-      path: '/revenue'
-      fullPath: '/dashboard/revenue'
-      preLoaderRoute: typeof ProtectedDashboardRevenueRouteImport
+    '/_protected/dashboard/video-studio': {
+      id: '/_protected/dashboard/video-studio'
+      path: '/video-studio'
+      fullPath: '/dashboard/video-studio'
+      preLoaderRoute: typeof ProtectedDashboardVideoStudioRouteImport
       parentRoute: typeof ProtectedDashboardRoute
+    }
+    '/_protected/dashboard/videos': {
+      id: '/_protected/dashboard/videos'
+      path: '/videos'
+      fullPath: '/dashboard/videos'
+      preLoaderRoute: typeof ProtectedDashboardVideosRouteImport
+      parentRoute: typeof ProtectedDashboardRoute
+    }
+    '/api/ai-providers/models': {
+      id: '/api/ai-providers/models'
+      path: '/models'
+      fullPath: '/api/ai-providers/models'
+      preLoaderRoute: typeof ApiAiProvidersModelsRouteImport
+      parentRoute: typeof ApiAiProvidersRoute
     }
     '/api/ai-providers/test': {
       id: '/api/ai-providers/test'
@@ -864,156 +1158,361 @@ declare module '@tanstack/react-router' {
       path: '/auth/$'
       fullPath: '/api/auth/$'
       preLoaderRoute: typeof ApiAuthSplatRouteImport
-      parentRoute: typeof ApiRoute
+      parentRoute: typeof ApiRouteRoute
+    }
+    '/api/notifications/': {
+      id: '/api/notifications/'
+      path: '/notifications'
+      fullPath: '/api/notifications/'
+      preLoaderRoute: typeof ApiNotificationsIndexRouteImport
+      parentRoute: typeof ApiRouteRoute
     }
     '/api/notifications/$id': {
       id: '/api/notifications/$id'
-      path: '/$id'
+      path: '/notifications/$id'
       fullPath: '/api/notifications/$id'
       preLoaderRoute: typeof ApiNotificationsIdRouteImport
-      parentRoute: typeof ApiNotificationsRoute
+      parentRoute: typeof ApiRouteRoute
+    }
+    '/api/video/': {
+      id: '/api/video/'
+      path: '/video'
+      fullPath: '/api/video/'
+      preLoaderRoute: typeof ApiVideoIndexRouteImport
+      parentRoute: typeof ApiRouteRoute
     }
     '/api/video/file': {
       id: '/api/video/file'
-      path: '/file'
+      path: '/video/file'
       fullPath: '/api/video/file'
       preLoaderRoute: typeof ApiVideoFileRouteImport
-      parentRoute: typeof ApiVideoRoute
-    }
-    '/api/youtube/market/search': {
-      id: '/api/youtube/market/search'
-      path: '/youtube/market/search'
-      fullPath: '/api/youtube/market/search'
-      preLoaderRoute: typeof ApiYoutubeMarketSearchRouteImport
-      parentRoute: typeof ApiRoute
-    }
-    '/api/youtube/oauth/connect': {
-      id: '/api/youtube/oauth/connect'
-      path: '/youtube/oauth/connect'
-      fullPath: '/api/youtube/oauth/connect'
-      preLoaderRoute: typeof ApiYoutubeOauthConnectRouteImport
-      parentRoute: typeof ApiRoute
-    }
-    '/api/youtube/oauth/callback': {
-      id: '/api/youtube/oauth/callback'
-      path: '/youtube/oauth/callback'
-      fullPath: '/api/youtube/oauth/callback'
-      preLoaderRoute: typeof ApiYoutubeOauthCallbackRouteImport
-      parentRoute: typeof ApiRoute
-    }
-    '/api/youtube/channels': {
-      id: '/api/youtube/channels'
-      path: '/youtube/channels'
-      fullPath: '/api/youtube/channels'
-      preLoaderRoute: typeof ApiYoutubeChannelsRouteImport
-      parentRoute: typeof ApiRoute
+      parentRoute: typeof ApiRouteRoute
     }
     '/api/youtube/analytics': {
       id: '/api/youtube/analytics'
       path: '/youtube/analytics'
       fullPath: '/api/youtube/analytics'
       preLoaderRoute: typeof ApiYoutubeAnalyticsRouteImport
-      parentRoute: typeof ApiRoute
+      parentRoute: typeof ApiRouteRoute
+    }
+    '/api/youtube/channels': {
+      id: '/api/youtube/channels'
+      path: '/youtube/channels'
+      fullPath: '/api/youtube/channels'
+      preLoaderRoute: typeof ApiYoutubeChannelsRouteImport
+      parentRoute: typeof ApiRouteRoute
     }
     '/api/youtube/disconnect': {
       id: '/api/youtube/disconnect'
       path: '/youtube/disconnect'
       fullPath: '/api/youtube/disconnect'
       preLoaderRoute: typeof ApiYoutubeDisconnectRouteImport
-      parentRoute: typeof ApiRoute
-    }
-    '/api/youtube/market/topics': {
-      id: '/api/youtube/market/topics'
-      path: '/youtube/market/topics'
-      fullPath: '/api/youtube/market/topics'
-      preLoaderRoute: typeof ApiYoutubeMarketTopicsRouteImport
-      parentRoute: typeof ApiRoute
-    }
-    '/api/youtube/strategy': {
-      id: '/api/youtube/strategy'
-      path: '/youtube/strategy'
-      fullPath: '/api/youtube/strategy'
-      preLoaderRoute: typeof ApiYoutubeStrategyRouteImport
-      parentRoute: typeof ApiRoute
-    }
-    '/api/youtube/strategy/snapshot': {
-      id: '/api/youtube/strategy/snapshot'
-      path: '/youtube/strategy/snapshot'
-      fullPath: '/api/youtube/strategy/snapshot'
-      preLoaderRoute: typeof ApiYoutubeStrategySnapshotRouteImport
-      parentRoute: typeof ApiRoute
+      parentRoute: typeof ApiRouteRoute
     }
     '/api/youtube/revenue': {
       id: '/api/youtube/revenue'
       path: '/youtube/revenue'
       fullPath: '/api/youtube/revenue'
       preLoaderRoute: typeof ApiYoutubeRevenueRouteImport
-      parentRoute: typeof ApiRoute
-    }
-    '/api/youtube/publish': {
-      id: '/api/youtube/publish'
-      path: '/youtube/publish'
-      fullPath: '/api/youtube/publish'
-      preLoaderRoute: typeof ApiYoutubePublishRouteImport
-      parentRoute: typeof ApiRoute
-    }
-    '/api/youtube/publish/scheduler': {
-      id: '/api/youtube/publish/scheduler'
-      path: '/youtube/publish/scheduler'
-      fullPath: '/api/youtube/publish/scheduler'
-      preLoaderRoute: typeof ApiYoutubePublishSchedulerRouteImport
-      parentRoute: typeof ApiRoute
-    }
-    '/api/youtube/publish/operations': {
-      id: '/api/youtube/publish/operations'
-      path: '/youtube/publish/operations'
-      fullPath: '/api/youtube/publish/operations'
-      preLoaderRoute: typeof ApiYoutubePublishOperationsRouteImport
-      parentRoute: typeof ApiRoute
-    }
-    '/api/studio': {
-      id: '/api/studio'
-      path: '/studio'
-      fullPath: '/api/studio'
-      preLoaderRoute: typeof ApiStudioRouteImport
-      parentRoute: typeof ApiRoute
+      parentRoute: typeof ApiRouteRoute
     }
     '/api/youtube/scheduler': {
       id: '/api/youtube/scheduler'
       path: '/youtube/scheduler'
       fullPath: '/api/youtube/scheduler'
       preLoaderRoute: typeof ApiYoutubeSchedulerRouteImport
-      parentRoute: typeof ApiRoute
+      parentRoute: typeof ApiRouteRoute
+    }
+    '/api/youtube/feedback/': {
+      id: '/api/youtube/feedback/'
+      path: '/youtube/feedback'
+      fullPath: '/api/youtube/feedback/'
+      preLoaderRoute: typeof ApiYoutubeFeedbackIndexRouteImport
+      parentRoute: typeof ApiRouteRoute
+    }
+    '/api/youtube/market/search': {
+      id: '/api/youtube/market/search'
+      path: '/youtube/market/search'
+      fullPath: '/api/youtube/market/search'
+      preLoaderRoute: typeof ApiYoutubeMarketSearchRouteImport
+      parentRoute: typeof ApiRouteRoute
+    }
+    '/api/youtube/market/topics': {
+      id: '/api/youtube/market/topics'
+      path: '/youtube/market/topics'
+      fullPath: '/api/youtube/market/topics'
+      preLoaderRoute: typeof ApiYoutubeMarketTopicsRouteImport
+      parentRoute: typeof ApiRouteRoute
+    }
+    '/api/youtube/oauth/callback': {
+      id: '/api/youtube/oauth/callback'
+      path: '/youtube/oauth/callback'
+      fullPath: '/api/youtube/oauth/callback'
+      preLoaderRoute: typeof ApiYoutubeOauthCallbackRouteImport
+      parentRoute: typeof ApiRouteRoute
+    }
+    '/api/youtube/oauth/connect': {
+      id: '/api/youtube/oauth/connect'
+      path: '/youtube/oauth/connect'
+      fullPath: '/api/youtube/oauth/connect'
+      preLoaderRoute: typeof ApiYoutubeOauthConnectRouteImport
+      parentRoute: typeof ApiRouteRoute
+    }
+    '/api/youtube/publish/': {
+      id: '/api/youtube/publish/'
+      path: '/youtube/publish'
+      fullPath: '/api/youtube/publish/'
+      preLoaderRoute: typeof ApiYoutubePublishIndexRouteImport
+      parentRoute: typeof ApiRouteRoute
+    }
+    '/api/youtube/publish/operations': {
+      id: '/api/youtube/publish/operations'
+      path: '/youtube/publish/operations'
+      fullPath: '/api/youtube/publish/operations'
+      preLoaderRoute: typeof ApiYoutubePublishOperationsRouteImport
+      parentRoute: typeof ApiRouteRoute
+    }
+    '/api/youtube/publish/scheduler': {
+      id: '/api/youtube/publish/scheduler'
+      path: '/youtube/publish/scheduler'
+      fullPath: '/api/youtube/publish/scheduler'
+      preLoaderRoute: typeof ApiYoutubePublishSchedulerRouteImport
+      parentRoute: typeof ApiRouteRoute
+    }
+    '/api/youtube/publishing-alerts/': {
+      id: '/api/youtube/publishing-alerts/'
+      path: '/youtube/publishing-alerts'
+      fullPath: '/api/youtube/publishing-alerts/'
+      preLoaderRoute: typeof ApiYoutubePublishingAlertsIndexRouteImport
+      parentRoute: typeof ApiRouteRoute
+    }
+    '/api/youtube/publishing-alerts/$alertId': {
+      id: '/api/youtube/publishing-alerts/$alertId'
+      path: '/youtube/publishing-alerts/$alertId'
+      fullPath: '/api/youtube/publishing-alerts/$alertId'
+      preLoaderRoute: typeof ApiYoutubePublishingAlertsAlertIdRouteImport
+      parentRoute: typeof ApiRouteRoute
+    }
+    '/api/youtube/recovery/': {
+      id: '/api/youtube/recovery/'
+      path: '/youtube/recovery'
+      fullPath: '/api/youtube/recovery/'
+      preLoaderRoute: typeof ApiYoutubeRecoveryIndexRouteImport
+      parentRoute: typeof ApiRouteRoute
+    }
+    '/api/youtube/recovery/$actionId': {
+      id: '/api/youtube/recovery/$actionId'
+      path: '/youtube/recovery/$actionId'
+      fullPath: '/api/youtube/recovery/$actionId'
+      preLoaderRoute: typeof ApiYoutubeRecoveryActionIdRouteImport
+      parentRoute: typeof ApiRouteRoute
+    }
+    '/api/youtube/recovery/kill-switch': {
+      id: '/api/youtube/recovery/kill-switch'
+      path: '/youtube/recovery/kill-switch'
+      fullPath: '/api/youtube/recovery/kill-switch'
+      preLoaderRoute: typeof ApiYoutubeRecoveryKillSwitchRouteImport
+      parentRoute: typeof ApiRouteRoute
+    }
+    '/api/youtube/revenue-streams/': {
+      id: '/api/youtube/revenue-streams/'
+      path: '/youtube/revenue-streams'
+      fullPath: '/api/youtube/revenue-streams/'
+      preLoaderRoute: typeof ApiYoutubeRevenueStreamsIndexRouteImport
+      parentRoute: typeof ApiRouteRoute
+    }
+    '/api/youtube/strategy/': {
+      id: '/api/youtube/strategy/'
+      path: '/youtube/strategy'
+      fullPath: '/api/youtube/strategy/'
+      preLoaderRoute: typeof ApiYoutubeStrategyIndexRouteImport
+      parentRoute: typeof ApiRouteRoute
+    }
+    '/api/youtube/strategy/snapshot': {
+      id: '/api/youtube/strategy/snapshot'
+      path: '/youtube/strategy/snapshot'
+      fullPath: '/api/youtube/strategy/snapshot'
+      preLoaderRoute: typeof ApiYoutubeStrategySnapshotRouteImport
+      parentRoute: typeof ApiRouteRoute
+    }
+    '/api/youtube/videos/': {
+      id: '/api/youtube/videos/'
+      path: '/youtube/videos'
+      fullPath: '/api/youtube/videos/'
+      preLoaderRoute: typeof ApiYoutubeVideosIndexRouteImport
+      parentRoute: typeof ApiRouteRoute
+    }
+    '/api/youtube/webhook-delivery/': {
+      id: '/api/youtube/webhook-delivery/'
+      path: '/youtube/webhook-delivery'
+      fullPath: '/api/youtube/webhook-delivery/'
+      preLoaderRoute: typeof ApiYoutubeWebhookDeliveryIndexRouteImport
+      parentRoute: typeof ApiRouteRoute
+    }
+    '/api/youtube/webhook-delivery/$deliveryId': {
+      id: '/api/youtube/webhook-delivery/$deliveryId'
+      path: '/youtube/webhook-delivery/$deliveryId'
+      fullPath: '/api/youtube/webhook-delivery/$deliveryId'
+      preLoaderRoute: typeof ApiYoutubeWebhookDeliveryDeliveryIdRouteImport
+      parentRoute: typeof ApiRouteRoute
+    }
+    '/api/youtube/webhooks/': {
+      id: '/api/youtube/webhooks/'
+      path: '/youtube/webhooks'
+      fullPath: '/api/youtube/webhooks/'
+      preLoaderRoute: typeof ApiYoutubeWebhooksIndexRouteImport
+      parentRoute: typeof ApiRouteRoute
+    }
+    '/api/youtube/webhooks/$endpointId': {
+      id: '/api/youtube/webhooks/$endpointId'
+      path: '/youtube/webhooks/$endpointId'
+      fullPath: '/api/youtube/webhooks/$endpointId'
+      preLoaderRoute: typeof ApiYoutubeWebhooksEndpointIdRouteImport
+      parentRoute: typeof ApiRouteRoute
     }
   }
 }
 
+interface ApiAiProvidersRouteChildren {
+  ApiAiProvidersModelsRoute: typeof ApiAiProvidersModelsRoute
+  ApiAiProvidersTestRoute: typeof ApiAiProvidersTestRoute
+}
+
+const ApiAiProvidersRouteChildren: ApiAiProvidersRouteChildren = {
+  ApiAiProvidersModelsRoute: ApiAiProvidersModelsRoute,
+  ApiAiProvidersTestRoute: ApiAiProvidersTestRoute,
+}
+
+const ApiAiProvidersRouteWithChildren = ApiAiProvidersRoute._addFileChildren(
+  ApiAiProvidersRouteChildren,
+)
+
+interface ApiRouteRouteChildren {
+  ApiAiCapabilitiesRoute: typeof ApiAiCapabilitiesRoute
+  ApiAiProvidersRoute: typeof ApiAiProvidersRouteWithChildren
+  ApiContactRoute: typeof ApiContactRoute
+  ApiGenerateRoute: typeof ApiGenerateRoute
+  ApiHealthRoute: typeof ApiHealthRoute
+  ApiHistoryRoute: typeof ApiHistoryRoute
+  ApiLocaleRoute: typeof ApiLocaleRoute
+  ApiMessagesRoute: typeof ApiMessagesRoute
+  ApiRightsEvidenceRoute: typeof ApiRightsEvidenceRoute
+  ApiSettingsRoute: typeof ApiSettingsRoute
+  ApiStudioRoute: typeof ApiStudioRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ApiNotificationsIdRoute: typeof ApiNotificationsIdRoute
+  ApiVideoFileRoute: typeof ApiVideoFileRoute
+  ApiYoutubeAnalyticsRoute: typeof ApiYoutubeAnalyticsRoute
+  ApiYoutubeChannelsRoute: typeof ApiYoutubeChannelsRoute
+  ApiYoutubeDisconnectRoute: typeof ApiYoutubeDisconnectRoute
+  ApiYoutubeRevenueRoute: typeof ApiYoutubeRevenueRoute
+  ApiYoutubeSchedulerRoute: typeof ApiYoutubeSchedulerRoute
+  ApiNotificationsIndexRoute: typeof ApiNotificationsIndexRoute
+  ApiVideoIndexRoute: typeof ApiVideoIndexRoute
+  ApiYoutubeMarketSearchRoute: typeof ApiYoutubeMarketSearchRoute
+  ApiYoutubeMarketTopicsRoute: typeof ApiYoutubeMarketTopicsRoute
+  ApiYoutubeOauthCallbackRoute: typeof ApiYoutubeOauthCallbackRoute
+  ApiYoutubeOauthConnectRoute: typeof ApiYoutubeOauthConnectRoute
+  ApiYoutubePublishOperationsRoute: typeof ApiYoutubePublishOperationsRoute
+  ApiYoutubePublishSchedulerRoute: typeof ApiYoutubePublishSchedulerRoute
+  ApiYoutubePublishingAlertsAlertIdRoute: typeof ApiYoutubePublishingAlertsAlertIdRoute
+  ApiYoutubeRecoveryActionIdRoute: typeof ApiYoutubeRecoveryActionIdRoute
+  ApiYoutubeRecoveryKillSwitchRoute: typeof ApiYoutubeRecoveryKillSwitchRoute
+  ApiYoutubeStrategySnapshotRoute: typeof ApiYoutubeStrategySnapshotRoute
+  ApiYoutubeWebhookDeliveryDeliveryIdRoute: typeof ApiYoutubeWebhookDeliveryDeliveryIdRoute
+  ApiYoutubeWebhooksEndpointIdRoute: typeof ApiYoutubeWebhooksEndpointIdRoute
+  ApiYoutubeFeedbackIndexRoute: typeof ApiYoutubeFeedbackIndexRoute
+  ApiYoutubePublishIndexRoute: typeof ApiYoutubePublishIndexRoute
+  ApiYoutubePublishingAlertsIndexRoute: typeof ApiYoutubePublishingAlertsIndexRoute
+  ApiYoutubeRecoveryIndexRoute: typeof ApiYoutubeRecoveryIndexRoute
+  ApiYoutubeRevenueStreamsIndexRoute: typeof ApiYoutubeRevenueStreamsIndexRoute
+  ApiYoutubeStrategyIndexRoute: typeof ApiYoutubeStrategyIndexRoute
+  ApiYoutubeVideosIndexRoute: typeof ApiYoutubeVideosIndexRoute
+  ApiYoutubeWebhookDeliveryIndexRoute: typeof ApiYoutubeWebhookDeliveryIndexRoute
+  ApiYoutubeWebhooksIndexRoute: typeof ApiYoutubeWebhooksIndexRoute
+}
+
+const ApiRouteRouteChildren: ApiRouteRouteChildren = {
+  ApiAiCapabilitiesRoute: ApiAiCapabilitiesRoute,
+  ApiAiProvidersRoute: ApiAiProvidersRouteWithChildren,
+  ApiContactRoute: ApiContactRoute,
+  ApiGenerateRoute: ApiGenerateRoute,
+  ApiHealthRoute: ApiHealthRoute,
+  ApiHistoryRoute: ApiHistoryRoute,
+  ApiLocaleRoute: ApiLocaleRoute,
+  ApiMessagesRoute: ApiMessagesRoute,
+  ApiRightsEvidenceRoute: ApiRightsEvidenceRoute,
+  ApiSettingsRoute: ApiSettingsRoute,
+  ApiStudioRoute: ApiStudioRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ApiNotificationsIdRoute: ApiNotificationsIdRoute,
+  ApiVideoFileRoute: ApiVideoFileRoute,
+  ApiYoutubeAnalyticsRoute: ApiYoutubeAnalyticsRoute,
+  ApiYoutubeChannelsRoute: ApiYoutubeChannelsRoute,
+  ApiYoutubeDisconnectRoute: ApiYoutubeDisconnectRoute,
+  ApiYoutubeRevenueRoute: ApiYoutubeRevenueRoute,
+  ApiYoutubeSchedulerRoute: ApiYoutubeSchedulerRoute,
+  ApiNotificationsIndexRoute: ApiNotificationsIndexRoute,
+  ApiVideoIndexRoute: ApiVideoIndexRoute,
+  ApiYoutubeMarketSearchRoute: ApiYoutubeMarketSearchRoute,
+  ApiYoutubeMarketTopicsRoute: ApiYoutubeMarketTopicsRoute,
+  ApiYoutubeOauthCallbackRoute: ApiYoutubeOauthCallbackRoute,
+  ApiYoutubeOauthConnectRoute: ApiYoutubeOauthConnectRoute,
+  ApiYoutubePublishOperationsRoute: ApiYoutubePublishOperationsRoute,
+  ApiYoutubePublishSchedulerRoute: ApiYoutubePublishSchedulerRoute,
+  ApiYoutubePublishingAlertsAlertIdRoute:
+    ApiYoutubePublishingAlertsAlertIdRoute,
+  ApiYoutubeRecoveryActionIdRoute: ApiYoutubeRecoveryActionIdRoute,
+  ApiYoutubeRecoveryKillSwitchRoute: ApiYoutubeRecoveryKillSwitchRoute,
+  ApiYoutubeStrategySnapshotRoute: ApiYoutubeStrategySnapshotRoute,
+  ApiYoutubeWebhookDeliveryDeliveryIdRoute:
+    ApiYoutubeWebhookDeliveryDeliveryIdRoute,
+  ApiYoutubeWebhooksEndpointIdRoute: ApiYoutubeWebhooksEndpointIdRoute,
+  ApiYoutubeFeedbackIndexRoute: ApiYoutubeFeedbackIndexRoute,
+  ApiYoutubePublishIndexRoute: ApiYoutubePublishIndexRoute,
+  ApiYoutubePublishingAlertsIndexRoute: ApiYoutubePublishingAlertsIndexRoute,
+  ApiYoutubeRecoveryIndexRoute: ApiYoutubeRecoveryIndexRoute,
+  ApiYoutubeRevenueStreamsIndexRoute: ApiYoutubeRevenueStreamsIndexRoute,
+  ApiYoutubeStrategyIndexRoute: ApiYoutubeStrategyIndexRoute,
+  ApiYoutubeVideosIndexRoute: ApiYoutubeVideosIndexRoute,
+  ApiYoutubeWebhookDeliveryIndexRoute: ApiYoutubeWebhookDeliveryIndexRoute,
+  ApiYoutubeWebhooksIndexRoute: ApiYoutubeWebhooksIndexRoute,
+}
+
+const ApiRouteRouteWithChildren = ApiRouteRoute._addFileChildren(
+  ApiRouteRouteChildren,
+)
+
 interface ProtectedDashboardRouteChildren {
-  ProtectedDashboardStrategyRoute: typeof ProtectedDashboardStrategyRoute
-  ProtectedDashboardRevenueRoute: typeof ProtectedDashboardRevenueRoute
-  ProtectedDashboardPublishingRoute: typeof ProtectedDashboardPublishingRoute
-  ProtectedDashboardStudioRoute: typeof ProtectedDashboardStudioRoute
+  ProtectedDashboardAnalyticsRoute: typeof ProtectedDashboardAnalyticsRoute
   ProtectedDashboardHistoryRoute: typeof ProtectedDashboardHistoryRoute
   ProtectedDashboardMessagesRoute: typeof ProtectedDashboardMessagesRoute
   ProtectedDashboardProvidersRoute: typeof ProtectedDashboardProvidersRoute
-  ProtectedDashboardSettingsRoute: typeof ProtectedDashboardSettingsRoute
-  ProtectedDashboardVideosRoute: typeof ProtectedDashboardVideosRoute
+  ProtectedDashboardPublishingRoute: typeof ProtectedDashboardPublishingRoute
   ProtectedDashboardResearchRoute: typeof ProtectedDashboardResearchRoute
-  ProtectedDashboardAnalyticsRoute: typeof ProtectedDashboardAnalyticsRoute
+  ProtectedDashboardRevenueRoute: typeof ProtectedDashboardRevenueRoute
+  ProtectedDashboardSettingsRoute: typeof ProtectedDashboardSettingsRoute
+  ProtectedDashboardStrategyRoute: typeof ProtectedDashboardStrategyRoute
+  ProtectedDashboardStudioRoute: typeof ProtectedDashboardStudioRoute
+  ProtectedDashboardVideoStudioRoute: typeof ProtectedDashboardVideoStudioRoute
+  ProtectedDashboardVideosRoute: typeof ProtectedDashboardVideosRoute
+  ProtectedDashboardIndexRoute: typeof ProtectedDashboardIndexRoute
 }
 
 const ProtectedDashboardRouteChildren: ProtectedDashboardRouteChildren = {
-  ProtectedDashboardStrategyRoute: ProtectedDashboardStrategyRoute,
-  ProtectedDashboardRevenueRoute: ProtectedDashboardRevenueRoute,
-  ProtectedDashboardPublishingRoute: ProtectedDashboardPublishingRoute,
-  ProtectedDashboardStudioRoute: ProtectedDashboardStudioRoute,
+  ProtectedDashboardAnalyticsRoute: ProtectedDashboardAnalyticsRoute,
   ProtectedDashboardHistoryRoute: ProtectedDashboardHistoryRoute,
   ProtectedDashboardMessagesRoute: ProtectedDashboardMessagesRoute,
   ProtectedDashboardProvidersRoute: ProtectedDashboardProvidersRoute,
-  ProtectedDashboardSettingsRoute: ProtectedDashboardSettingsRoute,
-  ProtectedDashboardVideosRoute: ProtectedDashboardVideosRoute,
+  ProtectedDashboardPublishingRoute: ProtectedDashboardPublishingRoute,
   ProtectedDashboardResearchRoute: ProtectedDashboardResearchRoute,
-  ProtectedDashboardAnalyticsRoute: ProtectedDashboardAnalyticsRoute,
+  ProtectedDashboardRevenueRoute: ProtectedDashboardRevenueRoute,
+  ProtectedDashboardSettingsRoute: ProtectedDashboardSettingsRoute,
+  ProtectedDashboardStrategyRoute: ProtectedDashboardStrategyRoute,
+  ProtectedDashboardStudioRoute: ProtectedDashboardStudioRoute,
+  ProtectedDashboardVideoStudioRoute: ProtectedDashboardVideoStudioRoute,
+  ProtectedDashboardVideosRoute: ProtectedDashboardVideosRoute,
+  ProtectedDashboardIndexRoute: ProtectedDashboardIndexRoute,
 }
 
 const ProtectedDashboardRouteWithChildren =
@@ -1031,106 +1530,11 @@ const ProtectedRouteWithChildren = ProtectedRoute._addFileChildren(
   ProtectedRouteChildren,
 )
 
-interface ApiAiProvidersRouteChildren {
-  ApiAiProvidersTestRoute: typeof ApiAiProvidersTestRoute
-}
-
-const ApiAiProvidersRouteChildren: ApiAiProvidersRouteChildren = {
-  ApiAiProvidersTestRoute: ApiAiProvidersTestRoute,
-}
-
-const ApiAiProvidersRouteWithChildren = ApiAiProvidersRoute._addFileChildren(
-  ApiAiProvidersRouteChildren,
-)
-
-interface ApiNotificationsRouteChildren {
-  ApiNotificationsIdRoute: typeof ApiNotificationsIdRoute
-}
-
-const ApiNotificationsRouteChildren: ApiNotificationsRouteChildren = {
-  ApiNotificationsIdRoute: ApiNotificationsIdRoute,
-}
-
-const ApiNotificationsRouteWithChildren =
-  ApiNotificationsRoute._addFileChildren(ApiNotificationsRouteChildren)
-
-interface ApiVideoRouteChildren {
-  ApiVideoFileRoute: typeof ApiVideoFileRoute
-}
-
-const ApiVideoRouteChildren: ApiVideoRouteChildren = {
-  ApiVideoFileRoute: ApiVideoFileRoute,
-}
-
-const ApiVideoRouteWithChildren = ApiVideoRoute._addFileChildren(
-  ApiVideoRouteChildren,
-)
-
-interface ApiRouteChildren {
-  ApiStudioRoute: typeof ApiStudioRoute
-  ApiAiProvidersRoute: typeof ApiAiProvidersRouteWithChildren
-  ApiContactRoute: typeof ApiContactRoute
-  ApiGenerateRoute: typeof ApiGenerateRoute
-  ApiHealthRoute: typeof ApiHealthRoute
-  ApiHistoryRoute: typeof ApiHistoryRoute
-  ApiLocaleRoute: typeof ApiLocaleRoute
-  ApiMessagesRoute: typeof ApiMessagesRoute
-  ApiNotificationsRoute: typeof ApiNotificationsRouteWithChildren
-  ApiSettingsRoute: typeof ApiSettingsRoute
-  ApiVideoRoute: typeof ApiVideoRouteWithChildren
-  ApiYoutubeMarketSearchRoute: typeof ApiYoutubeMarketSearchRoute
-  ApiYoutubeOauthConnectRoute: typeof ApiYoutubeOauthConnectRoute
-  ApiYoutubeOauthCallbackRoute: typeof ApiYoutubeOauthCallbackRoute
-  ApiYoutubeChannelsRoute: typeof ApiYoutubeChannelsRoute
-  ApiYoutubeAnalyticsRoute: typeof ApiYoutubeAnalyticsRoute
-  ApiYoutubeDisconnectRoute: typeof ApiYoutubeDisconnectRoute
-  ApiYoutubeMarketTopicsRoute: typeof ApiYoutubeMarketTopicsRoute
-  ApiYoutubeSchedulerRoute: typeof ApiYoutubeSchedulerRoute
-  ApiYoutubeStrategyRoute: typeof ApiYoutubeStrategyRoute
-  ApiYoutubeStrategySnapshotRoute: typeof ApiYoutubeStrategySnapshotRoute
-  ApiYoutubeRevenueRoute: typeof ApiYoutubeRevenueRoute
-  ApiYoutubePublishRoute: typeof ApiYoutubePublishRoute
-  ApiYoutubePublishSchedulerRoute: typeof ApiYoutubePublishSchedulerRoute
-  ApiYoutubePublishOperationsRoute: typeof ApiYoutubePublishOperationsRoute
-  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
-}
-
-const ApiRouteChildren: ApiRouteChildren = {
-  ApiStudioRoute: ApiStudioRoute,
-  ApiAiProvidersRoute: ApiAiProvidersRouteWithChildren,
-  ApiContactRoute: ApiContactRoute,
-  ApiGenerateRoute: ApiGenerateRoute,
-  ApiHealthRoute: ApiHealthRoute,
-  ApiHistoryRoute: ApiHistoryRoute,
-  ApiLocaleRoute: ApiLocaleRoute,
-  ApiMessagesRoute: ApiMessagesRoute,
-  ApiNotificationsRoute: ApiNotificationsRouteWithChildren,
-  ApiSettingsRoute: ApiSettingsRoute,
-  ApiVideoRoute: ApiVideoRouteWithChildren,
-  ApiYoutubeMarketSearchRoute: ApiYoutubeMarketSearchRoute,
-  ApiYoutubeOauthConnectRoute: ApiYoutubeOauthConnectRoute,
-  ApiYoutubeOauthCallbackRoute: ApiYoutubeOauthCallbackRoute,
-  ApiYoutubeChannelsRoute: ApiYoutubeChannelsRoute,
-  ApiYoutubeAnalyticsRoute: ApiYoutubeAnalyticsRoute,
-  ApiYoutubeDisconnectRoute: ApiYoutubeDisconnectRoute,
-  ApiYoutubeMarketTopicsRoute: ApiYoutubeMarketTopicsRoute,
-  ApiYoutubeSchedulerRoute: ApiYoutubeSchedulerRoute,
-  ApiYoutubeStrategyRoute: ApiYoutubeStrategyRoute,
-  ApiYoutubeStrategySnapshotRoute: ApiYoutubeStrategySnapshotRoute,
-  ApiYoutubeRevenueRoute: ApiYoutubeRevenueRoute,
-  ApiYoutubePublishRoute: ApiYoutubePublishRoute,
-  ApiYoutubePublishSchedulerRoute: ApiYoutubePublishSchedulerRoute,
-  ApiYoutubePublishOperationsRoute: ApiYoutubePublishOperationsRoute,
-  ApiAuthSplatRoute: ApiAuthSplatRoute,
-}
-
-const ApiRouteWithChildren = ApiRoute._addFileChildren(ApiRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiRouteRoute: ApiRouteRouteWithChildren,
   ProtectedRoute: ProtectedRouteWithChildren,
   AboutRoute: AboutRoute,
-  ApiRoute: ApiRouteWithChildren,
   ContactRoute: ContactRoute,
   LoginRoute: LoginRoute,
   PolicyRoute: PolicyRoute,

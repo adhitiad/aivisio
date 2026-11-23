@@ -1,178 +1,439 @@
-import { useCallback, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
-import { ChevronRight, Rocket, Sparkles } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
+import { Button } from "@/component/ui/button";
+import { Tabs, TabsList, TabsTrigger } from "@/component/ui/tabs";
 import { useT } from "@/lib/i18n";
-import { Button } from "@/components/ui/button";
-import {
-  AivisoWordmark,
-  InfinityLogo,
-} from "@/components/aiviso/infinity-logo";
-import { AiProvidersDialog } from "@/components/aiviso/ai-providers-dialog";
-import { Studio } from "@/components/aiviso/studio";
-import { VideoStudio } from "@/components/aiviso/video-studio";
-import { PromptLibrary } from "@/components/aiviso/prompt-library";
+import { VideoStudio } from "@/component/aiviso/video-studio";
 import { TOOLS } from "@/lib/tools";
-
-interface HeroStat {
-  value: string;
-  label: string;
-}
+import { FEEDBACK_SURFACES } from "@/lib/youtube/feedback";
+import {
+  AGENT_COUNT,
+  DEFAULT_ASPECT,
+  LONG_SCENES,
+  SCENE_SEC,
+  SHORT_SCENES,
+} from "@/lib/video/config";
 
 export const Route = createFileRoute("/")({
-  component: Home,
-})
+  head: () => ({
+    meta: [
+      { title: "AIVISO — Studio Pertumbuhan YouTube Bertenaga AI" },
+      {
+        name: "description",
+        content:
+          "Studio YouTube Indonesia: riset niche, skrip, render video, dan analitik pasca-tayang dalam satu loop kerja.",
+      },
+    ],
+    links: [{ rel: "icon", type: "image/svg+xml", href: "/icon.svg" }],
+  }),
+  component: LandingBoard,
+});
 
-function Home() {
+const METRICS = ["views", "impressions", "ctr", "retention", "revenue"] as const;
+const LOOP_STEPS = ["research", "write", "produce", "feedback"] as const;
+const LIMITS = ["advisory", "data", "promise"] as const;
+
+function LandingBoard() {
   const t = useT();
-  const [activeToolId, setActiveToolId] = useState<string | null>(null);
+  const [format, setFormat] = useState<"short" | "long">("short");
 
-  const openTool = useCallback((toolId: string) => {
-    setActiveToolId(toolId);
-    requestAnimationFrame(() => {
-      document.getElementById("studio")?.scrollIntoView({ behavior: "smooth" });
+  useEffect(() => {
+    document.documentElement.setAttribute("data-app-hydrated", "true");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const nodes = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    nodes.forEach((node, index) => {
+      node.animate(
+        [
+          { opacity: 0, transform: "translateY(14px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        {
+          duration: 700,
+          delay: index * 50,
+          easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+          fill: "both",
+        }
+      );
     });
   }, []);
 
-  const scrollToStudio = useCallback(() => {
-    document.getElementById("studio")?.scrollIntoView({ behavior: "smooth" });
+  const scrollTo = useCallback((id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, []);
 
-  const heroStats = t.raw("hero.stats") as HeroStat[];
+  const scenes = format === "short" ? SHORT_SCENES : LONG_SCENES;
+  const seconds = scenes * SCENE_SEC;
+  const clock = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+  const aspect = format === "short" ? DEFAULT_ASPECT.short : DEFAULT_ASPECT.long;
 
   return (
-    <main className="flex-1">
-      <div
-        className="pointer-events-none fixed inset-0 -z-10"
-        aria-hidden="true"
-      >
-        <div className="absolute inset-0 bg-grid opacity-60" />
-        <div className="absolute -top-40 left-1/2 -translate-x-1/2 h-[480px] w-[720px] rounded-full bg-cyan-500/10 blur-[140px]" />
-        <div className="absolute top-1/3 -left-40 h-[420px] w-[420px] rounded-full bg-violet-600/10 blur-[130px]" />
-        <div className="absolute bottom-0 -right-40 h-[420px] w-[420px] rounded-full bg-fuchsia-600/10 blur-[130px]" />
-      </div>
+    <main data-landing="" className="flex-1">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <section className="grid gap-10 py-12 sm:py-16 lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-16 lg:py-20">
+          <div data-reveal>
+            <h1 className="font-semibold leading-[1.02] tracking-tight text-xl sm:text-3xl lg:text-4xl">
+              {t("hero.titleA")}
+              <br />
+              {t("hero.titleB")}
+            </h1>
+            <p data-reveal className="mt-5 max-w-xl text-base leading-relaxed text-foreground">
+              {t("hero.standfirst")}
+            </p>
 
-      <section className="relative mx-auto flex max-w-6xl flex-col items-center gap-6 px-4 pt-14 pb-14 text-center sm:px-6 sm:pt-20 sm:pb-20">
-        <div className="flex items-center gap-2 self-end -mt-6">
-          <AiProvidersDialog />
-        </div>
-        <div className="relative">
-          <span
-            className="absolute inset-0 -z-10 scale-150 rounded-full bg-fuchsia-500/10 blur-3xl"
-            aria-hidden="true"
-          />
-          <InfinityLogo width={260} className="max-w-full" />
-        </div>
-        <div className="space-y-3">
-          <AivisoWordmark size="lg" />
-          <p className="text-[11px] uppercase tracking-[0.35em] text-muted-foreground">
-            {t("hero.badge")}
-          </p>
-        </div>
-        <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-          {t("hero.titleA")}{" "}
-          <span className="text-brand-gradient">{t("hero.titleHighlight")}</span>{" "}
-          {t("hero.titleB")}
-        </h1>
-        <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-          {t("hero.subtitle")}
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <Button
-            size="lg"
-            onClick={scrollToStudio}
-            className="h-11 bg-brand-gradient px-6 font-semibold text-slate-950 shadow-[0_0_40px_-10px_rgba(99,102,241,0.7)] hover:opacity-90 hover:text-slate-950"
-          >
-            <Rocket className="h-4 w-4" aria-hidden="true" />
-            {t("hero.ctaPrimary")}
-          </Button>
-          <Button
-            size="lg"
-            variant="outline"
-            onClick={() => {
-              document
-                .getElementById("prompt")
-                ?.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="h-11 px-6"
-          >
-            <Sparkles
-              className="h-4 w-4 text-yellow-500 dark:text-yellow-300"
-              aria-hidden="true"
+            <div data-reveal className="mt-7 flex flex-wrap items-center gap-2">
+              <Button
+                asChild
+                size="lg"
+                className="h-11 bg-foreground px-5 font-semibold text-background hover:bg-foreground/90"
+              >
+                <Link to="/login" search={{ error: undefined }}>
+                  {t("hero.ctaPrimary")}
+                </Link>
+              </Button>
+              <Button
+                size="lg"
+                variant="secondary"
+                className="h-11 px-5"
+                data-scroll-target="alur"
+                onClick={() => scrollTo("alur")}
+              >
+                {t("hero.ctaSecondary")}
+              </Button>
+            </div>
+            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+              {t("hero.signInNote")}
+            </p>
+
+            <dl data-reveal className="mt-10 grid max-w-md grid-cols-3 gap-6">
+              <div>
+                <dt className="text-xs text-muted-foreground">{t("hero.factTools")}</dt>
+                <dd className="mt-1 text-2xl font-semibold tabular-nums">{TOOLS.length}</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-muted-foreground">{t("hero.factAgents")}</dt>
+                <dd className="mt-1 text-2xl font-semibold tabular-nums">{AGENT_COUNT}</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-muted-foreground">{t("hero.factSurfaces")}</dt>
+                <dd className="mt-1 text-2xl font-semibold tabular-nums">
+                  {FEEDBACK_SURFACES.length}
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div data-reveal className="relative">
+            <img
+              src="/assets/hero-render.png"
+              alt="Tampilan rencana render AIVISO"
+              className="w-full h-auto rounded-xl"
+              loading="eager"
+              decoding="async"
             />
-            {t("hero.ctaSecondary")}
-          </Button>
-        </div>
-        <div className="grid w-full max-w-3xl grid-cols-2 gap-3 pt-6 sm:grid-cols-4">
-          {heroStats.map((stat) => (
-            <div
-              key={stat.label}
-              className="flex flex-col items-center gap-0.5 rounded-xl border border-border bg-card/60 px-4 py-3"
-            >
-              <span className="text-2xl font-bold text-brand-gradient">
-                {stat.value}
-              </span>
-              <span className="text-center text-xs leading-snug text-muted-foreground">
-                {stat.label}
+          </div>
+          <div data-reveal data-testid="render-plan" className="bg-card p-5 sm:p-7 mt-6 lg:mt-0">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-sm font-semibold">{t("hero.renderTitle")}</p>
+              <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+                {t("hero.renderStatus")}
               </span>
             </div>
-          ))}
-        </div>
-      </section>
 
-      <section
-        aria-label={t("hero.workflowLabel")}
-        className="mx-auto max-w-6xl px-4 pb-16 sm:px-6"
-      >
-        <div className="rounded-2xl border border-border bg-card/50 p-4 sm:p-6">
-          <p className="mb-4 text-center text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-            {t("hero.workflowLabel")}
-          </p>
-          <ol className="flex flex-col items-stretch gap-2 md:flex-row md:gap-1">
-            {TOOLS.map((tool, idx) => (
-              <li
-                key={tool.id}
-                className="flex flex-1 flex-col items-stretch md:flex-row"
+            <Tabs
+              value={format}
+              onValueChange={(value) => setFormat(value as "short" | "long")}
+              className="mt-4"
+            >
+              <TabsList className="h-10" aria-label={t("hero.renderFormatLabel")}>
+                <TabsTrigger value="short" className="h-9 px-4">
+                  {t("hero.renderShort")}
+                </TabsTrigger>
+                <TabsTrigger value="long" className="h-9 px-4">
+                  {t("hero.renderLong")}
+                </TabsTrigger>
+              </TabsList>
+            </Tabs>
+
+            <p className="mt-6 text-4xl font-semibold leading-none tracking-tight tabular-nums">
+              {clock}
+            </p>
+            <p className="mt-2 text-xs text-muted-foreground">{t("hero.renderDurationNote")}</p>
+
+            <dl className="mt-6 grid grid-cols-3 gap-4">
+              <div>
+                <dt className="text-xs text-muted-foreground">{t("hero.renderAspect")}</dt>
+                <dd className="mt-1 text-xl font-semibold tabular-nums">{aspect}</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-muted-foreground">{t("hero.renderScenes")}</dt>
+                <dd className="mt-1 text-xl font-semibold tabular-nums">{scenes}</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-muted-foreground">{t("hero.renderAgents")}</dt>
+                <dd className="mt-1 text-xl font-semibold tabular-nums">{AGENT_COUNT}</dd>
+              </div>
+            </dl>
+
+            <div className="mt-6 flex flex-wrap gap-1" aria-hidden="true">
+              {Array.from({ length: scenes }, (_, index) => (
+                <span key={index} className="h-4 w-2 bg-foreground/15" />
+              ))}
+            </div>
+            <p className="mt-3 text-xs text-muted-foreground">
+              {t("hero.sceneNote", { scenes, seconds: SCENE_SEC })}
+            </p>
+          </div>
+        </section>
+
+        <hr className="h-0.5 border-0 bg-foreground" aria-hidden="true" />
+
+        <section id="alur" className="scroll-mt-20 py-14 sm:py-20" data-reveal>
+          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+            <div data-reveal>
+              <h2
+                data-reveal
+                className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl"
               >
-                <button
-                  onClick={() => openTool(tool.id)}
-                  className="group flex-1 rounded-xl px-3 py-3 text-left transition-colors hover:bg-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <span className="flex items-center gap-2">
-                    <span
-                      className={`inline-flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br ${tool.accent} text-[11px] font-bold text-slate-950`}
-                    >
-                      {tool.step}
-                    </span>
-                    <span className="text-sm font-medium transition-colors group-hover:text-primary">
-                      {tool.name}
-                    </span>
-                  </span>
-                  <span className="mt-1 block text-xs leading-snug text-muted-foreground">
-                    {tool.tagline.split(":")[0].split(",")[0]}
-                  </span>
-                </button>
-                {idx < TOOLS.length - 1 && (
-                  <span
-                    className="hidden items-center justify-center px-1 text-muted-foreground/50 md:flex"
-                    aria-hidden="true"
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </span>
-                )}
+                {t("loop.title")}
+              </h2>
+              <p data-reveal className="max-w-xl text-base leading-relaxed text-foreground lg:pt-7">
+                {t("loop.lede")}
+              </p>
+            </div>
+            <div className="relative mt-10 lg:mt-0">
+              <img
+                src="/assets/loop-section.png"
+                alt="Illustrasi alur kerja kreator"
+                className="w-full h-auto rounded-xl"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+
+          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {LOOP_STEPS.map((step) => (
+              <li data-reveal key={step} className="bg-card p-5">
+                <h3 className="text-xl font-semibold tracking-tight">{t(`loop.${step}.title`)}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-foreground">
+                  {t(`loop.${step}.body`)}
+                </p>
+                <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+                  {t(`loop.${step}.detail`)}
+                </p>
               </li>
             ))}
           </ol>
-        </div>
-      </section>
+        </section>
 
-      <div className="relative mx-auto max-w-6xl space-y-20 px-4 pb-20 sm:px-6">
-        <Studio
-          activeToolId={activeToolId}
-          setActiveToolId={setActiveToolId}
-        />
-        <VideoStudio />
-        <PromptLibrary onUseTool={openTool} />
+        <hr className="h-0.5 border-0 bg-foreground" aria-hidden="true" />
+
+        <section id="tool" className="scroll-mt-20 py-14 sm:py-20" data-reveal>
+          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+            <div data-reveal>
+              <h2
+                data-reveal
+                className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl"
+              >
+                {t("toolIndex.title", { count: TOOLS.length })}
+              </h2>
+              <p data-reveal className="max-w-xl text-base leading-relaxed text-foreground lg:pt-7">
+                {t("toolIndex.lede")}
+              </p>
+            </div>
+            <div className="relative mt-10 lg:mt-0">
+              <img
+                src="/assets/tool-index.png"
+                alt="Daftar tool AIVISO"
+                className="w-full h-auto rounded-xl"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+
+          <ol data-testid="tool-index" className="mt-8">
+            {TOOLS.map((tool) => (
+              <li data-reveal key={tool.id} className="odd:bg-muted/30">
+                <Link
+                  to="/dashboard/studio"
+                  className="group grid gap-2 px-2 py-5 sm:grid-cols-[12rem_1fr_auto] sm:items-baseline"
+                >
+                  <span className="text-lg font-semibold tracking-tight">
+                    {t(`toolIndex.items.${tool.id}.name`)}
+                  </span>
+                  <span className="max-w-xl text-sm leading-relaxed text-foreground">
+                    {t(`toolIndex.items.${tool.id}.tagline`)}
+                  </span>
+                  <ArrowUpRight
+                    className="h-4 w-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:text-foreground"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <hr className="h-0.5 border-0 bg-foreground" aria-hidden="true" />
+
+        <section id="umpan-balik" className="scroll-mt-20 py-14 sm:py-20" data-reveal>
+          <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <h2
+                data-reveal
+                className="max-w-xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl"
+              >
+                {t("feedback.title")}
+              </h2>
+              <p data-reveal className="mt-4 max-w-xl text-base leading-relaxed text-foreground">
+                {t("feedback.lede")}
+              </p>
+
+              <p data-reveal className="mt-8 text-sm font-semibold">
+                {t("feedback.surfacesTitle")}
+              </p>
+              <ol className="mt-3 grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2">
+                {FEEDBACK_SURFACES.map((surface) => (
+                  <li data-reveal key={surface} className="text-sm">
+                    {t(`feedback.surfaces.${surface}`)}
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="bg-card p-5 sm:p-6" data-testid="analytics-panel">
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-sm font-semibold">{t("feedback.panelTitle")}</p>
+                <span className="text-xs text-muted-foreground">{t("feedback.panelStatus")}</span>
+              </div>
+
+              <ul className="mt-4">
+                {METRICS.map((metric) => (
+                  <li
+                    data-reveal
+                    key={metric}
+                    className="flex items-baseline justify-between gap-4 py-2 text-sm"
+                  >
+                    <span className="text-muted-foreground">{t(`feedback.metrics.${metric}`)}</span>
+                    <span className="font-mono text-muted-foreground">—</span>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                {t("feedback.panelNote")}
+              </p>
+
+              <div className="mt-5 bg-muted p-4">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-sm font-semibold">{t("feedback.insightTitle")}</p>
+                  <span className="text-xs text-muted-foreground">
+                    {t("feedback.insightStatus")}
+                  </span>
+                </div>
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                  {t("feedback.insightBody")}
+                </p>
+              </div>
+              <div className="relative mt-6">
+                <img
+                  src="/assets/feedback-panel.png"
+                  alt="Panel analitik channel AIVISO"
+                  className="w-full h-auto rounded-xl"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr className="h-0.5 border-0 bg-foreground" aria-hidden="true" />
+
+        <section className="py-14 sm:py-20" data-reveal>
+          <h2
+            data-reveal
+            className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl"
+          >
+            {t("limits.title")}
+          </h2>
+          <div className="mt-8 grid gap-8 sm:grid-cols-3">
+            {LIMITS.map((item) => (
+              <div data-reveal key={item}>
+                <h3 className="text-lg font-semibold tracking-tight">
+                  {t(`limits.${item}.title`)}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-foreground">
+                  {t(`limits.${item}.body`)}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <hr className="h-0.5 border-0 bg-foreground" aria-hidden="true" />
+
+        <section id="video" className="scroll-mt-20 py-14 sm:py-20" data-reveal>
+          <div data-reveal>
+            <h2
+              data-reveal
+              className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl"
+            >
+              {t("studioSection.title")}
+            </h2>
+            <div>
+              <p data-reveal className="max-w-xl text-base leading-relaxed text-foreground lg:pt-7">
+                {t("studioSection.lede")}
+              </p>
+              <p data-reveal className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                {t("studioSection.signInNote")}
+              </p>
+            </div>
+          </div>
+          <div className="mt-8 overflow-hidden bg-card px-4 py-5 sm:p-6">
+            <VideoStudio />
+          </div>
+          <div className="mt-8 relative">
+            <video
+              src="/assets/ui-demo.mp4"
+              className="w-full h-auto rounded-xl"
+              loop
+              muted
+              playsInline
+              poster="/assets/hero-render.png"
+              preload="metadata"
+            />
+          </div>
+        </section>
+
+        <section className="pb-16 sm:pb-20 border-t border-foreground/20 " data-reveal>
+          <div className="bg-foreground p-6 text-background sm:p-12">
+            <h2
+              data-reveal
+              className="max-w-2xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl"
+            >
+              {t("closing.title")}
+            </h2>
+            <p data-reveal className="mt-3 max-w-xl text-base leading-relaxed text-background/75">
+              {t("closing.body")}
+            </p>
+            <Button
+              data-reveal
+              asChild
+              size="lg"
+              className="mt-6 h-11 bg-background px-5 font-semibold text-foreground hover:bg-background/90"
+            >
+              <Link to="/login" search={{ error: undefined }}>
+                {t("closing.cta")}
+              </Link>
+            </Button>
+            <p className="mt-4 text-xs text-background/65">{t("closing.note")}</p>
+          </div>
+        </section>
       </div>
     </main>
-  )
+  );
 }

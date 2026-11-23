@@ -1,4 +1,4 @@
-import { authorizationErrorResponse, requirePrincipal } from './authorization'
+import { authorizationErrorResponse, requirePrincipal } from "./authorization";
 
 /**
  * Server-side admin authorization.
@@ -6,11 +6,11 @@ import { authorizationErrorResponse, requirePrincipal } from './authorization'
  */
 export async function adminGate(): Promise<Response | null> {
   try {
-    await requirePrincipal(['OWNER', 'ADMIN'])
-    return null
+    await requirePrincipal(["OWNER", "ADMIN"]);
+    return null;
   } catch (error) {
-    const response = authorizationErrorResponse(error)
-    if (response) return response
-    throw error
+    const response = authorizationErrorResponse(error);
+    if (response) return response;
+    throw error;
   }
 }

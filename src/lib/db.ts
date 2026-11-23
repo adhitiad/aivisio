@@ -1,20 +1,20 @@
-import { PrismaClient } from '@prisma/client'
-import { PrismaPg } from '@prisma/adapter-pg'
+import { PrismaClient } from "@prisma/client";
+import { env } from "@/lib/env";
+import { PrismaPg } from "@prisma/adapter-pg";
 
 const globalForPrisma = globalThis as unknown as {
-  prisma: PrismaClient | undefined
-}
+  prisma: PrismaClient | undefined;
+};
 
 function createClient(): PrismaClient {
-  const connectionString =
-    process.env.DATABASE_URL ?? 'postgresql://postgres:postgres@localhost:5432/aiviso'
-  const adapter = new PrismaPg({ connectionString })
+  const connectionString = env.DATABASE_URL;
+  const adapter = new PrismaPg({ connectionString });
   return new PrismaClient({
     adapter,
-    log: process.env.NODE_ENV === 'development' ? ['warn', 'error'] : ['error'],
-  })
+    log: env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
+  });
 }
 
-export const db = globalForPrisma.prisma ?? createClient()
+export const db = globalForPrisma.prisma ?? createClient();
 
-if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = db
+if (env.NODE_ENV !== "production") globalForPrisma.prisma = db;

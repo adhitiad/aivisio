@@ -1,21 +1,26 @@
-import { db } from '@/lib/db'
-import { searchYoutubeMarket, type MarketCode, type MarketOrder, type YoutubeMarketSearchInput } from './market'
+import { db } from "@/lib/db";
+import {
+  searchYoutubeMarket,
+  type MarketCode,
+  type MarketOrder,
+  type YoutubeMarketSearchInput,
+} from "./market";
 
-const TOPIC_LIMIT_PER_USER = 5
-const DEFAULT_REFRESH_HOURS = 6
+const TOPIC_LIMIT_PER_USER = 5;
+const DEFAULT_REFRESH_HOURS = 6;
 
 export type TrackedMarketTopicInput = {
-  query: string
-  market: MarketCode
-  order: MarketOrder
-  periodDays: 7 | 30 | 90 | 365
-  maxResults: 10 | 25 | 50
-}
+  query: string;
+  market: MarketCode;
+  order: MarketOrder;
+  periodDays: 7 | 30 | 90 | 365;
+  maxResults: 10 | 25 | 50;
+};
 
 export async function listTrackedMarketTopics(userId: string) {
   return db.youtubeTrackedMarketTopic.findMany({
     where: { userId },
-    orderBy: [{ active: 'desc' }, { nextRunAt: 'asc' }, { createdAt: 'desc' }],
+    orderBy: [{ active: "desc" }, { nextRunAt: "asc" }, { createdAt: "desc" }],
     select: {
       id: true,
       query: true,
@@ -29,27 +34,24 @@ export async function listTrackedMarketTopics(userId: string) {
       lastError: true,
       createdAt: true,
     },
-  })
+  });
 }
 
-export async function saveTrackedMarketTopic(
-  userId: string,
-  input: TrackedMarketTopicInput,
-) {
-  const query = input.query.trim().replace(/\s+/g, ' ')
+export async function saveTrackedMarketTopic(userId: string, input: TrackedMarketTopicInput) {
+  const query = input.query.trim().replace(/\s+/g, " ");
   if (query.length < 2 || query.length > 100) {
-    throw new Error('Query pemantauan harus berisi 2 sampai 100 karakter.')
+    throw new Error("Query pemantauan harus berisi 2 sampai 100 karakter.");
   }
 
   const existing = await db.youtubeTrackedMarketTopic.findUnique({
     where: { userId_query_market: { userId, query, market: input.market } },
-  })
+  });
   if (!existing || !existing.active) {
     const activeCount = await db.youtubeTrackedMarketTopic.count({
       where: { userId, active: true },
-    })
+    });
     if (activeCount >= TOPIC_LIMIT_PER_USER) {
-      throw new Error('Maksimal lima topik pasar aktif per pengguna.')
+      throw new Error("Maksimal lima topik pasar aktif per pengguna.");
     }
   }
 
@@ -85,27 +87,27 @@ export async function saveTrackedMarketTopic(
       nextRunAt: true,
       lastError: true,
     },
-  })
+  });
 }
 
 export async function removeTrackedMarketTopic(userId: string, id: string) {
   const result = await db.youtubeTrackedMarketTopic.deleteMany({
     where: { id, userId },
-  })
-  return result.count === 1
+  });
+  return result.count === 1;
 }
 
 export async function syncTrackedMarketTopics(limit = 20) {
-  const now = new Date()
+  const now = new Date();
   const due = await db.youtubeTrackedMarketTopic.findMany({
     where: { active: true, nextRunAt: { lte: now } },
-    orderBy: [{ nextRunAt: 'asc' }, { createdAt: 'asc' }],
+    orderBy: [{ nextRunAt: "asc" }, { createdAt: "asc" }],
     take: Math.max(1, Math.min(40, limit)),
-  })
+  });
 
-  let succeeded = 0
-  let failed = 0
-  const processed = new Set<string>()
+  let succeeded = 0;
+  let failed = 0;
+  const processed = new Set<string>();
 
   for (const topic of due) {
     const fingerprint = [
@@ -114,24 +116,24 @@ export async function syncTrackedMarketTopics(limit = 20) {
       topic.order,
       topic.periodDays,
       topic.maxResults,
-    ].join('|')
+    ].join("|");
 
     if (processed.has(fingerprint)) {
-      continue
+      continue;
     }
-    processed.add(fingerprint)
+    processed.add(fingerprint);
 
     const input: YoutubeMarketSearchInput = {
       query: topic.query,
       market: topic.market as MarketCode,
       order: topic.order as MarketOrder,
-      periodDays: topic.periodDays as TrackedMarketTopicInput['periodDays'],
+      periodDays: topic.periodDays as TrackedMarketTopicInput["periodDays"],
       maxResults: topic.maxResults,
-    }
+    };
 
     try {
-      const snapshot = await searchYoutubeMarket(input, { forceRefresh: true })
-      const nextRunAt = new Date(now.getTime() + DEFAULT_REFRESH_HOURS * 60 * 60 * 1000)
+      const snapshot = await searchYoutubeMarket(input, { forceRefresh: true });
+      const nextRunAt = new Date(now.getTime() + DEFAULT_REFRESH_HOURS * 60 * 60 * 1000);
       await db.youtubeTrackedMarketTopic.updateMany({
         where: {
           active: true,
@@ -147,10 +149,11 @@ export async function syncTrackedMarketTopics(limit = 20) {
           nextRunAt,
           lastError: null,
         },
-      })
-      succeeded++
+      });
+      succeeded++;
     } catch (error) {
-      const message = error instanceof Error ? error.message.slice(0, 400) : 'Market snapshot failed.'
+      const message =
+        error instanceof Error ? error.message.slice(0, 400) : "Market snapshot failed.";
       await db.youtubeTrackedMarketTopic.updateMany({
         where: {
           active: true,
@@ -164,8 +167,8 @@ export async function syncTrackedMarketTopics(limit = 20) {
           nextRunAt: new Date(now.getTime() + 2 * 60 * 60 * 1000),
           lastError: message,
         },
-      })
-      failed++
+      });
+      failed++;
     }
   }
 
@@ -175,5 +178,5 @@ export async function syncTrackedMarketTopics(limit = 20) {
     succeeded,
     failed,
     skippedDuplicateTopics: Math.max(0, due.length - processed.size),
-  }
+  };
 }

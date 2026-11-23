@@ -36,10 +36,12 @@ Berlaku untuk seluruh coding agent dan kontributor AIVISO.
 - Pertahankan pola loading, empty, error, success, dan unauthorized state.
 - Gunakan komponen dan ikon yang sudah dipakai repository.
 - Pastikan aksesibilitas dasar: label, keyboard interaction, focus state, dan pesan error yang jelas.
+- Setiap perubahan UI/UX wajib memiliki test Playwright di `e2e/` dan lulus `test:e2e` sebelum dianggap selesai. Panduan: `e2e/README.md`.
 
 ## 5. Testing dan dokumentasi
 
 - Tambahkan/ubah unit atau integration tests untuk perilaku baru dan regression risk.
+- Tambahkan/ubah Playwright E2E test untuk setiap perubahan UI/UX; jangan menyatakan UI selesai tanpa spec yang lulus.
 - Jalankan format/lint, typecheck, tests, Prisma generate, dan production build sesuai scripts repository.
 - Jangan menyatakan tes lulus jika belum dijalankan atau hasil CI belum tersedia.
 - Perbarui dokumentasi task/workflow/context bila status, kontrak, keputusan, atau prosedur operasional berubah.

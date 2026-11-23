@@ -1,4 +1,5 @@
-import pino from 'pino'
+import pino from "pino";
+import { env } from "@/lib/env";
 
 /**
  * Logger terpusat berbasis Pino.
@@ -6,21 +7,29 @@ import pino from 'pino'
  * Pakai: logger.info({ ctx }, 'pesan') / logger.warn / logger.error({ err }, 'pesan')
  */
 export const logger = pino({
-  level: process.env.LOG_LEVEL || 'info',
-  base: { app: 'aiviso' },
+  level: env.LOG_LEVEL || "info",
+  base: { app: "aiviso" },
   timestamp: pino.stdTimeFunctions.isoTime,
   redact: {
     paths: [
-      'apiKey', '*.apiKey', 'req.headers.authorization', '*.authorization',
-      '*.accessToken', '*.refreshToken', '*.idToken', '*.clientSecret',
-      '*.uploadSessionUriEncrypted', '*.sessionUri', '*.token',
-      'config.apiKey',
+      "apiKey",
+      "*.apiKey",
+      "req.headers.authorization",
+      "*.authorization",
+      "*.accessToken",
+      "*.refreshToken",
+      "*.idToken",
+      "*.clientSecret",
+      "*.uploadSessionUriEncrypted",
+      "*.sessionUri",
+      "*.token",
+      "config.apiKey",
     ],
-    censor: '[REDACTED]',
+    censor: "[REDACTED]",
   },
-})
+});
 
 /** Logger turunan dengan konteks modul. */
 export function moduleLogger(module: string) {
-  return logger.child({ module })
+  return logger.child({ module });
 }

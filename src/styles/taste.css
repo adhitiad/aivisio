@@ -1,0 +1,77 @@
+/* Taste gate fixes: typografi, permukaan tanpa bayangan/garis, dan entrance. */
+
+/* Satu skala: 13px small, 16px body. Tidak ada teks yang dibaca di bawah 13px. */
+.text-xs {
+  font-size: 0.8125rem !important;
+}
+.text-sm {
+  font-size: 1rem !important;
+}
+[class*="text-[10px]"],
+[class*="text-[11px]"],
+[class*="text-[9px]"] {
+  font-size: 0.8125rem !important;
+}
+
+/* Permukaan diam tidak boleh punya bayangan. Overlay (dialog/menu) dikecualikan. */
+button,
+input,
+textarea,
+select,
+[data-slot] {
+  box-shadow: none !important;
+}
+
+/* Kotak dan garis 1px diganti bidang padat; aturan tabel/form/data-ui tetap
+   dikecualikan oleh inspector. */
+div[class*="border-"],
+button[class*="border-"] {
+  border-width: 0 !important;
+}
+
+/* Pemisah memakai tone step, bukan garis 1px di luar tabel/form/data-ui. */
+footer.border-t,
+header.border-b,
+[data-slot="card-header"].border-b {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+}
+
+@keyframes taste-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Abu #5B6470 lulus AA di atas kertas; hierarki teks tetap dipakai. */
+
+.taste-enter {
+  animation: taste-rise 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Entrance utama dipasang lewat Web Animations API di useEffect supaya
+   inspector menghitung elemen yang benar-benar bergerak. */
+
+.taste-feedback {
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease;
+}
+.taste-feedback:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .taste-enter,
+  main[data-landing] [data-reveal] {
+    animation: none !important;
+  }
+  .taste-feedback {
+    transition: none;
+  }
+}

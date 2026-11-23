@@ -7,6 +7,7 @@ Dokumen ini mencegah konflik interpretasi antara master product phases, feature 
 Sumber kebenaran: [AIVISO Master Roadmap](../workflows/AIVISO-MASTER-ROADMAP.md).
 
 Gunakan label `Master PHASE 0` sampai `Master PHASE 8`. Contoh:
+
 - `Master PHASE 3 — Market & Opportunity Engine`
 - `Master PHASE 5 — Rights-Aware Video Production`
 
@@ -23,6 +24,7 @@ Prioritas tidak berarti fase selesai, tidak mengubah urutan master phase, dan ti
 Roadmap YouTube Publishing memiliki label historis `P3.1` sampai `P3.9`. Label itu berasal dari workstream Publishing Reliability & Operations, bukan Master PHASE 3.
 
 Penulisan yang wajib:
+
 - Benar: `YouTube Publishing P3.9`
 - Benar: `Publishing workstream P3.8`
 - Hindari: `P3.9 selesai` tanpa konteks workstream.
@@ -32,6 +34,7 @@ Master PHASE 3 tetap Market & Opportunity Engine. YouTube Publishing melintasi m
 ## 4. Task naming untuk pekerjaan baru
 
 Setiap task baru harus menyebutkan:
+
 - master phase terkait (atau `cross-cutting`);
 - workstream/domain;
 - unique task ID yang tidak berbenturan dengan master phase;
@@ -46,6 +49,7 @@ Jangan membuat prefix `P3.x` baru untuk task yang bukan bagian dari legacy YouTu
 ## 5. Konflik dokumentasi
 
 Urutan prioritas:
+
 1. Instruksi eksplisit pemilik repository yang terbaru.
 2. `docs/RULES.md`.
 3. `.agents/rules/`.

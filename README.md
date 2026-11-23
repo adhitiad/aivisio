@@ -68,19 +68,19 @@ Aplikasi tersedia di `http://localhost:3000`.
 
 ## Perintah
 
-| Perintah | Fungsi |
-|---|---|
-| `bun run dev` | Menjalankan server pengembangan |
-| `bun run build` | Membuat build produksi |
-| `bun run start` | Menjalankan hasil `.output/server/index.mjs` |
-| `bun run preview` | Menjalankan preview Vite |
-| `bun run typecheck` | Memeriksa tipe TypeScript |
-| `bun run lint` | Menjalankan ESLint |
-| `bun run db:generate` | Menghasilkan Prisma client |
-| `bun run db:push` | Sinkronisasi schema ke database |
-| `bun run db:migrate` | Membuat dan menjalankan migrasi |
-| `bun run db:reset` | Mereset database |
-| `bun run auth:generate` | Memperbarui schema BetterAuth |
+| Perintah                | Fungsi                                       |
+| ----------------------- | -------------------------------------------- |
+| `bun run dev`           | Menjalankan server pengembangan              |
+| `bun run build`         | Membuat build produksi                       |
+| `bun run start`         | Menjalankan hasil `.output/server/index.mjs` |
+| `bun run preview`       | Menjalankan preview Vite                     |
+| `bun run typecheck`     | Memeriksa tipe TypeScript                    |
+| `bun run lint`          | Menjalankan ESLint                           |
+| `bun run db:generate`   | Menghasilkan Prisma client                   |
+| `bun run db:push`       | Sinkronisasi schema ke database              |
+| `bun run db:migrate`    | Membuat dan menjalankan migrasi              |
+| `bun run db:reset`      | Mereset database                             |
+| `bun run auth:generate` | Memperbarui schema BetterAuth                |
 
 ## Konfigurasi keamanan
 
@@ -93,7 +93,7 @@ Aplikasi tersedia di `http://localhost:3000`.
 ## Struktur
 
 - `src/routes/` — route halaman dan API file-based TanStack Router
-- `src/components/` — komponen UI
+- `src/component/` — komponen UI
 - `src/lib/` — autentikasi, database, session, dan layanan aplikasi
 - `prisma/schema.prisma` — model database
 - `messages/` — terjemahan UI Indonesia dan Inggris
@@ -104,7 +104,6 @@ Aplikasi tersedia di `http://localhost:3000`.
 Ikuti aturan dan pola repository di [docs/RULES.md](docs/RULES.md) serta
 [AGENTS.md](AGENTS.md). Teks antarmuka wajib ditambahkan ke `messages/id.json`
 dan `messages/en.json`.
-
 
 ## Security & creator roles
 
@@ -125,7 +124,6 @@ bun run db:push
 
 Run quality checks with `bun run typecheck`, `bun run lint`, and `bun test`.
 
-
 ## YouTube SEA market research
 
 AIVISO provides public market discovery through the YouTube Data API v3. Set `YOUTUBE_DATA_API_KEY` in the server environment and restrict the key to the YouTube Data API v3 and trusted server IPs.
@@ -133,7 +131,6 @@ AIVISO provides public market discovery through the YouTube Data API v3. Set `YO
 Authenticated creators can call `POST /api/youtube/market/search` with a query, SEA market code, date window, sort order, and maximum result count. The service caches results for six hours and enforces a conservative daily quota guard.
 
 This endpoint returns public video/channel statistics and relative sample velocity. It does **not** return keyword search volume, impressions, CTR, watch time, or private channel revenue. Those require separate sources and/or creator-authorized YouTube Analytics access.
-
 
 ## Private YouTube Analytics, market history, and opportunity scoring
 

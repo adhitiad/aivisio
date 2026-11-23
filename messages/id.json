@@ -18,13 +18,17 @@
     "back": "Kembali",
     "home": "Beranda",
     "actions": "Aksi",
-    "retry": "Coba lagi."
+    "retry": "Coba lagi.",
+    "primaryNav": "Navigasi utama"
   },
   "nav": {
     "studio": "Studio",
     "video": "Video",
     "prompts": "Pustaka Prompt",
     "history": "Riwayat",
+    "loop": "Alur",
+    "tools": "Tool",
+    "feedback": "Umpan balik",
     "dashboard": "Dasbor",
     "settings": "Pengaturan",
     "login": "Masuk",
@@ -36,42 +40,187 @@
     "closeMenu": "Tutup menu"
   },
   "hero": {
-    "badge": "Artificial Intelligence",
-    "titleA": "Studio Pertumbuhan",
-    "titleHighlight": "YouTube",
-    "titleB": "Bertenaga AI",
-    "subtitle": "Dari merencanakan channel, memilih niche, menulis skrip viral, memahami algoritma, sampai produksi 3x lebih cepat — lima asisten AI profesional dalam satu aplikasi.",
-    "ctaPrimary": "Mulai Gratis, Tanpa Daftar",
-    "ctaSecondary": "Lihat 5 Prompt Viral",
+    "headline1": "Studio YouTube",
+    "headline2": "sampai tayang.",
+    "headlineMobile": "AIVISO, studio YouTube",
+    "headlineMobileB": "untuk kreator Indonesia",
+    "liveTitle": "Coba rencana render aslinya",
+    "liveLabel": "Pilih format video",
+    "formatShort": "Short",
+    "formatLong": "Panjang",
+    "liveDuration": "Durasi",
+    "liveAspect": "Rasio",
+    "liveScenes": "Scene",
+    "ctaPrimary": "Masuk untuk mulai",
+    "ctaSecondary": "Lihat alur kerja",
     "stats": [
       {
-        "value": "5",
+        "value": "7",
         "label": "Tool AI siap pakai"
-      },
-      {
-        "value": "100+",
-        "label": "Ide video per analisis"
-      },
-      {
-        "value": "3x",
-        "label": "Produksi lebih cepat"
       },
       {
         "value": "ID",
         "label": "Bahasa Indonesia penuh"
       }
     ],
-    "workflowLabel": "Alur kerja kreator modern"
+    "workflowLabel": "Alur kerja kreator modern",
+    "workflowShort": "Alur kerja",
+    "boardStep1": "Riset",
+    "boardStep2": "Skrip",
+    "boardStep3": "Tayang",
+    "eyebrow": "Studio YouTube berbahasa Indonesia",
+    "titleA": "Rencanakan, produksi,",
+    "titleB": "lalu baca hasilnya.",
+    "standfirst": "AIVISO menyatukan riset niche, skrip, render video, dan analitik pasca-tayang untuk kreator YouTube Indonesia. Angka yang tampil berasal dari channel Anda; yang belum ada ditulis belum ada.",
+    "signInNote": "Masuk dengan Google atau Facebook. Tanpa kata sandi.",
+    "factTools": "Tool siap pakai",
+    "factAgents": "Agen render paralel",
+    "factSurfaces": "Permukaan umpan balik",
+    "renderTitle": "Rencana render",
+    "renderStatus": "Siap dirender",
+    "renderFormatLabel": "Pilih format render",
+    "renderShort": "Short",
+    "renderLong": "Panjang",
+    "renderDurationNote": "Durasi dihitung dari jumlah scene dan batas 10 detik per scene.",
+    "renderAspect": "Rasio",
+    "renderScenes": "Scene",
+    "renderAgents": "Agen",
+    "sceneNote": "{scenes} scene × {seconds} detik. Angka ini dari konfigurasi render yang dipakai API, bukan contoh."
+  },
+  "loop": {
+    "eyebrow": "Alur kerja",
+    "title": "Satu loop, empat keputusan.",
+    "lede": "Urutannya sengaja: riset menentukan apa yang dibuat, produksi menentukan apa yang tayang, dan analytics menentukan apa yang diubah berikutnya.",
+    "research": {
+      "title": "Riset",
+      "body": "Rencana kanal, niche, dan ide video disusun dari konteks yang Anda isi, bukan dari daftar tren tanpa sumber.",
+      "detail": "Riset web multi-engine dipakai untuk Short sebelum render."
+    },
+    "write": {
+      "title": "Tulis",
+      "body": "Hook, skrip, dan konsep thumbnail mengikuti format serta durasi yang Anda pilih.",
+      "detail": "7 tool mengikuti urutan kerja, dari rencana kanal sampai adaptasi konten."
+    },
+    "produce": {
+      "title": "Produksi",
+      "body": "Render video berjalan per scene dengan antrean dan progres yang bisa dibaca.",
+      "detail": "5 agen paralel · Short 9 scene · panjang sampai 64 scene."
+    },
+    "feedback": {
+      "title": "Umpan balik",
+      "body": "Setelah tayang, analytics channel dibaca dan dipetakan ke keputusan berikutnya.",
+      "detail": "7 permukaan · insight berstatus pending sampai Anda menilai."
+    }
+  },
+  "toolIndex": {
+    "eyebrow": "Indeks tool",
+    "title": "{count} tool, satu urutan kerja.",
+    "lede": "Setiap tool menghasilkan dokumen kerja yang bisa dipakai di langkah berikutnya. Tidak ada tool yang berdiri sendiri.",
+    "items": {
+      "rencana-kanal": {
+        "name": "Rencana Kanal",
+        "tagline": "Positioning, pilar konten, jadwal unggah, dan jalur monetisasi dari nol."
+      },
+      "pilih-niche": {
+        "name": "Pilih Niche",
+        "tagline": "Permintaan audiens, persaingan, dan daftar ide video yang bisa langsung diproduksi."
+      },
+      "skrip-viral": {
+        "name": "Skrip & Hook",
+        "tagline": "Hook 5 detik, alur cerita, konsep thumbnail, dan skrip utuh."
+      },
+      "algoritma-growth": {
+        "name": "Algoritma & Growth",
+        "tagline": "Diagnosis impresi, CTR, retensi, dan langkah perbaikan yang bisa diuji."
+      },
+      "produksi-cepat": {
+        "name": "Produksi Cepat",
+        "tagline": "Workflow dari riset sampai repurpose Shorts, dengan checklist kualitas."
+      },
+      "dominasi-niche": {
+        "name": "Dominasi Niche",
+        "tagline": "Format dominan di Asia Tenggara dan rencana pendapatan di luar AdSense."
+      },
+      "adaptasi-thumbnail": {
+        "name": "Adaptasi & Thumbnail",
+        "tagline": "Adaptasi konten dari referensi yang relevan, plus konsep thumbnail untuk CTR."
+      }
+    }
+  },
+  "feedback": {
+    "eyebrow": "Setelah tayang",
+    "title": "Yang dibaca setelah tayang, bukan tebakan.",
+    "lede": "Setelah channel terhubung, AIVISO membaca YouTube Analytics dan menerjemahkan angka menjadi catatan per permukaan keputusan. Tidak ada angka contoh dan tidak ada klaim performa.",
+    "surfacesTitle": "Tujuh permukaan yang dibaca",
+    "surfaces": {
+      "niche": "Niche",
+      "topic": "Topik",
+      "script": "Skrip",
+      "hook": "Hook",
+      "thumbnail": "Thumbnail",
+      "publishing": "Jadwal tayang",
+      "revenue": "Pendapatan"
+    },
+    "panelTitle": "Channel analytics",
+    "panelStatus": "Menunggu channel terhubung",
+    "panelNote": "Nilai diisi dari YouTube Analytics API setelah Anda menyelesaikan consent. Sebelum itu, AIVISO menampilkan tanda —, bukan angka palsu.",
+    "insightTitle": "Insight berikutnya",
+    "insightStatus": "pending",
+    "insightBody": "Setiap insight menunggu evaluasi Anda. Status berubah hanya lewat keputusan pemilik channel, bukan otomatis.",
+    "metrics": {
+      "views": "Views",
+      "impressions": "Impresi",
+      "ctr": "CTR",
+      "retention": "Retensi rata-rata",
+      "revenue": "Pendapatan"
+    }
+  },
+  "limits": {
+    "title": "Batas yang ditulis terbuka.",
+    "advisory": {
+      "title": "Output AI adalah rekomendasi",
+      "body": "Skrip dan strategi bisa salah. Periksa fakta, hak cipta, dan pedoman YouTube sebelum tayang."
+    },
+    "data": {
+      "title": "Data hanya dari channel Anda",
+      "body": "Analytics muncul setelah consent YouTube. Tanpa koneksi, tidak ada angka yang dikarang."
+    },
+    "promise": {
+      "title": "Tidak ada janji viral",
+      "body": "AIVISO tidak menjanjikan views, subscriber, atau pendapatan. Yang disediakan adalah loop kerja dan data untuk mengambil keputusan."
+    }
+  },
+  "closing": {
+    "title": "Mulai dari channel Anda.",
+    "body": "Masuk, isi konteks channel, lalu jalankan langkah pertama. Tidak perlu menyiapkan semuanya sekaligus.",
+    "cta": "Masuk ke AIVISO",
+    "note": "Masuk dengan Google atau Facebook. Tanpa kata sandi."
+  },
+  "studioSection": {
+    "eyebrow": "Coba sendiri",
+    "title": "Coba render yang sama.",
+    "lede": "Pilih format, rasio, gaya, dan suara. AIVISO memecah video menjadi scene lalu mengerjakannya dengan lima agen paralel; progres dan hasilnya bisa dibaca di satu panel.",
+    "signInNote": "Menjalankan render memerlukan akun. Form ini bisa dilihat dulu; tombol mulai akan meminta masuk bila belum ada sesi."
   },
   "footer": {
-    "rights": "Dibuat untuk kreator YouTube Indonesia. Hasil AI bersifat rekomendasi — selalu sesuaikan dengan data channel Anda sendiri.",
+    "rights": "Dibuat untuk kreator YouTube Indonesia. Hasil AI bersifat rekomendasi, selalu sesuaikan dengan data channel Anda sendiri.",
     "about": "Tentang",
     "contact": "Kontak",
     "tos": "Syarat & Ketentuan",
     "privacy": "Privasi",
     "policy": "Kebijakan",
     "sitemap": "Sitemap",
-    "backToTop": "Mulai lagi dari atas"
+    "backToTop": "Mulai lagi dari atas",
+    "product": "Produk",
+    "pages": "Halaman",
+    "legal": "Legal"
+  },
+  "cta": {
+    "statement": "Mulai dari channel Anda.",
+    "statementShort": "Mulai dari channel.",
+    "details": "Masuk dengan Google atau Facebook. Hasil AI tetap rekomendasi, sesuaikan dengan data channel Anda.",
+    "link": "Masuk ke AIVISO",
+    "credits": "AIVISO — studio pertumbuhan YouTube berbahasa Indonesia."
   },
   "auth": {
     "title": "Masuk ke AIVISO",
@@ -86,11 +235,16 @@
     "title": "Dasbor",
     "overview": "Ringkasan",
     "history": "Riwayat Generasi",
+    "videoStudioNav": "Buat Video",
     "videos": "Video",
     "providers": "AI Provider",
     "messages": "Pesan Kontak",
     "settings": "Pengaturan",
     "breadcrumbRoot": "Dasbor",
+    "navGroupWorkspace": "Ruang kerja",
+    "navGroupGrowth": "Pertumbuhan",
+    "navGroupSystem": "Sistem",
+    "sidebarNote": "Hasil AI adalah rekomendasi. Periksa data channel Anda sebelum memutuskan.",
     "stats": {
       "generations": "Total Generasi",
       "videos": "Total Video",
@@ -143,6 +297,14 @@
     "deleteConfirm": "Yakin ingin menghapus? Tindakan ini tidak dapat dibatalkan.",
     "deleted": "Data dihapus.",
     "deleteFailed": "Gagal menghapus data.",
+    "status": {
+      "done": "Selesai",
+      "error": "Gagal",
+      "queued": "Antre",
+      "planning": "Merencana",
+      "building": "Memproses",
+      "stitching": "Menyusun"
+    },
     "research": "Riset Pasar YouTube",
     "marketResearch": {
       "title": "Riset Pasar YouTube Asia Tenggara",
@@ -192,6 +354,16 @@
         "30": "30 hari",
         "90": "90 hari",
         "365": "1 tahun"
+      },
+      "classification": {
+        "breakout": "Breakout",
+        "high-demand": "Permintaan tinggi",
+        "low-competition": "Kompetisi rendah",
+        "high-competition": "Kompetisi tinggi",
+        "content-gap": "Celah kompetisi",
+        "evergreen": "Evergreen",
+        "seasonal": "Musiman",
+        "neutral": "Netral"
       }
     },
     "analytics": "YouTube Analytics",
@@ -287,6 +459,10 @@
       "license": "Jenis lisensi",
       "evidenceUrl": "URL bukti lisensi",
       "evidenceNotes": "Catatan bukti lisensi / hak penggunaan",
+      "uploadEvidence": "Unggah berkas bukti hak",
+      "sourceCategory": "Kategori sumber",
+      "restrictions": "Pembatasan penggunaan",
+      "expiresAt": "Berlaku sampai",
       "commercialUse": "Penggunaan komersial",
       "modifications": "Boleh dimodifikasi",
       "attribution": "Perlu atribusi",
@@ -322,7 +498,20 @@
       "selectFinal": "Pilih sebagai final",
       "thumbnailAlt": "Thumbnail YouTube hasil generasi",
       "generateFailed": "Gagal membuat thumbnail.",
-      "selectFailed": "Gagal memilih thumbnail."
+      "selectFailed": "Gagal memilih thumbnail.",
+      "generateThreeConcepts": "Buat 3 konsep",
+      "exportJson": "Ekspor JSON",
+      "conceptLabel": "Konsep",
+      "titleSuggestion": "Saran judul",
+      "visualHook": "Hook visual",
+      "rationale": "Alasan",
+      "qualityScore": "Skor kualitas",
+      "qualityPass": "Lulus",
+      "qualityReview": "Perlu diperbaiki",
+      "qualityDetails": "Rincian pemeriksaan",
+      "visionLabel": "Analisis visual",
+      "visionUnavailable": "tidak tersedia",
+      "visionDetails": "Rincian analisis visual"
     },
     "strategyNav": "Strategi Niche",
     "revenueNav": "Optimasi Revenue",
@@ -412,7 +601,7 @@
       "watchHours": "Jam ditonton",
       "actualRevenue": "Estimasi pendapatan aktual",
       "actualRpm": "RPM channel aktual",
-      "actualHint": "Estimasi pendapatan berasal dari laporan YouTube Analytics. Angka nol dapat berarti tidak ada pendapatan; tanda — berarti metrik tidak tersedia.",
+      "actualHint": "Estimasi pendapatan berasal dari laporan YouTube Analytics. Angka nol dapat berarti tidak ada pendapatan; nilai kosong berarti metrik tidak tersedia.",
       "topVideos": "Performa per video",
       "topVideosHint": "Diurutkan dari views pada laporan private YouTube Analytics.",
       "video": "Video ID",
@@ -424,6 +613,14 @@
       "country": "Negara",
       "rpm": "RPM",
       "recommendations": "Rekomendasi berbasis data",
+      "recommendation": {
+        "notActual": "Pendapatan belum tersedia sebagai metrik aktual. Fokus pada pertumbuhan audiens dan waktu tonton; jangan gunakan proyeksi sebagai pendapatan tercatat.",
+        "rpmBaseline": "RPM channel aktual saat ini sekitar {rpm} per 1.000 views. Gunakan sebagai baseline historis, bukan jaminan RPM video berikutnya.",
+        "countryCompare": "Bandingkan format, bahasa, dan topik untuk audiens {country}; RPM negara tersebut saat ini sekitar {rpm}.",
+        "lowRetention": "Rata-rata persentase ditonton di bawah 30%. Uji ulang hook awal, pacing, dan kesesuaian isi dengan judul.",
+        "strongRetention": "Retensi rata-rata yang tercatat kuat. Uji seri lanjutan dengan topik dan format yang serupa.",
+        "noViews": "Belum ada views pada periode ini. Sinkronkan rentang tanggal yang memiliki data sebelum menilai performa."
+      },
       "limitations": "Batasan data",
       "forecastTitle": "Simulasi target pendapatan",
       "forecastSubtitle": "Proyeksi what-if memakai baseline views dan RPM aktual atau asumsi manual. Hasilnya bukan pendapatan aktual atau jaminan.",
@@ -443,7 +640,36 @@
       "scenarioRange": "Rentang skenario ±20%",
       "requiredViews": "Views yang dibutuhkan",
       "requiredDailyViews": "Views/hari yang dibutuhkan",
-      "forecastNotice": "Simulasi mengasumsikan RPM dan rata-rata views tidak berubah. Variasi ±20% adalah skenario sensitivitas, bukan confidence interval statistik."
+      "forecastNotice": "Simulasi mengasumsikan RPM dan rata-rata views tidak berubah. Variasi ±20% adalah skenario sensitivitas, bukan confidence interval statistik.",
+      "stream": {
+        "title": "Pendapatan lainnya (dicatat manual)",
+        "subtitle": "Affiliate, produk, sponsorship, dan membership dicatat pemilik akun beserta bukti dan referensi izin. AIVISO tidak menarik data ini otomatis dan tidak mengarang angka.",
+        "kind": "Jenis",
+        "name": "Nama partner/produk/brand",
+        "status": "Status",
+        "amount": "Jumlah (opsional)",
+        "occurredAt": "Tanggal",
+        "evidenceUrl": "URL bukti (HTTPS)",
+        "consentReference": "Referensi izin/consent",
+        "save": "Simpan catatan",
+        "saving": "Menyimpan...",
+        "saveFailed": "Gagal menyimpan catatan pendapatan.",
+        "loadFailed": "Gagal memuat catatan pendapatan.",
+        "empty": "Belum ada catatan pendapatan lainnya.",
+        "evidence": "Bukti",
+        "kinds": {
+          "affiliate": "Affiliate",
+          "product": "Produk",
+          "sponsorship": "Sponsorship",
+          "membership": "Membership"
+        },
+        "statuses": {
+          "recorded": "Tercatat",
+          "pending": "Menunggu",
+          "paid": "Dibayar",
+          "cancelled": "Dibatalkan"
+        }
+      }
     },
     "publishing": "Publikasi YouTube"
   },
@@ -504,11 +730,21 @@
     "aspect916": "Vertikal 9:16 (Shorts/Reels/TikTok)",
     "aspect43": "Klasik 4:3",
     "aspect169": "Landscape 16:9 (YouTube)",
+    "visualSourceLabel": "Sumber visual",
+    "visualSourceAi": "AI generate (gambar/video AI)",
+    "visualSourceFootage": "Footage approved (potong & susun)",
+    "visualSourceAiHelp": "Scene dibuat dari generator AI sesuai gaya yang dipilih.",
+    "visualSourceFootageHelp": "AI memilih potongan dari footage approved yang Anda tautkan, lalu memotong dan menyusunnya jadi Short 9:16.",
     "targetDuration": "Durasi target",
     "longDur1": "3:00 menit (18 scene)",
     "longDur2": "5:00 menit (30 scene)",
     "longDur3": "7:30 menit (45 scene)",
     "longDur4": "10:40 menit (64 scene)",
+    "shortDurationLabel": "Durasi Short",
+    "shortDur20": "0:20 menit (2 scene)",
+    "shortDur30": "0:30 menit (3 scene)",
+    "shortDur40": "0:40 menit (4 scene)",
+    "shortDur60": "1:00 menit (6 scene)",
     "researchTitle": "Riset web otomatis",
     "researchDesc": "Cari referensi nyata di YouTube, Google, Bing, DuckDuckGo, dan Yandex - menahan halusinasi pada naskah.",
     "styleLabel": "Gaya visual",
@@ -529,6 +765,20 @@
     "statusBuilding": "Agent bekerja",
     "statusStitching": "Merakit video",
     "statusDone": "Selesai",
+    "qualityReady": "Siap produksi",
+    "qualityNeedsReview": "Perlu tinjauan hak/kualitas",
+    "rightsLinkTitle": "Aset dengan hak terverifikasi",
+    "rightsLinkDesc": "Tautkan footage yang sudah disetujui dan memiliki izin komersial ke project ini. Hanya aset tersebut yang lolos quality gate hak.",
+    "rightsNoAssets": "Belum ada footage approved dengan izin komersial.",
+    "rightsSave": "Simpan tautan aset",
+    "rightsSaved": "Tautan aset hak tersimpan.",
+    "rightsSaveFailed": "Gagal menyimpan tautan aset hak.",
+    "footagePickLabel": "Pilih footage approved",
+    "footagePickDesc": "AI akan memilih potongan terbaik dari footage yang dicentang sesuai storyboard. Hanya footage approved, komersial, dan belum kedaluwarsa.",
+    "footageRequired": "Footage belum dipilih",
+    "footageRequiredDesc": "Pilih minimal satu footage approved untuk mode footage.",
+    "ttsProvider": "Provider suara",
+    "ttsVoice": "Voice",
     "statusError": "Gagal",
     "scenesDone": "{done}/{total} scene selesai",
     "restart": "Mulai ulang",
@@ -540,7 +790,7 @@
     "researchFailed": "gagal",
     "downloadMp4": "Unduh MP4",
     "makeAnother": "Buat video lain",
-    "sceneStats": "{videoClips} scene klip video AI, {imageClips} scene gambar bergerak{fallback} - durasi {duration} - {size}",
+    "sceneStats": "{videoClips} klip AI, {imageClips} gambar bergerak, {footageClips} potongan footage{fallback} - durasi {duration} - {size}",
     "sceneStatsFallback": ", {count} scene darurat",
     "videoFallbackName": "Video",
     "historyTitle": "Riwayat video",
@@ -587,8 +837,14 @@
     "apiKey": "API Key",
     "storedKey": "(tersimpan {mask})",
     "apiKeyKeep": "Biarkan kosong agar tidak berubah",
+    "clearKey": "Hapus key",
+    "noKey": "Belum ada key — ketik di sini",
+    "keyCleared": "API key dihapus.",
     "model": "Nama model",
     "modelPlaceholder": "contoh: gpt-4o-mini",
+    "chatModel": "Model teks (override)",
+    "visionModel": "Model vision (override)",
+    "availableModels": "Daftar ID model (satu per baris)",
     "enableProvider": "Aktifkan provider",
     "enableProviderDesc": "Hanya provider aktif yang dipakai aplikasi.",
     "save": "Simpan",
@@ -600,6 +856,17 @@
     "loadFailedDesc": "Tidak bisa mengambil daftar provider.",
     "networkError": "Tidak bisa menghubungi server.",
     "notConfigured": "belum dikonfigurasi",
+    "configured": "Terkonfigurasi",
+    "provider": "Provider",
+    "noProvider": "(Belum dipilih)",
+    "manualProvider": "Input manual (AI name/id bebas)",
+    "noProviderWithKey": "Belum ada provider dengan API key — isi key di tabel provider dulu.",
+    "toolName": "Tool AI (nama bebas)",
+    "otherModel": "Model lainnya (ketik manual)",
+    "loadingModels": "Memuat model dari provider...",
+    "modelFetchFailed": "Gagal memuat model dari provider.",
+    "modelFetchFailedHint": "Menggunakan daftar tersimpan",
+    "enabled": "Aktif",
     "savedToast": "Tersimpan",
     "savedToastDesc": "{label} diperbarui.",
     "retry": "Coba lagi."
@@ -636,11 +903,15 @@
   "pages": {
     "about": {
       "title": "Tentang AIVISO",
-      "body": "AIVISO adalah studio pertumbuhan YouTube bertenaga AI untuk kreator Indonesia: riset niche, rencana channel, skrip viral, strategi algoritma, dan workflow produksi — semua dalam satu aplikasi."
+      "eyebrow": "Tentang",
+      "lede": "Studio pertumbuhan YouTube untuk kreator Indonesia: satu loop dari riset sampai umpan balik pasca-tayang.",
+      "body": "AIVISO menyatukan riset niche, rencana channel, skrip, render video, dan analitik pasca-tayang dalam satu aplikasi. Setiap output AI adalah rekomendasi; data performa hanya muncul dari channel YouTube yang Anda hubungkan."
     },
     "contact": {
       "title": "Hubungi Kami",
-      "subtitle": "Punya pertanyaan, saran, atau ingin bekerja sama? Kirim pesan — kami baca semuanya.",
+      "eyebrow": "Kontak",
+      "subtitle": "Punya pertanyaan, saran, atau ingin bekerja sama? Kirim pesan, kami baca semuanya.",
+      "noDetails": "Detail kontak belum diisi. Gunakan formulir di samping; pesan tetap masuk ke kotak masuk admin.",
       "name": "Nama",
       "email": "Email",
       "subject": "Subjek (opsional)",
@@ -667,7 +938,7 @@
     }
   },
   "errors": {
-    "notFoundTitle": "404 — Halaman Tidak Ditemukan",
+    "notFoundTitle": "404: Halaman Tidak Ditemukan",
     "notFoundBody": "Halaman yang Anda cari tidak ada atau sudah dipindahkan.",
     "notFoundCta": "Kembali ke Beranda",
     "errorTitle": "Ups, terjadi kesalahan",
@@ -679,5 +950,99 @@
   "table": {
     "rowsSelected": "baris dipilih",
     "deleteSelected": "Hapus terpilih"
+  },
+  "youtubePublishing": {
+    "webhook": {
+      "title": "Endpoint Webhook",
+      "create": "Buat Endpoint Webhook",
+      "edit": "Edit Endpoint Webhook",
+      "delete": "Hapus Endpoint Webhook",
+      "endpointUrl": "URL Endpoint",
+      "endpointUrlDesc": "URL HTTPS tempat event webhook akan dikirim",
+      "secret": "Signing Secret",
+      "secretDesc": "Secret untuk menandatangani payload webhook (disimpan terenkripsi, tidak akan ditampilkan lagi)",
+      "isActive": "Aktif",
+      "createdAt": "Dibuat",
+      "updatedAt": "Diperbarui",
+      "noEndpoints": "Belum ada endpoint webhook yang dikonfigurasi.",
+      "createdSuccess": "Endpoint webhook dibuat.",
+      "updatedSuccess": "Endpoint webhook diperbarui.",
+      "deletedSuccess": "Endpoint webhook dihapus.",
+      "invalidUrl": "Hanya URL HTTPS publik yang diizinkan."
+    },
+    "delivery": {
+      "title": "Pengiriman Webhook",
+      "sectionLabel": "Webhook & eskalasi",
+      "recentDesc": "10 pengiriman webhook terbaru milik akun ini. Ledger disimpan 60 hari.",
+      "status": "Status",
+      "attempts": "Percobaan",
+      "error": "Error",
+      "deliveredAt": "Terkirim Pada",
+      "createdAt": "Dibuat Pada",
+      "nextAttempt": "Percobaan berikutnya",
+      "empty": "Belum ada pengiriman webhook.",
+      "pending": "Pending",
+      "delivered": "Terkirim",
+      "retrying": "Mencoba Ulang",
+      "failed": "Gagal",
+      "deadLetter": "Dead Letter"
+    },
+    "recovery": {
+      "title": "Recovery Terpandu",
+      "createAction": "Buat Aksi Recovery",
+      "approve": "Setujui",
+      "execute": "Jalankan",
+      "dryRun": "Dry Run",
+      "dryRunDesc": "Validasi tanpa mengubah data",
+      "action": "Aksi",
+      "status": "Status",
+      "requestedBy": "Diminta Oleh",
+      "approvedBy": "Disetujui Oleh",
+      "executedAt": "Dieksekusi Pada",
+      "error": "Error",
+      "killSwitch": "Kill Switch",
+      "killSwitchOn": "Mutasi recovery diblokir",
+      "killSwitchOff": "Mutasi recovery diizinkan",
+      "killSwitchDesc": "Saat diaktifkan, semua mutasi recovery diblokir hingga dinonaktifkan.",
+      "pending": "Pending",
+      "approved": "Disetujui",
+      "completed": "Selesai",
+      "rejected": "Ditolak",
+      "cancelled": "Dibatalkan"
+    },
+    "alert": {
+      "escalation": "Escalasi Peringatan",
+      "activeTitle": "Peringatan operasional",
+      "channelNote": "Kanal aktif: event webhook ke endpoint milik owner. Notifikasi in-app, email, SMS, dan push tidak digunakan.",
+      "noActive": "Tidak ada alert aktif.",
+      "activeSince": "Aktif sejak {time}",
+      "updatedAtLabel": "diperbarui {time}",
+      "critical": "Kritis",
+      "warning": "Peringatan",
+      "acknowledge": "Tandai diketahui",
+      "acknowledged": "Sudah ditandai",
+      "snooze": "Tunda 1 jam",
+      "snoozedUntilLabel": "Ditunda hingga",
+      "escalatedAt": "Dieskalasi pada",
+      "history": "Riwayat eskalasi",
+      "historyDesc": "Peringatan aktif dan selesai milik akun ini (riwayat hanya dibaca).",
+      "policySummary": "Eskalasi otomatis setelah {window} menit tanpa acknowledgement, maksimum level {max}.",
+      "empty": "Belum ada riwayat peringatan.",
+      "active": "Aktif",
+      "resolved": "Selesai",
+      "lastSeenLabel": "Terakhir terlihat",
+      "resolvedAt": "Diselesaikan pada",
+      "resolve": "Selesaikan",
+      "reopen": "Buka Ulang",
+      "escalationLevel": "Tingkat Eskalasi",
+      "acknowledgedBy": "Ditandai oleh",
+      "acknowledgedAt": "Ditandai pada",
+      "acknowledgedSuccess": "Peringatan ditandai diketahui.",
+      "snoozedSuccess": "Peringatan ditunda.",
+      "resolvedSuccess": "Peringatan diselesaikan.",
+      "acknowledgeFailed": "Gagal menandai peringatan.",
+      "snoozeFailed": "Gagal menunda peringatan.",
+      "loadFailed": "Gagal memuat riwayat peringatan."
+    }
   }
 }

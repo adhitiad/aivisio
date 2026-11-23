@@ -29,10 +29,15 @@ model User {
   thumbnailVariants ThumbnailVariant[]
   mediaAssets   MediaAsset[]
   youtubeChannels YoutubeChannel[]
+  youtubeOwnedVideos YoutubeOwnedVideo[]
+  youtubeRevenueStreams YoutubeRevenueStream[]
   youtubeOAuthConnection YoutubeOAuthConnection?
   youtubeOAuthStates YoutubeOAuthState[]
   youtubePublications YoutubePublication[]
+  youtubeFeedbackInsights YoutubeFeedbackInsight[]
   youtubePublishingAlerts YoutubePublishingAlert[]
+  youtubeWebhookEndpoints YoutubeWebhookEndpoint[]
+  youtubeRecoveryActions YoutubeRecoveryAction[]
   trackedMarketTopics YoutubeTrackedMarketTopic[]
   notifications Notification[]
   notificationReadReceipts NotificationReadReceipt[]
@@ -122,7 +127,10 @@ model VideoProject {
   format          String // "short" | "long"
   style           String
   renderMode      String // "cinematic" | "fast"
-  voice           String // nama voice TTS atau "off"
+  visualSource    String   @default("ai") // "ai" | "approved_footage"
+  voice           String // "off" | "on" (legacy flag)
+  ttsProvider     String   @default("zai") // custom | cartesia | camb (lama: zai/elevenlabs)
+  ttsVoiceId      String?  // id voice yang dipilih di frontend
   aspect          String   @default("9:16") // 1:1 | 9:16 | 4:3 | 16:9
   researchEnabled Boolean  @default(false)
   research        String   @default("[]")
@@ -130,6 +138,8 @@ model VideoProject {
   title           String?
   description     String?
   status          String   @default("queued") // queued|planning|building|stitching|done|error
+  qualityStatus   String   @default("pending") // pending|production_ready|needs_review
+  footageAssetIds String   @default("[]") // approved FootageAsset ids used by this project
   stageDetail     String?
   progress        Int      @default(0)
   scenesTotal     Int      @default(0)
@@ -181,11 +191,14 @@ model YoutubeChannel {
   connectionStatus  String                  @default("connected") // connected | needs_reconnect | disconnected
   lastSyncedAt      DateTime?
   lastAnalyticsSyncedAt DateTime?
+  feedbackInsights  YoutubeFeedbackInsight[]
   analyticsSyncError String?
   user              User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
   account           Account?                @relation(fields: [accountId], references: [id], onDelete: SetNull)
   oauthConnection   YoutubeOAuthConnection? @relation(fields: [oauthConnectionId], references: [id], onDelete: SetNull)
   analyticsDailyMetrics YoutubeAnalyticsDailyMetric[]
+  ownedVideos YoutubeOwnedVideo[]
+  revenueStreams YoutubeRevenueStream[]
   publications YoutubePublication[]
   goal              YoutubeGoal?
   metricSnapshots   YoutubeMetricSnapshot[]
@@ -281,24 +294,50 @@ model ContentIdea {
 }
 
 model AiProvider {
-  id            String    @id @default(uuid(7))
-  key           String    @unique
-  label         String
-  baseUrl       String    @default("")
-  apiKey        String    @default("")
-  model         String    @default("")
-  enabled       Boolean   @default(false)
-  active        Boolean   @default(false)
-  status        String    @default("unknown") // unknown | ok | error
-  statusMessage String?
-  lastCheckedAt DateTime?
-  note          String?
-  sortOrder     Int       @default(100)
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  id              String    @id @default(uuid(7))
+  key             String    @unique
+  label           String
+  baseUrl         String    @default("")
+  apiKey          String    @default("")
+  model           String    @default("")
+  /** Model teks yang dipakai bila `model` utama adalah model gambar. */
+  chatModel       String    @default("")
+  /** Model multimodal/vision yang dipakai untuk analisis gambar. */
+  visionModel     String    @default("")
+  /** Daftar model ID yang tersedia untuk provider ini (JSON string array). */
+  availableModels Json      @default("[]")
+  enabled         Boolean   @default(false)
+  active          Boolean   @default(false)
+  status          String    @default("unknown") // unknown | ok | error
+  statusMessage   String?
+  lastCheckedAt   DateTime?
+  note            String?
+  sortOrder       Int       @default(100)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
 
   @@index([enabled])
   @@index([sortOrder])
+}
+
+/**
+ * Satu baris per fungsi AI. Menyimpan pilihan provider + model + tool
+ * (nama bebas) untuk tiap kapabilitas. Semua AI wajib lewat tabel ini.
+ */
+model AiCapability {
+  id         String   @id @default(uuid(7))
+  capability String   @unique // chat | vision | image | video | tts | research
+  providerKey String  @default("") // AiProvider.key; kosong = input manual
+  model      String   @default("")
+  tool       String   @default("") // nama tool/AI bebas, mis. "nvidia", "cartesia"
+  baseUrl    String   @default("") // dipakai bila providerKey kosong
+  apiKey     String   @default("") // terenkripsi; dipakai bila providerKey kosong
+  note       String?
+  enabled    Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([capability])
 }
 
 model Notification {
@@ -489,6 +528,7 @@ model YoutubeAnalyticsDailyMetric {
   estimatedRevenue        Float?
   estimatedAdRevenue      Float?
   currencyCode            String         @default("IDR")
+  source                  String         @default("youtube-analytics-api")
   channel                 YoutubeChannel @relation(fields: [channelId], references: [id], onDelete: Cascade)
   createdAt               DateTime       @default(now())
   updatedAt               DateTime       @updatedAt
@@ -605,6 +645,7 @@ model FootageAsset {
   title               String
   description         String?
   sourceName          String
+  sourceCategory      String  @default("unknown") // original|licensed_stock|creator_contribution|cc_commercial|public_domain|ai_generated|animation|charts|music|sfx
   sourceUrl           String
   assetUrl            String
   licenseType         String   @default("unknown")
@@ -614,6 +655,7 @@ model FootageAsset {
   attributionText     String?
   rightsEvidenceUrl   String?
   rightsEvidenceNotes String?
+  restrictions        String?
   reviewStatus        String   @default("pending")
   reviewNotes         String?
   reviewedById        String?
@@ -632,23 +674,33 @@ model FootageAsset {
 }
 
 model ThumbnailVariant {
-  id             String       @id @default(uuid(7))
-  userId         String
-  videoProjectId String
-  prompt         String
-  aspect         String       @default("16:9")
-  imagePath      String? // legacy local path; cleared after migration
-  objectKey      String?
-  provider       String       @default("z-ai")
-  model          String?
-  isSelected     Boolean      @default(false)
-  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
-  videoProject   VideoProject @relation(fields: [videoProjectId], references: [id], onDelete: Cascade)
-  createdAt      DateTime     @default(now())
-  updatedAt      DateTime     @updatedAt
+  id              String       @id @default(uuid(7))
+  userId          String
+  videoProjectId  String
+  experimentId    String?
+  concept         String       @default("single") // single | A | B | C
+  versionLabel    String?
+  titleSuggestion String?
+  visualHook      String?
+  rationale       String?
+  prompt          String
+  aspect          String       @default("16:9")
+  imagePath       String? // legacy local path; cleared after migration
+  objectKey       String?
+  provider        String       @default("z-ai")
+  model           String?
+  qualityScore    Int?
+  qualityPassed   Boolean?
+  qualityVision   Json?
+  isSelected      Boolean      @default(false)
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  videoProject    VideoProject @relation(fields: [videoProjectId], references: [id], onDelete: Cascade)
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
 
   @@index([userId, videoProjectId, createdAt])
   @@index([videoProjectId, isSelected])
+  @@index([experimentId])
 }
 
 
@@ -726,6 +778,33 @@ model YoutubeContentStrategySnapshot {
   @@index([profileVersion])
 }
 
+/// Creator-owned video catalog synchronized from YouTube Data API v3 (videos.list?mine=true).
+/// Public statistics here are observed at sync time, not estimates or private analytics.
+model YoutubeOwnedVideo {
+  id              String         @id @default(uuid(7))
+  userId          String
+  channelId       String
+  youtubeVideoId  String         @unique
+  title           String
+  description     String?
+  publishedAt     DateTime?
+  thumbnailUrl    String?
+  viewCount       BigInt?
+  likeCount       BigInt?
+  commentCount    BigInt?
+  durationSeconds Int?
+  privacyStatus   String?
+  source          String         @default("youtube-data-api-v3")
+  lastSyncedAt    DateTime       @default(now())
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  channel         YoutubeChannel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  @@index([userId, lastSyncedAt])
+  @@index([channelId])
+}
+
 // Private per-video observations from YouTube Analytics reports.
 model YoutubeVideoPerformanceSnapshot {
   id                      String         @id @default(uuid(7))
@@ -772,6 +851,31 @@ model YoutubeCountryPerformanceSnapshot {
   @@unique([channelId, countryCode, capturedOn])
   @@index([channelId, capturedOn])
   @@index([countryCode, capturedOn])
+}
+
+/// Owner-entered revenue evidence for affiliate/product/sponsorship/membership.
+/// Manual entries are never inferred from public data and never auto-fetched.
+model YoutubeRevenueStream {
+  id               String         @id @default(uuid(7))
+  userId           String
+  channelId        String?
+  kind             String         // affiliate | product | sponsorship | membership
+  name             String
+  status           String         @default("recorded") // recorded | pending | paid | cancelled
+  amount           Float?
+  currencyCode     String         @default("IDR")
+  occurredAt       DateTime
+  evidenceUrl      String?
+  consentReference String?
+  source           String         @default("manual-owner-entry")
+  notes            String?
+  user             User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  channel          YoutubeChannel? @relation(fields: [channelId], references: [id], onDelete: SetNull)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@index([userId, occurredAt])
+  @@index([kind, status])
 }
 
 // Saved what-if projection. It must never be presented as actual earnings.
@@ -826,6 +930,7 @@ model YoutubePublication {
   user                     User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   channel                  YoutubeChannel @relation(fields: [channelId], references: [id], onDelete: Cascade)
   videoProject             VideoProject  @relation(fields: [videoProjectId], references: [id], onDelete: Cascade)
+  feedbackInsights         YoutubeFeedbackInsight[]
   createdAt                DateTime @default(now())
   updatedAt                DateTime @updatedAt
 
@@ -838,7 +943,71 @@ model YoutubePublication {
 }
 
 
-/// Durable scheduler execution history. A run is created before work starts and finalized after completion.
+/// Webhook endpoint configured per owner (P3.9 — external webhook delivery).
+/// Only the resource owner may create/update/delete their own endpoint.
+model YoutubeWebhookEndpoint {
+  id            String   @id @default(uuid(7))
+  userId        String
+  endpointUrl   String
+  secret        String?  // encrypted webhook signing secret (aes-256-gcm via token-crypto)
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  deliveries    YoutubeWebhookDelivery[]
+
+  @@index([userId])
+  @@unique([userId, endpointUrl])
+}
+
+/// Audit log for guarded recovery actions (P3.9.4).
+/// Every recovery action is recorded with dry-run flag, approval, and result.
+model YoutubeRecoveryAction {
+  id            String   @id @default(uuid(7))
+  userId        String
+  action        String   // retry-upload | cancel-upload | reset-session | requeue-publication
+  status        String   // pending | approved | completed | rejected | cancelled
+  dryRun        Boolean  @default(true) // default dry-run; requires approval to mutate
+  requestedBy   String?
+  approvedBy    String?
+  approvedAt    DateTime?
+  executedAt    DateTime?
+  error         String?
+  payload       Json?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status, createdAt])
+  @@index([action, status])
+}
+
+/// External webhook delivery ledger for YouTube publishing alerts/events.
+model YoutubeWebhookDelivery {
+  id            String   @id @default(uuid(7))
+  userId        String
+  endpointId    String?  // links to configured webhook endpoint
+  endpointUrl   String
+  eventName     String
+  payload       Json
+  status        String   @default("pending") // pending | delivered | retrying | failed | dead-letter
+  attemptCount  Int      @default(0)
+  maxAttempts   Int      @default(5)
+  nextAttemptAt DateTime @default(now())
+  deliveredAt   DateTime?
+  idempotencyKey String  @unique
+  error         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  endpoint      YoutubeWebhookEndpoint? @relation(fields: [endpointId], references: [id])
+
+  @@index([status, nextAttemptAt])
+  @@index([userId, createdAt])
+  @@index([endpointId])
+}
 model YoutubeWorkerRun {
   id          String   @id @default(uuid(7))
   runId       String   @unique
@@ -857,6 +1026,32 @@ model YoutubeWorkerRun {
 }
 
 /// Current alert state with transition timestamps; Notification is the in-app delivery channel.
+/// Post-publish feedback insight. Advisori saja: tidak boleh mengubah strategi
+/// sampai `evaluationStatus` menjadi `evaluated` oleh user pemiliknya.
+model YoutubeFeedbackInsight {
+  id               String            @id @default(uuid(7))
+  userId           String
+  channelId        String
+  publicationId    String
+  youtubeVideoId   String
+  capturedOn       DateTime
+  source           String            @default("youtube-analytics-api")
+  experimentId     String?
+  evaluationStatus String            @default("pending") // pending | evaluated | rejected
+  evaluatedAt      DateTime?
+  payload          Json
+  user             User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  channel          YoutubeChannel    @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  publication      YoutubePublication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  @@unique([publicationId, capturedOn])
+  @@index([userId, createdAt])
+  @@index([channelId, capturedOn])
+  @@index([evaluationStatus, createdAt])
+}
+
 model YoutubePublishingAlert {
   id             String   @id @default(uuid(7))
   userId         String
@@ -867,7 +1062,12 @@ model YoutubePublishingAlert {
   detail         String
   firstSeenAt    DateTime @default(now())
   lastSeenAt     DateTime @default(now())
-  resolvedAt     DateTime?
+  acknowledgedBy  String?
+  acknowledgedAt  DateTime?
+  snoozedUntil    DateTime?
+  escalatedAt     DateTime?
+  escalationLevel Int      @default(0)
+  resolvedAt      DateTime?
   notificationId String?
   user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt      DateTime @default(now())

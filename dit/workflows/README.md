@@ -19,6 +19,7 @@ Folder ini menyimpan roadmap tingkat produk dan urutan implementasi workstream A
 Setiap milestone harus memiliki scope, dependency, acceptance criteria, validasi, risiko, dan status eksplisit.
 
 Jangan:
+
 - menganggap proposal sebagai implementasi;
 - melompati dependency;
 - menandai selesai hanya karena file sudah dibuat;

@@ -2,7 +2,18 @@ import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["node_modules/**", "dist/**", ".output/**", ".next/**", "skills/**", "src/routeTree.gen.ts"] },
+  {
+    ignores: [
+      "node_modules/**",
+      "dist/**",
+      ".output/**",
+      ".next/**",
+      "skills/**",
+      "test-results/**",
+      "playwright-report/**",
+      "src/routeTree.gen.ts",
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -14,5 +25,5 @@ export default tseslint.config(
       "no-console": "off",
       "no-undef": "off",
     },
-  },
+  }
 );

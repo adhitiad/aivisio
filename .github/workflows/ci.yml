@@ -20,12 +20,26 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/aiviso
       BETTER_AUTH_SECRET: ci-only-secret-value-at-least-32-characters
       PROVIDER_ENCRYPTION_KEY: ci-only-encryption-secret-at-least-32-characters
       SITE_URL: http://localhost:3000
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: aiviso
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -37,11 +51,17 @@ jobs:
         run: bun install --frozen-lockfile
       - name: Generate Prisma client
         run: bun run db:generate
+      - name: Apply schema to CI database
+        run: bunx prisma db push --skip-generate
       - name: Type check
         run: bun run typecheck
       - name: Lint
         run: bun run lint
       - name: Unit tests
-        run: bun test
+        run: bun run test
+      - name: Install Playwright browser
+        run: bunx playwright install --with-deps chromium
+      - name: E2E tests (UI/UX wajib)
+        run: bun run test:e2e
       - name: Production build
         run: bun run build

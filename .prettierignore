@@ -1,0 +1,16 @@
+node_modules
+dist
+build
+out
+.output
+.next
+coverage
+bun.lock
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+playwright-report
+test-results
+src/routeTree.gen.ts
+AGENTS.md
+*.min.*

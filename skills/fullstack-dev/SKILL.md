@@ -20,7 +20,7 @@ Wait for the script to complete successfully before proceeding with any code cha
 
 ## Important UI Rules
 
-- Use existing shadcn/ui components instead of building from scratch. All the components in the `src/components/ui` folder already exist.
+- Use existing shadcn/ui components instead of building from scratch. All the components in the `src/component/ui` folder already exist.
 - Card alignment and padding — Ensure all cards are properly aligned with consistent padding (use `p-4` or `p-6` for content, `gap-4` or `gap-6` for spacing).
 - Long list handling — Set max height with scroll overflow (`max-h-96 overflow-y-auto`) and implement custom scrollbar styling for better appearance.
 

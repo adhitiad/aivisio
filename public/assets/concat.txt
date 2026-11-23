@@ -1,0 +1,10 @@
+file 'hero-render.png'
+duration 1
+file 'loop-section.png'
+duration 1
+file 'tool-index.png'
+duration 1
+file 'feedback-panel.png'
+duration 1
+file 'feedback-panel.png'
+duration 1

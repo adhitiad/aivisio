@@ -15,8 +15,7 @@ try {
   // .env tidak ada — andalkan environment asli
 }
 
-const url =
-  process.env.DATABASE_URL ?? "postgresql://postgres:postgres@localhost:5432/aiviso";
+const url = process.env.DATABASE_URL ?? "postgresql://postgres:postgres@localhost:5432/aiviso";
 
 export default defineConfig({
   schema: "prisma/schema.prisma",

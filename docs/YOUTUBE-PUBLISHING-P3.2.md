@@ -28,7 +28,7 @@
 
 ## Validation
 
-Run `bun run typecheck`, `bun test src/lib/youtube/publishing-utils.test.ts`, and `bun run build` in the repository environment after applying the schema. A source commit alone does not prove build or database migration success.
+Run `bun run typecheck`, `bun run test test/lib/youtube/publishing-utils.test.ts`, and `bun run build` in the repository environment after applying the schema. A source commit alone does not prove build or database migration success.
 
 ## GitHub Actions scheduling caveat
 

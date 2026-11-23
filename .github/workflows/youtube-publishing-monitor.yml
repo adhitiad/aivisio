@@ -1,0 +1,66 @@
+name: YouTube publishing uptime monitor
+
+# OPS-01 — monitor eksternal (GitHub Actions berjalan di luar aplikasi).
+# GET /api/youtube/publish/scheduler bersifat observability + rekonsiliasi
+# idempotent (stale run -> interrupted, alert sync, webhook enqueue dengan
+# idempotency key). Cadence 10 menit dipilih agar efek samping tetap aman.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: youtube-publishing-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validate monitor configuration
+        env:
+          BASE_URL: ${{ vars.AIVISO_BASE_URL }}
+          CRON_SECRET: ${{ secrets.YOUTUBE_CRON_SECRET }}
+        run: |
+          if [ -z "$BASE_URL" ]; then
+            echo "::error::Set the AIVISO_BASE_URL repository variable."
+            exit 1
+          fi
+          if [ -z "$CRON_SECRET" ]; then
+            echo "::error::Set the YOUTUBE_CRON_SECRET repository secret."
+            exit 1
+          fi
+
+      - name: Check application liveness (public)
+        env:
+          BASE_URL: ${{ vars.AIVISO_BASE_URL }}
+        run: |
+          BASE_URL="${BASE_URL%/}"
+          curl --fail-with-body --silent --show-error \
+            --connect-timeout 10 \
+            --max-time 30 \
+            --retry 2 \
+            --retry-delay 5 \
+            --retry-connrefused \
+            -H 'Accept: application/json' \
+            "$BASE_URL/api/health"
+
+      - name: Check publishing scheduler health (owner secret)
+        env:
+          BASE_URL: ${{ vars.AIVISO_BASE_URL }}
+          CRON_SECRET: ${{ secrets.YOUTUBE_CRON_SECRET }}
+        run: |
+          BASE_URL="${BASE_URL%/}"
+          curl --fail-with-body --silent --show-error \
+            --connect-timeout 10 \
+            --max-time 60 \
+            --retry 2 \
+            --retry-delay 10 \
+            --retry-connrefused \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            -H 'Accept: application/json' \
+            "$BASE_URL/api/youtube/publish/scheduler"

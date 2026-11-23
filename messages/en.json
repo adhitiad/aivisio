@@ -18,13 +18,17 @@
     "back": "Back",
     "home": "Home",
     "actions": "Actions",
-    "retry": "Try again."
+    "retry": "Try again.",
+    "primaryNav": "Primary navigation"
   },
   "nav": {
     "studio": "Studio",
     "video": "Video",
     "prompts": "Prompt Library",
     "history": "History",
+    "loop": "Workflow",
+    "tools": "Tools",
+    "feedback": "Feedback",
     "dashboard": "Dashboard",
     "settings": "Settings",
     "login": "Sign in",
@@ -36,42 +40,187 @@
     "closeMenu": "Close menu"
   },
   "hero": {
-    "badge": "Artificial Intelligence",
-    "titleA": "AI-Powered",
-    "titleHighlight": "YouTube",
-    "titleB": "Growth Studio",
-    "subtitle": "From planning your channel, picking a niche, writing viral scripts, mastering the algorithm, to producing 3x faster — five professional AI assistants in one app.",
-    "ctaPrimary": "Start Free, No Sign-Up",
-    "ctaSecondary": "See 5 Viral Prompts",
+    "headline1": "YouTube studio,",
+    "headline2": "start to publish.",
+    "headlineMobile": "AIVISO, YouTube studio",
+    "headlineMobileB": "for Indonesian creators",
+    "liveTitle": "Try the real render plan",
+    "liveLabel": "Choose video format",
+    "formatShort": "Short",
+    "formatLong": "Long",
+    "liveDuration": "Duration",
+    "liveAspect": "Aspect",
+    "liveScenes": "Scenes",
+    "ctaPrimary": "Sign in to start",
+    "ctaSecondary": "See the workflow",
     "stats": [
       {
-        "value": "5",
+        "value": "7",
         "label": "Ready-to-use AI tools"
-      },
-      {
-        "value": "100+",
-        "label": "Video ideas per analysis"
-      },
-      {
-        "value": "3x",
-        "label": "Faster production"
       },
       {
         "value": "ID",
         "label": "Full Bahasa Indonesia"
       }
     ],
-    "workflowLabel": "The modern creator workflow"
+    "workflowLabel": "The modern creator workflow",
+    "workflowShort": "Workflow",
+    "boardStep1": "Research",
+    "boardStep2": "Script",
+    "boardStep3": "Publish",
+    "eyebrow": "YouTube studio, in Bahasa Indonesia",
+    "titleA": "Plan, produce,",
+    "titleB": "then read the result.",
+    "standfirst": "AIVISO brings niche research, scripts, video rendering, and post-publish analytics into one workflow for Indonesian YouTube creators. Every number comes from your channel; what is missing is written as missing.",
+    "signInNote": "Sign in with Google or Facebook. No password.",
+    "factTools": "Ready-to-use tools",
+    "factAgents": "Parallel render agents",
+    "factSurfaces": "Feedback surfaces",
+    "renderTitle": "Render plan",
+    "renderStatus": "Ready to render",
+    "renderFormatLabel": "Choose render format",
+    "renderShort": "Short",
+    "renderLong": "Long",
+    "renderDurationNote": "Duration comes from scene count and the 10-second limit per scene.",
+    "renderAspect": "Aspect",
+    "renderScenes": "Scenes",
+    "renderAgents": "Agents",
+    "sceneNote": "{scenes} scenes × {seconds} seconds. These values come from the render configuration the API uses, not a sample."
+  },
+  "loop": {
+    "eyebrow": "Workflow",
+    "title": "One loop, four decisions.",
+    "lede": "The order is deliberate: research decides what to make, production decides what goes live, and analytics decides what to change next.",
+    "research": {
+      "title": "Research",
+      "body": "Channel plans, niches, and video ideas are built from the context you provide, not from an unsourced trend list.",
+      "detail": "Multi-engine web research is used for Shorts before rendering."
+    },
+    "write": {
+      "title": "Write",
+      "body": "Hooks, scripts, and thumbnail concepts follow the format and duration you choose.",
+      "detail": "7 tools follow the work order, from channel plan to content adaptation."
+    },
+    "produce": {
+      "title": "Produce",
+      "body": "Rendering runs scene by scene with a queue and progress you can read.",
+      "detail": "5 parallel agents · 9 scenes for Shorts · up to 64 for long-form."
+    },
+    "feedback": {
+      "title": "Feedback",
+      "body": "After publishing, channel analytics are read and mapped back to the next decisions.",
+      "detail": "7 surfaces · insights stay pending until you review them."
+    }
+  },
+  "toolIndex": {
+    "eyebrow": "Tool index",
+    "title": "{count} tools, one work order.",
+    "lede": "Each tool produces a working document you can use in the next step. No tool stands alone.",
+    "items": {
+      "rencana-kanal": {
+        "name": "Channel Plan",
+        "tagline": "Positioning, content pillars, upload cadence, and a monetization path from zero."
+      },
+      "pilih-niche": {
+        "name": "Pick a Niche",
+        "tagline": "Audience demand, competition, and a list of videos you can produce next."
+      },
+      "skrip-viral": {
+        "name": "Script & Hook",
+        "tagline": "A five-second hook, story flow, thumbnail concept, and a full script."
+      },
+      "algoritma-growth": {
+        "name": "Algorithm & Growth",
+        "tagline": "Diagnose impressions, CTR, retention, and testable next steps."
+      },
+      "produksi-cepat": {
+        "name": "Fast Production",
+        "tagline": "A workflow from research to repurposed Shorts, with a quality checklist."
+      },
+      "dominasi-niche": {
+        "name": "Niche Dominance",
+        "tagline": "Dominant formats in Southeast Asia and revenue beyond AdSense."
+      },
+      "adaptasi-thumbnail": {
+        "name": "Adapt & Thumbnail",
+        "tagline": "Adapt content from relevant references, plus thumbnail concepts for CTR."
+      }
+    }
+  },
+  "feedback": {
+    "eyebrow": "After publish",
+    "title": "Read what happened, not what might have.",
+    "lede": "Once your channel is connected, AIVISO reads YouTube Analytics and maps the numbers to each decision surface. No sample figures and no performance claims.",
+    "surfacesTitle": "Seven surfaces it reads",
+    "surfaces": {
+      "niche": "Niche",
+      "topic": "Topic",
+      "script": "Script",
+      "hook": "Hook",
+      "thumbnail": "Thumbnail",
+      "publishing": "Publishing schedule",
+      "revenue": "Revenue"
+    },
+    "panelTitle": "Channel analytics",
+    "panelStatus": "Waiting for a connected channel",
+    "panelNote": "Values are filled from the YouTube Analytics API after you complete consent. Until then, AIVISO shows a dash, not a made-up number.",
+    "insightTitle": "Next insight",
+    "insightStatus": "pending",
+    "insightBody": "Every insight waits for your review. Its status changes only through the channel owner's decision, never automatically.",
+    "metrics": {
+      "views": "Views",
+      "impressions": "Impressions",
+      "ctr": "CTR",
+      "retention": "Average retention",
+      "revenue": "Revenue"
+    }
+  },
+  "limits": {
+    "title": "Limits, written in the open.",
+    "advisory": {
+      "title": "AI output is advice",
+      "body": "Scripts and strategy can be wrong. Check facts, copyright, and YouTube guidelines before publishing."
+    },
+    "data": {
+      "title": "Data only from your channel",
+      "body": "Analytics appear after YouTube consent. Without a connection, nothing is invented."
+    },
+    "promise": {
+      "title": "No viral promises",
+      "body": "AIVISO does not promise views, subscribers, or revenue. It provides a workflow and data for your decisions."
+    }
+  },
+  "closing": {
+    "title": "Start with your channel.",
+    "body": "Sign in, describe your channel, and run the first step. You do not need to prepare everything at once.",
+    "cta": "Sign in to AIVISO",
+    "note": "Sign in with Google or Facebook. No password."
+  },
+  "studioSection": {
+    "eyebrow": "Try it yourself",
+    "title": "Try the same render.",
+    "lede": "Choose format, aspect, style, and voice. AIVISO splits the video into scenes and runs them with five parallel agents; progress and results stay in one panel.",
+    "signInNote": "Running a render needs an account. You can inspect the form first; starting it will ask you to sign in if there is no session."
   },
   "footer": {
-    "rights": "Built for Indonesian YouTube creators. AI output is advisory — always adapt it to your own channel data.",
+    "rights": "Built for Indonesian YouTube creators. AI output is advisory, always adapt it to your own channel data.",
     "about": "About",
     "contact": "Contact",
     "tos": "Terms of Service",
     "privacy": "Privacy",
     "policy": "Policy",
     "sitemap": "Sitemap",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "product": "Product",
+    "pages": "Pages",
+    "legal": "Legal"
+  },
+  "cta": {
+    "statement": "Start with your channel.",
+    "statementShort": "Start here.",
+    "details": "Sign in with Google or Facebook. AI output stays advisory, adapt it to your own channel data.",
+    "link": "Sign in to AIVISO",
+    "credits": "AIVISO — a YouTube growth studio for Indonesian creators."
   },
   "auth": {
     "title": "Sign in to AIVISO",
@@ -86,11 +235,16 @@
     "title": "Dashboard",
     "overview": "Overview",
     "history": "Generation History",
+    "videoStudioNav": "Create Video",
     "videos": "Video Projects",
     "providers": "AI Providers",
     "messages": "Contact Messages",
     "settings": "Settings",
     "breadcrumbRoot": "Dashboard",
+    "navGroupWorkspace": "Workspace",
+    "navGroupGrowth": "Growth",
+    "navGroupSystem": "System",
+    "sidebarNote": "AI output is advice. Check your channel data before deciding.",
     "stats": {
       "generations": "Total Generations",
       "videos": "Total Videos",
@@ -143,6 +297,14 @@
     "deleteConfirm": "Are you sure you want to delete this? This cannot be undone.",
     "deleted": "Item deleted.",
     "deleteFailed": "Failed to delete.",
+    "status": {
+      "done": "Done",
+      "error": "Failed",
+      "queued": "Queued",
+      "planning": "Planning",
+      "building": "Building",
+      "stitching": "Stitching"
+    },
     "research": "YouTube Market Research",
     "marketResearch": {
       "title": "Southeast Asia YouTube Market Research",
@@ -192,6 +354,16 @@
         "30": "30 days",
         "90": "90 days",
         "365": "1 year"
+      },
+      "classification": {
+        "breakout": "Breakout",
+        "high-demand": "High demand",
+        "low-competition": "Low competition",
+        "high-competition": "High competition",
+        "content-gap": "Content gap",
+        "evergreen": "Evergreen",
+        "seasonal": "Seasonal",
+        "neutral": "Neutral"
       }
     },
     "analytics": "YouTube Analytics",
@@ -287,6 +459,10 @@
       "license": "License type",
       "evidenceUrl": "License evidence URL",
       "evidenceNotes": "License / rights evidence notes",
+      "uploadEvidence": "Upload rights evidence file",
+      "sourceCategory": "Source category",
+      "restrictions": "Usage restrictions",
+      "expiresAt": "Valid until",
       "commercialUse": "Commercial use",
       "modifications": "Modification allowed",
       "attribution": "Attribution required",
@@ -322,7 +498,20 @@
       "selectFinal": "Select as final",
       "thumbnailAlt": "Generated YouTube thumbnail",
       "generateFailed": "Could not generate thumbnail.",
-      "selectFailed": "Could not select thumbnail."
+      "selectFailed": "Could not select thumbnail.",
+      "generateThreeConcepts": "Generate 3 concepts",
+      "exportJson": "Export JSON",
+      "conceptLabel": "Concept",
+      "titleSuggestion": "Title suggestion",
+      "visualHook": "Visual hook",
+      "rationale": "Rationale",
+      "qualityScore": "Quality score",
+      "qualityPass": "Passed",
+      "qualityReview": "Needs review",
+      "qualityDetails": "Check details",
+      "visionLabel": "Visual analysis",
+      "visionUnavailable": "unavailable",
+      "visionDetails": "Visual analysis details"
     },
     "strategyNav": "Niche Strategy",
     "revenueNav": "Revenue Optimization",
@@ -412,7 +601,7 @@
       "watchHours": "Watch hours",
       "actualRevenue": "Actual estimated revenue",
       "actualRpm": "Actual channel RPM",
-      "actualHint": "Estimated revenue comes from YouTube Analytics reports. Zero can be a real zero; — means the metric is unavailable.",
+      "actualHint": "Estimated revenue comes from YouTube Analytics reports. Zero can be a real zero; an empty value means the metric is unavailable.",
       "topVideos": "Per-video performance",
       "topVideosHint": "Sorted by views from your private YouTube Analytics report.",
       "video": "Video ID",
@@ -424,6 +613,14 @@
       "country": "Country",
       "rpm": "RPM",
       "recommendations": "Data-backed recommendations",
+      "recommendation": {
+        "notActual": "Revenue is not available as an actual metric. Focus on audience growth and watch time; do not treat projections as recorded earnings.",
+        "rpmBaseline": "Current actual channel RPM is about {rpm} per 1,000 views. Use it as a historical baseline, not a guarantee for the next video.",
+        "countryCompare": "Compare format, language, and topic for the {country} audience; that country's current RPM is about {rpm}.",
+        "lowRetention": "Average percentage viewed is below 30%. Re-test the opening hook, pacing, and whether the content matches the title.",
+        "strongRetention": "Recorded average retention is strong. Test a follow-up series with a similar topic and format.",
+        "noViews": "There are no views in this period. Sync a date range that has data before judging performance."
+      },
       "limitations": "Data limitations",
       "forecastTitle": "Revenue target scenario",
       "forecastSubtitle": "A what-if projection uses baseline views and actual RPM or a manual assumption. It is not actual revenue or a guarantee.",
@@ -443,7 +640,36 @@
       "scenarioRange": "Scenario range ±20%",
       "requiredViews": "Required views",
       "requiredDailyViews": "Required views/day",
-      "forecastNotice": "The scenario assumes RPM and average views remain unchanged. The ±20% range is a sensitivity scenario, not a statistical confidence interval."
+      "forecastNotice": "The scenario assumes RPM and average views remain unchanged. The ±20% range is a sensitivity scenario, not a statistical confidence interval.",
+      "stream": {
+        "title": "Other revenue (owner-entered)",
+        "subtitle": "Affiliate, product, sponsorship, and membership entries are recorded by the account owner with evidence and consent reference. AIVISO does not fetch them automatically and does not invent figures.",
+        "kind": "Type",
+        "name": "Partner/product/brand name",
+        "status": "Status",
+        "amount": "Amount (optional)",
+        "occurredAt": "Date",
+        "evidenceUrl": "Evidence URL (HTTPS)",
+        "consentReference": "Consent reference",
+        "save": "Save entry",
+        "saving": "Saving...",
+        "saveFailed": "Could not save the revenue entry.",
+        "loadFailed": "Could not load revenue entries.",
+        "empty": "No other revenue entries yet.",
+        "evidence": "Evidence",
+        "kinds": {
+          "affiliate": "Affiliate",
+          "product": "Product",
+          "sponsorship": "Sponsorship",
+          "membership": "Membership"
+        },
+        "statuses": {
+          "recorded": "Recorded",
+          "pending": "Pending",
+          "paid": "Paid",
+          "cancelled": "Cancelled"
+        }
+      }
     },
     "publishing": "YouTube Publishing"
   },
@@ -504,11 +730,21 @@
     "aspect916": "Vertical 9:16 (Shorts/Reels/TikTok)",
     "aspect43": "Classic 4:3",
     "aspect169": "Landscape 16:9 (YouTube)",
+    "visualSourceLabel": "Visual source",
+    "visualSourceAi": "AI generate (AI image/video)",
+    "visualSourceFootage": "Approved footage (cut & assemble)",
+    "visualSourceAiHelp": "Scenes are created by AI generators based on the selected style.",
+    "visualSourceFootageHelp": "AI picks the best segments from approved footage you selected, then cuts and assembles them into a 9:16 Short.",
     "targetDuration": "Target duration",
     "longDur1": "3:00 min (18 scenes)",
     "longDur2": "5:00 min (30 scenes)",
     "longDur3": "7:30 min (45 scenes)",
     "longDur4": "10:40 min (64 scenes)",
+    "shortDurationLabel": "Short duration",
+    "shortDur20": "0:20 min (2 scenes)",
+    "shortDur30": "0:30 min (3 scenes)",
+    "shortDur40": "0:40 min (4 scenes)",
+    "shortDur60": "1:00 min (6 scenes)",
     "researchTitle": "Automatic web research",
     "researchDesc": "Finds real references on YouTube, Google, Bing, DuckDuckGo, and Yandex - keeps the script grounded.",
     "styleLabel": "Visual style",
@@ -529,6 +765,20 @@
     "statusBuilding": "Agents working",
     "statusStitching": "Assembling video",
     "statusDone": "Done",
+    "qualityReady": "Production ready",
+    "qualityNeedsReview": "Needs rights/quality review",
+    "rightsLinkTitle": "Verified-rights assets",
+    "rightsLinkDesc": "Link approved footage with commercial permission to this project. Only these assets pass the rights quality gate.",
+    "rightsNoAssets": "No approved footage with commercial permission yet.",
+    "rightsSave": "Save asset links",
+    "rightsSaved": "Rights asset links saved.",
+    "rightsSaveFailed": "Could not save rights asset links.",
+    "footagePickLabel": "Select approved footage",
+    "footagePickDesc": "AI will pick the best segments from checked footage based on the storyboard. Only approved, commercial, non-expired footage is allowed.",
+    "footageRequired": "No footage selected",
+    "footageRequiredDesc": "Select at least one approved footage asset for footage mode.",
+    "ttsProvider": "Voice provider",
+    "ttsVoice": "Voice",
     "statusError": "Failed",
     "scenesDone": "{done}/{total} scenes done",
     "restart": "Start over",
@@ -540,7 +790,7 @@
     "researchFailed": "failed",
     "downloadMp4": "Download MP4",
     "makeAnother": "Make another video",
-    "sceneStats": "{videoClips} AI-clip scene(s), {imageClips} animated image scene(s){fallback} - duration {duration} - {size}",
+    "sceneStats": "{videoClips} AI clip(s), {imageClips} animated image(s), {footageClips} footage cut(s){fallback} - duration {duration} - {size}",
     "sceneStatsFallback": ", {count} emergency scene(s)",
     "videoFallbackName": "Video",
     "historyTitle": "Video history",
@@ -570,7 +820,7 @@
     "copyPrompt": "Copy Prompt",
     "copied": "Copied",
     "useInTool": "Fill via Tool",
-    "tip": "Tip: the interactive tool version is more practical — results are saved automatically and can be downloaded."
+    "tip": "Tip: the interactive tool version is more practical. Results are saved automatically and can be downloaded."
   },
   "providers": {
     "trigger": "AI API",
@@ -587,8 +837,14 @@
     "apiKey": "API Key",
     "storedKey": "(stored {mask})",
     "apiKeyKeep": "Leave empty to keep the current key",
+    "clearKey": "Clear key",
+    "noKey": "No key yet — type here",
+    "keyCleared": "API key cleared.",
     "model": "Model name",
     "modelPlaceholder": "e.g. gpt-4o-mini",
+    "chatModel": "Chat model (override)",
+    "visionModel": "Vision model (override)",
+    "availableModels": "Model IDs (one per line)",
     "enableProvider": "Enable provider",
     "enableProviderDesc": "Only enabled providers are used by the app.",
     "save": "Save",
@@ -600,6 +856,17 @@
     "loadFailedDesc": "Could not fetch the provider list.",
     "networkError": "Couldn't reach the server.",
     "notConfigured": "not configured yet",
+    "configured": "Configured",
+    "provider": "Provider",
+    "noProvider": "(Not selected)",
+    "manualProvider": "Manual input (any AI name/id)",
+    "noProviderWithKey": "No provider has an API key yet — fill the key in the provider table first.",
+    "toolName": "AI tool (any name)",
+    "otherModel": "Other model (type manually)",
+    "loadingModels": "Loading models from provider...",
+    "modelFetchFailed": "Failed to load models from provider.",
+    "modelFetchFailedHint": "Using saved list",
+    "enabled": "Enabled",
     "savedToast": "Saved",
     "savedToastDesc": "{label} updated.",
     "retry": "Try again."
@@ -636,11 +903,15 @@
   "pages": {
     "about": {
       "title": "About AIVISO",
-      "body": "AIVISO is an AI-powered YouTube growth studio for Indonesian creators: niche research, channel planning, viral scripts, algorithm strategy, and production workflows — all in one app."
+      "eyebrow": "About",
+      "lede": "A YouTube growth studio for Indonesian creators: one loop from research to post-publish feedback.",
+      "body": "AIVISO brings niche research, channel planning, scripts, video rendering, and post-publish analytics into one app. Every AI output is advice; performance data only appears from the YouTube channel you connect."
     },
     "contact": {
       "title": "Contact Us",
-      "subtitle": "Questions, suggestions, or partnership ideas? Send us a message — we read them all.",
+      "eyebrow": "Contact",
+      "subtitle": "Questions, suggestions, or partnership ideas? Send us a message, we read them all.",
+      "noDetails": "Contact details are not filled in yet. Use the form beside this note; messages still reach the admin inbox.",
       "name": "Name",
       "email": "Email",
       "subject": "Subject (optional)",
@@ -667,7 +938,7 @@
     }
   },
   "errors": {
-    "notFoundTitle": "404 — Page Not Found",
+    "notFoundTitle": "404: Page Not Found",
     "notFoundBody": "The page you are looking for does not exist or has moved.",
     "notFoundCta": "Back to Home",
     "errorTitle": "Oops, something went wrong",
@@ -679,5 +950,99 @@
   "table": {
     "rowsSelected": "row(s) selected",
     "deleteSelected": "Delete selected"
+  },
+  "youtubePublishing": {
+    "webhook": {
+      "title": "Webhook Endpoint",
+      "create": "Create Webhook Endpoint",
+      "edit": "Edit Webhook Endpoint",
+      "delete": "Delete Webhook Endpoint",
+      "endpointUrl": "Endpoint URL",
+      "endpointUrlDesc": "HTTPS URL where webhook events will be delivered",
+      "secret": "Signing Secret",
+      "secretDesc": "Secret used to sign webhook payloads (kept encrypted, never shown again)",
+      "isActive": "Active",
+      "createdAt": "Created",
+      "updatedAt": "Updated",
+      "noEndpoints": "No webhook endpoints configured.",
+      "createdSuccess": "Webhook endpoint created.",
+      "updatedSuccess": "Webhook endpoint updated.",
+      "deletedSuccess": "Webhook endpoint deleted.",
+      "invalidUrl": "Only HTTPS public URLs are allowed."
+    },
+    "delivery": {
+      "title": "Webhook Delivery",
+      "sectionLabel": "Webhooks & escalation",
+      "recentDesc": "The 10 most recent webhook deliveries for this account. The ledger is retained for 60 days.",
+      "status": "Status",
+      "attempts": "Attempts",
+      "error": "Error",
+      "deliveredAt": "Delivered At",
+      "createdAt": "Created At",
+      "nextAttempt": "Next attempt",
+      "empty": "No webhook deliveries yet.",
+      "pending": "Pending",
+      "delivered": "Delivered",
+      "retrying": "Retrying",
+      "failed": "Failed",
+      "deadLetter": "Dead Letter"
+    },
+    "recovery": {
+      "title": "Guarded Recovery",
+      "createAction": "Create Recovery Action",
+      "approve": "Approve",
+      "execute": "Execute",
+      "dryRun": "Dry Run",
+      "dryRunDesc": "Validate without mutating data",
+      "action": "Action",
+      "status": "Status",
+      "requestedBy": "Requested By",
+      "approvedBy": "Approved By",
+      "executedAt": "Executed At",
+      "error": "Error",
+      "killSwitch": "Kill Switch",
+      "killSwitchOn": "Recovery mutations are blocked",
+      "killSwitchOff": "Recovery mutations are allowed",
+      "killSwitchDesc": "When enabled, all recovery mutations are blocked until disabled.",
+      "pending": "Pending",
+      "approved": "Approved",
+      "completed": "Completed",
+      "rejected": "Rejected",
+      "cancelled": "Cancelled"
+    },
+    "alert": {
+      "escalation": "Alert Escalation",
+      "activeTitle": "Operational alerts",
+      "channelNote": "Active channel: webhook events to the owner endpoint. In-app, email, SMS, and push notifications are not used.",
+      "noActive": "No active alerts.",
+      "activeSince": "Active since {time}",
+      "updatedAtLabel": "updated {time}",
+      "critical": "Critical",
+      "warning": "Warning",
+      "acknowledge": "Acknowledge",
+      "acknowledged": "Acknowledged",
+      "snooze": "Snooze 1 hour",
+      "snoozedUntilLabel": "Snoozed until",
+      "escalatedAt": "Escalated at",
+      "history": "Escalation history",
+      "historyDesc": "Active and resolved alerts for this account (read-only history).",
+      "policySummary": "Escalates automatically after {window} minutes without acknowledgement, up to level {max}.",
+      "empty": "No alert history yet.",
+      "active": "Active",
+      "resolved": "Resolved",
+      "lastSeenLabel": "Last seen",
+      "resolvedAt": "Resolved at",
+      "resolve": "Resolve",
+      "reopen": "Reopen",
+      "escalationLevel": "Escalation Level",
+      "acknowledgedBy": "Acknowledged by",
+      "acknowledgedAt": "Acknowledged at",
+      "acknowledgedSuccess": "Alert acknowledged.",
+      "snoozedSuccess": "Alert snoozed.",
+      "resolvedSuccess": "Alert resolved.",
+      "acknowledgeFailed": "Failed to acknowledge the alert.",
+      "snoozeFailed": "Failed to snooze the alert.",
+      "loadFailed": "Failed to load alert history."
+    }
   }
 }

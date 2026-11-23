@@ -30,9 +30,9 @@ penanganan. AIVISO tidak menjanjikan bug bounty atau imbalan finansial.
 
 ## Versi yang didukung
 
-| Versi | Status |
-|---|---|
-| `main` / rilis terbaru | Didukung |
+| Versi                                               | Status                       |
+| --------------------------------------------------- | ---------------------------- |
+| `main` / rilis terbaru                              | Didukung                     |
 | Versi lama sebelum rilis/pembaruan keamanan terbaru | Tidak dijamin mendapat patch |
 
 Karena aplikasi tidak memiliki proses rilis dan kebijakan lifecycle terpublikasi,
@@ -58,18 +58,18 @@ menyerap pembaruan dari repository secara berkala.
 
 ## Kontrol implementasi
 
-| OWASP 2025 | Kontrol saat ini | Lokasi |
-|---|---|---|
-| A01 Broken Access Control | OWNER/ADMIN diverifikasi server-side dari User.role atau OWNER_EMAILS terverifikasi. Pesan kontak, pengaturan global, dan AI provider memerlukan role admin. History/video menggunakan ownership user. Broadcast notification read/dismissal memakai receipt per pengguna. | `authorization.ts`, `api.messages.ts`, `api.settings.ts`, `api.notifications.ts`, `admin-gate.ts` |
-| A02 Security Misconfiguration | Header CSP, HSTS, deny framing, nosniff, Referrer-Policy, Permissions-Policy, dan cross-domain policy diterapkan global. Secret environment tidak dilacak; error dan health response tidak mengekspos stack trace database. | `vite.config.ts`, `src/start.ts`, `.gitignore`, `api.health.ts` |
-| A03 Software Supply Chain Failures | Dependency dikunci melalui `bun.lock`; GitHub Actions CI menjalankan install, Prisma generate, typecheck, lint, unit tests, dan build. Katalog `skills/` tetap perlu ditinjau. | `package.json`, `bun.lock`, `.github/workflows/ci.yml`, `skills/` |
-| A04 Cryptographic Failures | OAuth token dienkripsi BetterAuth; provider API keys baru dienkripsi AES-256-GCM. Legacy provider keys harus dimigrasikan dengan script resmi. | `src/lib/auth.ts`, `src/lib/provider-secrets.ts`, `scripts/encrypt-provider-keys.ts`, `.env.example` |
-| A05 Injection | Prisma digunakan untuk query database dan parameter `$queryRaw` literal; input di endpoint kritis dibatasi ukuran, divalidasi Zod, serta memakai allowlist field. Provider URL divalidasi terhadap SSRF. | `src/lib/db.ts`, `api.contact.ts`, `api.settings.ts`, `api.generate.ts`, `api.video.ts`, `provider-security.ts` |
-| A06 Insecure Design | Formulir kontak dibatasi 5 permintaan per 10 menit per IP. BetterAuth memiliki rate limit umum dan aturan login/sign-up. Penandaan CAPTCHA bukan kontrol yang saat ini digunakan. | `src/lib/rate-limit.ts`, `api.contact.ts`, `src/lib/auth.ts` |
-| A07 Authentication Failures | Hanya OAuth Google dan Facebook/Meta yang didukung. Session berlaku 30 hari dengan refresh 24 jam dan cache cookie lima menit. Tidak ada flow password, reset password, atau MFA aplikasi bawaan. | `src/lib/auth.ts`, `_protected.tsx`, `login.tsx` |
-| A08 Software/Data Integrity Failures | Dependency melalui lockfile dan aset statis disajikan dari build aplikasi. Integrasi eksternal perlu tetap pada allowlist dan tidak boleh menerima kode/artefak yang tidak diaudit. | `bun.lock`, `vite.config.ts`, `src/lib/zai.ts`, `src/lib/video/` |
-| A09 Security Logging and Alerting Failures | Pino mencatat event terstruktur dan me-redact authorization serta nilai `apiKey`. Penyimpanan log dan alert eksternal bergantung pada platform deployment dan belum disediakan kode aplikasi. | `src/lib/logger.ts`, `src/routes/` |
-| A10 Mishandling Exceptional Conditions | Route mengembalikan status 400/401/404/429/500/503 yang konsisten, health check tanpa detail rahasia, dan error boundary global tersedia pada root. | `__root.tsx`, `api.health.ts`, `api*.ts` |
+| OWASP 2025                                 | Kontrol saat ini                                                                                                                                                                                                                                                           | Lokasi                                                                                                          |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| A01 Broken Access Control                  | OWNER/ADMIN diverifikasi server-side dari User.role atau OWNER_EMAILS terverifikasi. Pesan kontak, pengaturan global, dan AI provider memerlukan role admin. History/video menggunakan ownership user. Broadcast notification read/dismissal memakai receipt per pengguna. | `authorization.ts`, `api.messages.ts`, `api.settings.ts`, `api.notifications.ts`, `admin-gate.ts`               |
+| A02 Security Misconfiguration              | Header CSP, HSTS, deny framing, nosniff, Referrer-Policy, Permissions-Policy, dan cross-domain policy diterapkan global. Secret environment tidak dilacak; error dan health response tidak mengekspos stack trace database.                                                | `vite.config.ts`, `src/start.ts`, `.gitignore`, `api.health.ts`                                                 |
+| A03 Software Supply Chain Failures         | Dependency dikunci melalui `bun.lock`; GitHub Actions CI menjalankan install, Prisma generate, typecheck, lint, unit tests, dan build. Katalog `skills/` tetap perlu ditinjau.                                                                                             | `package.json`, `bun.lock`, `.github/workflows/ci.yml`, `skills/`                                               |
+| A04 Cryptographic Failures                 | OAuth token dienkripsi BetterAuth; provider API keys baru dienkripsi AES-256-GCM. Legacy provider keys harus dimigrasikan dengan script resmi.                                                                                                                             | `src/lib/auth.ts`, `src/lib/provider-secrets.ts`, `scripts/encrypt-provider-keys.ts`, `.env.example`            |
+| A05 Injection                              | Prisma digunakan untuk query database dan parameter `$queryRaw` literal; input di endpoint kritis dibatasi ukuran, divalidasi Zod, serta memakai allowlist field. Provider URL divalidasi terhadap SSRF.                                                                   | `src/lib/db.ts`, `api.contact.ts`, `api.settings.ts`, `api.generate.ts`, `api.video.ts`, `provider-security.ts` |
+| A06 Insecure Design                        | Formulir kontak dibatasi 5 permintaan per 10 menit per IP. BetterAuth memiliki rate limit umum dan aturan login/sign-up. Penandaan CAPTCHA bukan kontrol yang saat ini digunakan.                                                                                          | `src/lib/rate-limit.ts`, `api.contact.ts`, `src/lib/auth.ts`                                                    |
+| A07 Authentication Failures                | Hanya OAuth Google dan Facebook/Meta yang didukung. Session berlaku 30 hari dengan refresh 24 jam dan cache cookie lima menit. Tidak ada flow password, reset password, atau MFA aplikasi bawaan.                                                                          | `src/lib/auth.ts`, `_protected.tsx`, `login.tsx`                                                                |
+| A08 Software/Data Integrity Failures       | Dependency melalui lockfile dan aset statis disajikan dari build aplikasi. Integrasi eksternal perlu tetap pada allowlist dan tidak boleh menerima kode/artefak yang tidak diaudit.                                                                                        | `bun.lock`, `vite.config.ts`, `src/lib/zai.ts`, `src/lib/video/`                                                |
+| A09 Security Logging and Alerting Failures | Pino mencatat event terstruktur dan me-redact authorization serta nilai `apiKey`. Penyimpanan log dan alert eksternal bergantung pada platform deployment dan belum disediakan kode aplikasi.                                                                              | `src/lib/logger.ts`, `src/routes/`                                                                              |
+| A10 Mishandling Exceptional Conditions     | Route mengembalikan status 400/401/404/429/500/503 yang konsisten, health check tanpa detail rahasia, dan error boundary global tersedia pada root.                                                                                                                        | `__root.tsx`, `api.health.ts`, `api*.ts`                                                                        |
 
 ## Pembatasan kontrol yang perlu diketahui
 
@@ -135,7 +135,6 @@ Dalam ruang lingkup bila terkait dengan repository/deployment resmi AIVISO:
 Laporan tidak dianggap valid apabila hanya bergantung pada alat tanpa bukti
 reproduksi, bersifat generic best-practice, atau menguji instance milik pengguna
 tanpa izin.
-
 
 ## Phase 1 additions
 
